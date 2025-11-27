@@ -2,7 +2,7 @@
 
 FROM python:3.12-slim
 
-## Variables de entorno para una ejecución de Python limpia y predecible
+## Variables de entorno
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -11,17 +11,23 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-## Crear usuario no root antes de copiar los archivos (mejor práctica de seguridad)
+## --- PARTE NUEVA OBLIGATORIA (Práctica 2.2) ---
+## Copiamos el archivo de requisitos desde la raíz
+COPY requirements.txt .
+
+## Instalamos las dependencias (aunque esté vacío, el ejercicio lo pide)
+RUN python -m pip install --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+## ----------------------------------------------
+
+## Crear usuario no root
 RUN useradd -m -u 10001 appuser
 
-## Copiar el código de la aplicación asignando propiedad al usuario no root
+## Copiar el código asignando propiedad al usuario
 COPY --chown=appuser:appuser Tienda_Online/ Tienda_Online/
 
-## Actualizar pip (la app no requiere dependencias externas/requirements.txt)
-RUN python -m pip install --upgrade pip
-
-## Cambiar al usuario no root para ejecutar la aplicación
+## Cambiar al usuario no root
 USER appuser
 
-## Comando por defecto: ejecutar el script principal
+## Comando por defecto
 CMD ["python", "Tienda_Online/main.py"]
