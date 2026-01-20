@@ -1,0 +1,13 @@
+# virutal envoirment
+venv/
+.venv/
+__pycache__/
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+# Python bytecode files
+*.pyc
+# Environment variables file
+.env
+# VSCode settings
+.vscode/
+S01_exercises copy.ipynb
