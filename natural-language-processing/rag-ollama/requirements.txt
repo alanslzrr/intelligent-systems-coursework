@@ -1,0 +1,7 @@
+chainlit
+datasets
+faiss-cpu
+ollama
+python-dotenv
+requests
+sentence-transformers
