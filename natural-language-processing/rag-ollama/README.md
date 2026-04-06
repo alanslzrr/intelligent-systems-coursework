@@ -2,6 +2,11 @@
 
 #### Author : Salazar Alan Ariel
 
+## Links
+
+- **Repository (this folder on GitHub):** [NLP_portfolio_salazar_alan/tree/main/rag-ollama](https://github.com/alanslzrr/NLP_portfolio_salazar_alan/tree/main/rag-ollama)
+- **FinQA RAG dataset (Hugging Face):** [alanslzr/finqa-rag](https://huggingface.co/datasets/alanslzr/finqa-rag)
+
 ## Objective
 
 On this lab i built a Retrieval-Augmented Generation (RAG) chatbot focused on financial question answering. the motivation is because on the main project of semester this is the topic. The system combines a curated financial corpus with a local LLM running on Ollama, and extends it with live market data through Ollama's tool calling feature and the Finnhub API.
@@ -55,7 +60,7 @@ The FinQA dataset from IBM Research contains ~8k financial Q&A pairs extracted f
 
 The pipeline has two steps:
 
-1. **`prepare_finqa_dataset.py`** - Downloads the raw FinQA data, normalizes each example (serializes tables, joins text sections, extracts answers), and uploads the cleaned dataset to Hugging Face as `alanslzr/finqa-rag` on the `main` revision.
+1. **`prepare_finqa_dataset.py`** - Downloads the raw FinQA data, normalizes each example (serializes tables, joins text sections, extracts answers), and uploads the cleaned dataset to Hugging Face as [`alanslzr/finqa-rag`](https://huggingface.co/datasets/alanslzr/finqa-rag) on the `main` revision.
 
 2. **`push_embeddings_to_hugging_face.py`** - Loads the cleaned dataset, generates embeddings for each document using `all-mpnet-base-v2`, and uploads the result to the `embedded` revision. This revision includes an `embeddings` column that the app loads at startup and indexes with FAISS.
 
