@@ -1,13 +1,19 @@
-# Advanced Machine Learning Lab (2025-2026, Semester 2)
+# Advanced Machine Learning Portfolio
 
-This repository contains the complete lab work for Advanced Machine Learning (2025-2026, second semester), from the Intelligent Systems Engineering program at Universidad Intercontinental de la Empresa.
+Work from the Advanced Machine Learning course — Intelligent Systems Engineering, 2025–2026.
 
-Author: Alan Salazar
+## Topics
 
-## Repository Structure
+| Folder | Topic |
+| ------ | ----- |
+| [cnn-fashion-mnist](cnn-fashion-mnist/) | CNN image classifier with ONNX export and inference validation |
+| [optimization-rl-sequences](optimization-rl-sequences/) | Hill climbing, Q-Learning, DQN (Breakout), and sequence modeling with RNNs |
+| [evolutionary-algorithms-ppo](evolutionary-algorithms-ppo/) | Genetic algorithm for perceptron optimization + PPO on CartPole |
+| [particle-swarm-optimization](particle-swarm-optimization/) | PSO topology comparison: GBest, Von Neumann, and dynamic ring |
+| [ga-traveling-salesman](ga-traveling-salesman/) | Genetic algorithm applied to the Traveling Salesman Problem |
+| [classical-classification](classical-classification/) | Supervised learning on Iris and Breast Cancer Wisconsin datasets |
+| [pso-combinatorial-optimization](pso-combinatorial-optimization/) | Binary PSO for the 0/1 Knapsack problem |
 
-- `assignment-1-alan-salazar/`: Fashion-MNIST CNN project, ONNX export/inference, tests, and training artifacts.
-- `assignment-2-alan-salazar/`: hill climbing, reinforcement learning exercises, and sequence modeling work.
-- `assignment-3-alan-salazar/`: genetic perceptron implementation and PPO CartPole practice.
-- `session-09/`: session 09 practical activity.
-- `session-10/`: session 10 datasets and notebooks.
+## Stack
+
+Python · PyTorch · scikit-learn · OpenAI Gym · ONNX
