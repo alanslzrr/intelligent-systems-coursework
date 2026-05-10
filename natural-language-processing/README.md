@@ -1,4 +1,4 @@
-# NLP Portfolio — Speech and Language Processing
+# Speech & NLP Coursework: Whisper, MarianMT, and a FinQA-Grounded RAG App
 
 **Author:** Salazar Alan Ariel
 **Course:** Speech and Language Processing — Intelligent Systems Engineering, 3rd year (2nd semester)
