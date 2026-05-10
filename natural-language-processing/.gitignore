@@ -1,4 +1,4 @@
-# virutal envoirment
+# virtual environment
 venv/
 .venv/
 __pycache__/
@@ -10,10 +10,9 @@ __pycache__/
 .env
 # VSCode settings
 .vscode/
-S01_exercises copy.ipynb
-#Session Folders
-
-S13/example/andrew_huberman_podcast.wav
-
+# macOS metadata
 .DS_Store
-S14/andrew_huberman_podcast.wav
+
+# Large audio fixtures (kept locally, fetched separately)
+speech/example/andrew_huberman_podcast.wav
+speech/andrew_huberman_podcast.wav

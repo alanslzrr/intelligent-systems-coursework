@@ -1,8 +1,0 @@
-.env
-.venv/
-__pycache__/
-.chainlit/
-.files/
-chainlit.md
-ollama/
-.DS_Store
