@@ -1,0 +1,11 @@
+torch>=2.0.0
+torchaudio>=2.0.0
+openai-whisper
+transformers>=4.30.0
+sentencepiece
+TTS>=0.22.0
+SpeechRecognition>=3.10.0
+pydub
+gTTS>=2.3.0
+jupyter
+ipykernel
