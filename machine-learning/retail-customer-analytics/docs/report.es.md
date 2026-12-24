@@ -6,7 +6,7 @@
 
 **Autoría:** trabajo de un equipo de cuatro estudiantes, entre ellos Alan Ariel Salazar.
 
-> Las cifras de este informe corresponden a las salidas ejecutadas de `proyecto_01B_preprocesamiento_correcto.ipynb` y `proyecto_02_modelos.ipynb`. Los importes se expresan en la unidad del conjunto de datos, cuya moneda no está documentada.
+> **Nota de edición.** Este es el informe original del equipo con correcciones posteriores. Se han ajustado a los notebooks ejecutados el R², el AUC, la inercia y los perfiles de los segmentos, y se han retirado el análisis de residuos y la comparación de modelos de regresión, que no tenían respaldo en ellos. Las cifras corresponden a las salidas ejecutadas de `proyecto_01B_preprocesamiento_correcto.ipynb` y `proyecto_02_modelos.ipynb`. Los importes se expresan en la unidad del conjunto de datos, cuya moneda no está documentada.
 
 ---
 

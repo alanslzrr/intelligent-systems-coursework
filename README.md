@@ -162,7 +162,7 @@ intelligent-systems-coursework/
 └── LICENSE
 ```
 
-The READMEs are in English. Some notebooks, interfaces and code comments are in Spanish, as are the original reports in the `docs/` folders (`report.es.md`).
+The READMEs are in English. Some notebooks, interfaces and code comments are in Spanish, as are the project reports in the `docs/` folders (`report.es.md`), with later corrections noted in each file.
 
 ## Getting started
 
