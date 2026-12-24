@@ -1,0 +1,9 @@
+# Practices that need no deep learning framework: classical-classification, evaluation,
+# evolutionary-algorithms-ppo/genetic_perceptron.py, ga-traveling-salesman, particle-swarm-optimization,
+# pso-combinatorial-optimization, tsp-ant-colony and optimization-rl-sequences/hill_climbing.py.
+numpy
+matplotlib
+scikit-learn
+pandas
+seaborn
+jupyter
