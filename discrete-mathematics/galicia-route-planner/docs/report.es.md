@@ -1,5 +1,7 @@
 # Planificador de Rutas de Trenes de Galicia
 
+> **Nota de edición.** Este es el informe original del proyecto. Se ha corregido el ejemplo con retraso, que no coincidía con el resultado de la aplicación, la propiedad `id`, que el código no utiliza, y el control de los retrasos, que es un deslizador.
+
 Bienvenido al **Planificador de Rutas de Trenes de Galicia**, una aplicación web interactiva diseñada para ayudarte a encontrar las rutas más eficientes entre diferentes estaciones de tren en Galicia. Utilizando tecnologías avanzadas como Neo4j para la gestión de grafos y Streamlit para la interfaz de usuario, esta herramienta ofrece una experiencia intuitiva tanto para los usuarios como para los administradores.
 
 ## ¿Qué es el Planificador de Rutas de Trenes de Galicia?
@@ -28,7 +30,7 @@ La aplicación está compuesta por tres componentes principales:
 
 ### Flujo de Trabajo
 
-1. **Datos de las Estaciones**: Las estaciones de tren y sus conexiones están modeladas en Neo4j. Cada estación tiene propiedades como `name` y `id`, y las conexiones entre estaciones tienen un atributo `time` que representa el tiempo de viaje en minutos.
+1. **Datos de las Estaciones**: Las estaciones de tren y sus conexiones están modeladas en Neo4j. Cada estación tiene la propiedad `name`, y las conexiones entre estaciones tienen un atributo `time` que representa el tiempo de viaje en minutos.
 
 2. **Interfaz de Usuario**: Los usuarios seleccionan una estación de inicio y una estación de destino desde un menú desplegable. Al presionar el botón "Calcular Ruta Más Corta", la aplicación consulta Neo4j para obtener la ruta óptima.
 
@@ -62,7 +64,7 @@ En el panel lateral de la aplicación, los administradores pueden seleccionar es
 
 - **Simulación de Retrasos**:
   - **Selección de Estaciones**: Lista de estaciones donde se pueden seleccionar aquellas que tendrán retrasos.
-  - **Asignación de Retrasos**: Campos numéricos para especificar la duración del retraso en minutos para cada estación seleccionada.
+  - **Asignación de Retrasos**: Deslizadores de 0 a 60 minutos, en pasos de 5, para cada estación seleccionada.
 
 ## Ejemplo de Uso
 
@@ -72,10 +74,10 @@ En el panel lateral de la aplicación, los administradores pueden seleccionar es
    - La aplicación muestra la ruta más rápida disponible con el tiempo total de viaje y una visualización gráfica.
 
 2. **Administrador Simulando Retraso**:
-   - En el panel lateral, selecciona la estación "Santiago" y asigna un retraso de 10 minutos.
+   - En el panel lateral, selecciona la estación "Padrón" y asigna un retraso de 20 minutos.
    - El usuario realiza nuevamente la búsqueda de ruta.
-   - La aplicación recalcula la ruta, evita "Santiago" si es posible, y muestra un mensaje informativo:  
-     _"Tu ruta de viaje más corta de **A Coruña** hacia **Vigo** se encontraba interrumpida por la estación **Santiago**. Hemos cambiado tu ruta para evitar demoras adicionales en tu viaje."_
+   - La aplicación recalcula la ruta, evita "Padrón" al pasar por A Estrada y Forcarei (119 minutos en lugar de 102), y muestra un mensaje informativo:  
+     _"Tu ruta más corta desde **A Coruña** hacia **Vigo** se veía afectada por **Padrón**. Se ha modificado la ruta para evitar mayores retrasos."_
    - Se actualiza la visualización gráfica para reflejar la nueva ruta seleccionada.
 
 ## Tecnologías Utilizadas
@@ -91,7 +93,7 @@ En el panel lateral de la aplicación, los administradores pueden seleccionar es
 ### Componentes
 
 1. **Neo4j Database**:
-   - **Nodos**: Representan las estaciones de tren con propiedades como `name` e `id`.
+   - **Nodos**: Representan las estaciones de tren con la propiedad `name`.
    - **Relaciones**: Conexiones `CONNECTED_TO` entre estaciones con un atributo `time` que indica el tiempo de viaje en minutos.
 
 2. **Backend (`journey.py`)**:
