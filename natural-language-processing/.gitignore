@@ -1,0 +1,18 @@
+# virtual environment
+venv/
+.venv/
+__pycache__/
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+# Python bytecode files
+*.pyc
+# Environment variables file
+.env
+# VSCode settings
+.vscode/
+# macOS metadata
+.DS_Store
+
+# Large audio fixtures (kept locally, fetched separately)
+speech/example/andrew_huberman_podcast.wav
+speech/andrew_huberman_podcast.wav
