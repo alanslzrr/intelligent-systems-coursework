@@ -1,12 +1,14 @@
-# Source Code
+# Source code
 
-This folder contains the source code for Assignment 1.
+The package `fashion` is installed with `pip install -e .` from the project folder.
 
-## Contents
-
-- `fashion/`: model, preprocessing, training, ONNX export and inference scripts.
-- `fashion.egg-info/`: packaging metadata generated during setup/install steps.
-
-## Note
-
-The `fashion.egg-info` folder is generated metadata and can be recreated when packaging/installing.
+| Module | Purpose |
+| --- | --- |
+| `model.py` | Network definition |
+| `labels.py` | Names of the ten classes |
+| `preprocess.py` | Conversion of external images to the format of the dataset |
+| `train.py` | Training, validation, checkpoint selection and test evaluation |
+| `export_onnx.py` | Export of the best checkpoint to ONNX |
+| `infer_onnx.py` | Inference with ONNX Runtime |
+| `sanity_onnx.py` | Checks of the exported model |
+| `webcam_app.py` | Classification of webcam frames |

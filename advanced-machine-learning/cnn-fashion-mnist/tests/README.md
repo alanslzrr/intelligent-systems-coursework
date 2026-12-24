@@ -1,10 +1,11 @@
 # Tests
 
-This folder contains the test suite for Assignment 1.
+| File | Tests | Requirement |
+| --- | ---: | --- |
+| `test_preprocess.py` | 13 | None |
+| `test_onnx_parity.py` | 1 | A trained checkpoint and `artifacts/model.onnx` |
 
-## Contents
-
-- `test_preprocess.py`: validates preprocessing logic.
-- `test_onnx_parity.py`: checks parity between PyTorch and ONNX inference.
-
-I used these tests to keep behavior stable while exporting and validating models.
+```bash
+python -m pytest tests/test_preprocess.py
+python -m pytest
+```
