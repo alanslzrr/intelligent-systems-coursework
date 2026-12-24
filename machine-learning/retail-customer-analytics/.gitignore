@@ -138,3 +138,6 @@ results/*.pdf
 logs/
 temp/
 .DS_Store
+
+# Figures written by scripts/01_EDA/main_eda.py
+scripts/01_EDA/figures/
