@@ -1,4 +1,8 @@
-# Diagrama de casos de uso – Tienda Online
+# Tienda Online: diagramas de diseño
+
+> **Nota de edición.** Documento original del proyecto en notación PlantUML. Los diagramas de secuencia y de actividad recogen la validación actual de `realizar_pedido`: agrupa las cantidades por producto y rechaza los pedidos vacíos o con cantidades no positivas.
+
+## Diagrama de casos de uso
 
 ```plantuml
 @startuml
@@ -38,7 +42,7 @@ Administrador --> UC6
 Explicación: Muestro que cualquier actor puede registrar usuarios, listar productos, consultar historiales y gestionar inventario, porque en el código lo hicimos sin validar roles en los métodos `anadir_producto` y `eliminar_producto`. Solo el caso “Realizar pedido” está restringido a Cliente, como valida `isinstance(usuario, Cliente)`. Lo idóneo sería que la gestión de inventario estuviera limitada a los administradores, añadiendo una comprobación de rol en esos métodos.
 
 
-# Diagrama de secuencia – “Realizar pedido”
+## Diagrama de secuencia: “Realizar pedido”
 
 ```plantuml
 @startuml
@@ -53,6 +57,15 @@ alt usuario inválido
   TS --> Cliente: None
 else usuario válido
   loop por cada (prod_id, cantidad)
+    TS -> TS: comprobar cantidad > 0\ny acumular por producto
+    alt cantidad no positiva
+      TS --> Cliente: None
+    end
+  end
+  opt pedido sin líneas
+    TS --> Cliente: None
+  end
+  loop por cada (prod_id, cantidad acumulada)
     TS -> TS: producto = productos.get(prod_id)
     alt producto inexistente
       TS --> Cliente: None
@@ -76,11 +89,11 @@ end
 @enduml
 ```
 
-Explicación: Detallo exactamente el flujo del método `realizar_pedido`: verificación de que el usuario es `Cliente`, comprobaciones de existencia y stock de cada producto, actualización de stock solo para líneas válidas, creación del `Pedido` y retorno del objeto; en cualquier fallo se devuelve `None`.
+Explicación: Detallo exactamente el flujo del método `realizar_pedido`: verificación de que el usuario es `Cliente`, comprobación de que las cantidades son positivas y agrupación por producto, comprobaciones de existencia y stock de cada producto, actualización de stock solo para líneas válidas, creación del `Pedido` y retorno del objeto; en cualquier fallo se devuelve `None`.
 
-# Diagrama de clases – Modelo del dominio y servicio
+## Diagrama de clases: modelo del dominio y servicio
 
-    ```plantuml
+```plantuml
 @startuml
 hide circle
 
@@ -155,12 +168,11 @@ TiendaService "1" o-- "0..*" Usuario  : usuarios
 TiendaService "1" o-- "0..*" Producto : productos
 TiendaService "1" o-- "0..*" Pedido   : pedidos
 @enduml
+```
 
-    ```
+Explicación: Presento las clases y relaciones tal como están en el código, con herencias `Usuario`→`Cliente`/`Administrador`, especializaciones de `Producto`, agregación de `Pedido` a `Producto` con multiplicidad `0..*`, y las firmas de métodos y tipos de `TiendaService` incluyendo `Literal` y `Optional`.
 
-    Explicación: Presento las clases y relaciones tal como están en el código, con herencias `Usuario`→`Cliente`/`Administrador`, especializaciones de `Producto`, agregación de `Pedido` a `Producto` con multiplicidad `0..*`, y las firmas de métodos y tipos de `TiendaService` incluyendo `Literal` y `Optional`.
-
-# Diagrama de actividad – Proceso general
+## Diagrama de actividad: proceso general
 
 ```plantuml
 @startuml
@@ -175,17 +187,21 @@ while (¿Nuevo pedido?) is (sí)
   if (¿usuario es Cliente?) then (no)
     :Devolver None;
   else (sí)
-    :Construir líneas (Producto,cantidad);
-    if (¿producto inexistente?) then (sí)
+    :Agrupar cantidades por producto;
+    if (¿pedido vacío o cantidad no positiva?) then (sí)
       :Devolver None;
     else (no)
-      if (¿sin stock?) then (sí)
+      if (¿producto inexistente?) then (sí)
         :Devolver None;
       else (no)
-        :Actualizar stock por línea válida;
-        :Crear Pedido;
-        :Guardar en historial (pedidos);
-        :Retornar Pedido;
+        if (¿sin stock?) then (sí)
+          :Devolver None;
+        else (no)
+          :Actualizar stock por línea válida;
+          :Crear Pedido;
+          :Guardar en historial (pedidos);
+          :Retornar Pedido;
+        endif
       endif
     endif
   endif
