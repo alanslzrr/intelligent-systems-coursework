@@ -1,15 +1,11 @@
-# Datos Intermedios
+# Intermediate data
 
-## Descripción
-Esta carpeta contiene datos en estados intermedios del procesamiento.
+Files written here are ignored by Git.
 
-## Propósito
-- Almacenar resultados de pasos intermedios del preprocesamiento
-- Facilitar la reproducción del pipeline de datos
-- Permitir análisis en puntos específicos del proceso
+| File | Written by |
+| --- | --- |
+| `supermercado_features.csv` | `proyecto_00_eda.ipynb` and `scripts/01_EDA/main_eda.py` |
+| `supermercado_limpio.csv` | `proyecto_01B_preprocesamiento_correcto.ipynb` (1,982 rows, 48 columns), used by notebook 02 |
+| `eda_*.csv` | `scripts/01_EDA/main_eda.py` |
 
-## Archivos Esperados
-- `missing_values_analysis.csv`: Análisis de valores faltantes
-- `outlier_analysis.csv`: Análisis de outliers
-- `correlation_matrix.csv`: Matriz de correlaciones
-- `feature_importance/`: Análisis de importancia de features
+The exploratory notebook and `main_eda.py` write an earlier version of `supermercado_limpio.csv`; run notebook 01B after them.

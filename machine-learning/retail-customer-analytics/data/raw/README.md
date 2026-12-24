@@ -1,16 +1,7 @@
-# Datos Originales (Raw Data)
+# Raw data
 
-## Archivos Originales
-- `proy_supermercado_dev.csv`: Dataset principal del proyecto
+`proy_supermercado_dev.csv` contains 1,989 records and 38 columns: nine identifiers, demographic attributes, spending by product category, purchases by channel, responses to earlier campaigns and the target `respuesta` (response to the last campaign).
 
-## Descripción del Dataset
-El dataset contiene información anonimizada de clientes del supermercado incluyendo:
-- Variables demográficas
-- Comportamiento de compra
-- Interacción con campañas de marketing
-- Variables de respuesta
-
-## Importante
-- Los datos están anonimizados por motivos de privacidad
-- No modificar estos archivos directamente
-- Siempre trabajar con copias en las carpetas processed/ o interim/
+- 79 records contain identifiers only; every attribute and the target are empty.
+- The identifier columns hold random codes, not personal data.
+- The source was not documented in the coursework. The 1,910 non-empty records match, on 12 attributes, records of the public marketing campaign dataset distributed on Kaggle as "Customer Personality Analysis".
