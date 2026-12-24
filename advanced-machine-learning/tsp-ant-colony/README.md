@@ -59,7 +59,7 @@ python aco_tsp.py
 
 ## Context and authorship
 
-Laboratory practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. The distance matrices come from [John Burkardt's collection](https://people.math.sc.edu/Burkardt/datasets/cities/cities.html): SP11 from Spaeth (1985), and SGB128, with road distances between 128 North American cities, from the Stanford GraphBase. The collection is distributed under the GNU LGPL.
+Laboratory practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. Author: Alan Salazar. The distance matrices come from [John Burkardt's collection](https://people.math.sc.edu/Burkardt/datasets/cities/cities.html): SP11 from Spaeth (1985), and SGB128, with road distances between 128 North American cities, from the Stanford GraphBase. The collection is distributed under the GNU LGPL.
 
 ## Licence
 

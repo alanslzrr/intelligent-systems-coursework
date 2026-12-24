@@ -42,7 +42,7 @@ python evaluation/evaluate_optimisers.py particle-swarm-optimization  # 200 seed
 
 ## Context and authorship
 
-Practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026.
+Practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. Author: Alan Salazar.
 
 ## Licence
 

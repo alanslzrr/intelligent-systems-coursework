@@ -47,7 +47,7 @@ python evaluation/evaluate_optimisers.py ga-traveling-salesman  # 30 seeded runs
 
 ## Context and authorship
 
-Practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. The script completes a template supplied by the course: the operators marked as tasks in the code are the solution.
+Practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. Author: Alan Salazar. The script completes a template supplied by the course: the operators marked as tasks in the code are the solution.
 
 ## Licence
 
