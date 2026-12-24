@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Python environments
+.venv/
+venv/
+*/.venv/
+*/venv/
+
+# Python cache and build
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.eggs/
+*.egg-info/
+build/
+dist/
+
+# Logs
+*.log
+
+# Archives
+*.zip
+.claude
