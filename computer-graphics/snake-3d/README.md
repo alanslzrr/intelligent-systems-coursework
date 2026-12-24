@@ -72,9 +72,9 @@ stateDiagram-v2
 
 | Phase | Content | Recording |
 | --- | --- | --- |
-| 1 | Window, axes, and reference grid | [PNG](<FasesCompletadas/Screenshot 2025-11-16 203258_Untill_Fase1.png>) |
-| 2 | Flat board and orbital camera | [GIF](FasesCompletadas/Untill_Fase2.gif) |
-| 3 | Snake on the flat board, then on the voxel cube | [GIF](FasesCompletadas/Untill_Fase3.gif), [GIF](FasesCompletadas/Hasta_Fase3.gif) |
+| 1 | Window, axes, and reference grid | [PNG](FasesCompletadas/Hasta_Fase1.png) |
+| 2 | Flat board and orbital camera | [GIF](FasesCompletadas/Hasta_Fase2.gif) |
+| 3 | Snake on the flat board, then on the voxel cube | [GIF](FasesCompletadas/Hasta_Fase3_tablero.gif), [GIF](FasesCompletadas/Hasta_Fase3.gif) |
 | 4 | Discrete movement on the front face | [GIF](FasesCompletadas/Hasta_Fase4.gif) |
 | 5 | Transitions between faces | [GIF](FasesCompletadas/Hasta_Fase5.gif) |
 | 6–7 | Food, growth, and lighting | [GIF](FasesCompletadas/Hasta_Fase7.gif) |
