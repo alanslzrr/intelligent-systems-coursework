@@ -192,7 +192,7 @@ if __name__ == "__main__":
     f1_ga = f1_score(y_test, y_pred_ga, average='macro')
     f1_vanilla = f1_score(y_test, y_pred_vanilla, average='macro')
 
-    print("RESULTS COMPArielON")
+    print("RESULTS COMPARISON")
     print(f"{'Metric':<15} | {'GA Perceptron':<15} | {'Vanilla Perceptron':<15}")
     print(f"{'Accuracy':<15} | {acc_ga:<15.4f} | {acc_vanilla:<15.4f}")
     print(f"{'F1-Score':<15} | {f1_ga:<15.4f} | {f1_vanilla:<15.4f}")

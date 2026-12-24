@@ -168,7 +168,7 @@ def test_normalization_consistency():
     frame = np.full((IMAGE_SIZE, IMAGE_SIZE, 3), gray_value, dtype=np.uint8)
     webcam_output = preprocess_webcam_frame(frame)
     
-    # convert train output to numpy for compArielon
+    # convert train output to numpy for comparison
     train_numpy = tensor_to_numpy(train_output)
     
     # should be very close (allowing for tiny differences due to grayscale conversion)

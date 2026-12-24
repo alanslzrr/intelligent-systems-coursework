@@ -116,7 +116,7 @@ def test_onnx_parity():
     matches = np.sum(pytorch_preds == onnx_preds)
     print(f"\nprediction agreement: {matches}/{len(labels)} ({100 * matches / len(labels):.1f}%)")
     
-    # detailed compArielon
+    # detailed comparison
     mismatches = []
     for i in range(len(labels)):
         if pytorch_preds[i] != onnx_preds[i]:

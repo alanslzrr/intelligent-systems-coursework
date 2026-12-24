@@ -112,7 +112,7 @@ if __name__ == "__main__":
     X, y = get_data()
     n_features = X.shape[1]
 
-    # Initialize two identical models for a fair compArielon
+    # Initialize two identical models for a fair comparison
     model_hc = Perceptron(n_features)
     model_sa = Perceptron(n_features)
 
