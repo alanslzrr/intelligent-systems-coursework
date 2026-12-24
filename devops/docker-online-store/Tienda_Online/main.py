@@ -21,7 +21,7 @@ def main() -> None:
         tipo="administrador", nombre="Admin", email="admin@example.com"
     )
     #  registramos un administrador para cumplir el requisito
-    print(admin1.is_admin())
+    print(f"Administrador registrado: {admin1.is_admin()}")
 
     #  cremos cinco productos de diferentes categorías
     p1 = ProductoElectronico(nombre="Portátil", precio=999.99, stock=10, meses_garantia=24)   
