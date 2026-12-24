@@ -1,5 +1,5 @@
 """
-Orquestador del pipeline de EDA basado en el notebook `proyecto_00_eda[1].ipynb`.
+Orquestador del pipeline de EDA basado en el notebook `proyecto_00_eda.ipynb`.
 
 Flujo a alto nivel:
 1. Carga de datos crudos desde `proy_supermercado_dev.csv`.

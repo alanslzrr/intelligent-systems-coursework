@@ -5,7 +5,7 @@ Script: Análisis de Vista General del Dataset
 OBJETIVO
 --------
 Proporcionar una vista estructural inicial del dataset original, similar al
-paso 1.1 del notebook `proyecto_00_eda[1].ipynb`:
+paso 1.1 del notebook `proyecto_00_eda.ipynb`:
 
 - Dimensiones y primeras filas.
 - Tipos de datos.
