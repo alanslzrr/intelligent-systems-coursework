@@ -68,7 +68,6 @@ The exported model is not included in the repository, so training and export mus
 
 - The model is trained on centred catalogue images with a uniform background. The report describes a pullover shown to the webcam that was recognised with a confidence of only 35.9%.
 - The results come from one training run without a fixed comparison against other architectures.
-- `artifacts/model.onnx.data` belongs to an earlier export whose graph file was not kept. It cannot be loaded.
 
 ## Context and authorship
 
