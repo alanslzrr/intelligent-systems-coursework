@@ -1,0 +1,125 @@
+{
+  "tsp-ant-colony": {
+    "sp11": {
+      "aco_seed_42": 136.0,
+      "aco_seed_42_iteration": 95,
+      "aco_seeds_0_to_19": {
+        "runs": 20,
+        "mean": 136.55,
+        "std": 0.8646,
+        "best": 136.0,
+        "worst": 138.0
+      },
+      "runs_at_optimum": 0,
+      "held_karp_optimum": 133.0
+    },
+    "sgb128": {
+      "aco_seed_42": 21752.0,
+      "aco_seed_42_iteration": 101,
+      "aco_seeds_0_to_4": {
+        "runs": 5,
+        "mean": 21924.2,
+        "std": 106.5052,
+        "best": 21815.0,
+        "worst": 22096.0
+      },
+      "nearest_neighbour_best_of_128": 24993.0,
+      "nearest_neighbour_2opt_best_of_128": 21111.0
+    }
+  },
+  "ga-traveling-salesman": {
+    "ga_seeds": {
+      "runs": 30,
+      "mean": 950.2172,
+      "std": 56.6903,
+      "best": 871.1174,
+      "worst": 1093.3285
+    },
+    "held_karp_optimum": 871.1174,
+    "runs_at_optimum": 3,
+    "mean_gap_percent": 9.08
+  },
+  "particle-swarm-optimization": {
+    "Rastrigin": {
+      "Global best": {
+        "runs": 200,
+        "mean": 0.3035,
+        "std": 0.5468,
+        "best": 0.0,
+        "worst": 3.9798,
+        "runs_at_minimum": 145
+      },
+      "Von Neumann": {
+        "runs": 200,
+        "mean": 0.0348,
+        "std": 0.1829,
+        "best": 0.0,
+        "worst": 0.995,
+        "runs_at_minimum": 193
+      },
+      "Dynamic ring": {
+        "runs": 200,
+        "mean": 0.0597,
+        "std": 0.2363,
+        "best": 0.0,
+        "worst": 0.995,
+        "runs_at_minimum": 187
+      }
+    },
+    "Rosenbrock": {
+      "Global best": {
+        "runs": 200,
+        "mean": 0.0,
+        "std": 0.0,
+        "best": 0.0,
+        "worst": 0.0,
+        "runs_at_minimum": 200
+      },
+      "Von Neumann": {
+        "runs": 200,
+        "mean": 0.0,
+        "std": 0.0,
+        "best": 0.0,
+        "worst": 0.0,
+        "runs_at_minimum": 200
+      },
+      "Dynamic ring": {
+        "runs": 200,
+        "mean": 0.0,
+        "std": 0.0,
+        "best": 0.0,
+        "worst": 0.0,
+        "runs_at_minimum": 200
+      }
+    }
+  },
+  "pso-combinatorial-optimization": {
+    "pso_seeds": {
+      "runs": 100,
+      "mean": 277.6,
+      "std": 1.7436,
+      "best": 278.0,
+      "worst": 270.0
+    },
+    "dynamic_programming_optimum": 278,
+    "runs_at_optimum": 95
+  },
+  "hill-climbing": {
+    "Hill climbing": {
+      "runs": 100,
+      "mean_initial_score": 0.5161,
+      "mean_final_score": 0.8659,
+      "runs_with_perfect_score": 69,
+      "median_iterations_to_perfect_score": 56.0,
+      "median_neighbours_to_perfect_score": 56.0
+    },
+    "Steepest ascent": {
+      "runs": 100,
+      "mean_initial_score": 0.5161,
+      "mean_final_score": 0.7797,
+      "runs_with_perfect_score": 55,
+      "median_iterations_to_perfect_score": 8.0,
+      "median_neighbours_to_perfect_score": 160.0
+    }
+  }
+}
