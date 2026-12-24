@@ -1,61 +1,51 @@
-# 05 — Word Embeddings
+# Word Embeddings
 
-[← Back to portfolio](../README.md)
+Exercises on dense word representations. Pre-trained GloVe vectors are queried for similar words and analogies with Gensim, a Word2Vec model is trained on a toy corpus, and two PyTorch modules are written: a mean-pooled embedding classifier and the forward pass of skip-gram.
 
-## What this is about
+## Results
 
-Up to this point, words were just strings or one-hot vectors — every word equally distant from every other. This folder introduces **dense word embeddings**: real-valued vectors where geometric distance corresponds to semantic similarity. This is the conceptual bridge from symbolic NLP to neural NLP.
+Queries on `glove-wiki-gigaword-50` (50 dimensions), scored by cosine similarity:
 
-## Concepts covered
+| Query | Result |
+|---|---|
+| Words most similar to *king* | *prince* 0.8236, *queen* 0.7839, *ii* 0.7746, *emperor* 0.7736, *son* 0.7667 |
+| *king - man + woman* | *queen* 0.8524 |
+| *paris - france + spain* | *aires* 0.8409; the expected answer is *madrid* |
 
-### The big idea: distributional semantics
-> "You shall know a word by the company it keeps." — J. R. Firth
+The second analogy fails with these vectors, which shows that vector arithmetic does not solve every relation of this type.
 
-Words appearing in similar contexts get similar vectors. This is *learned*, not annotated.
+## Method
 
-### Pre-trained embeddings
-- **Word2Vec** (Mikolov, 2013): Skip-gram and CBOW
-- **GloVe** (Pennington, 2014): factorization of the global co-occurrence matrix
-- Loaded via `gensim.downloader`; queried with `most_similar(...)`
+| Exercise | Implementation | State |
+|---|---|---|
+| Pre-trained vectors | `gensim.downloader`, `most_similar` | Evaluated with the queries above |
+| Word2Vec | Gensim `Word2Vec`, 50 dimensions, window of 3, minimum count of 1 | Trained on five sentences |
+| Embedding classifier | `Embedding`, mean over the sequence, `Linear` | Forward pass on random input; not trained |
+| Skip-gram | Separate embedding matrices for centre and context words, scored by dot product | Forward pass only, as the statement requests |
 
-### Word analogies
-The famous geometric property:
-$$\text{vec}(\text{king}) - \text{vec}(\text{man}) + \text{vec}(\text{woman}) \approx \text{vec}(\text{queen})$$
-
-Tested directly with vector arithmetic.
-
-### Skip-gram architecture
-- Two matrices: `center_embeddings` (V × d) and `context_embeddings` (V × d)
-- Score for `(center, context)` = dot product of the two vectors
-- Training objective: maximize the probability of true context words, minimize for negatives (negative sampling)
-- A **forward pass** is implemented from scratch in PyTorch
-
-### Embeddings inside neural networks
-A small classifier built on top of an embedding layer:
-```
-tokens → Embedding (V × d) → mean-pool over sequence → Linear → softmax
-```
-This is the simplest possible "neural bag of words" — and the template for the RNN/LSTM models in the next folder.
-
-## Why this matters
-
-Embeddings are the input to every neural NLP model. Understanding *how* they encode meaning — and *what* they fail to encode (polysemy, context) — sets up why RNNs/LSTMs and BERT exist.
+The mean-pooled classifier ignores word order. The recurrent models in [rnn-lstm](../rnn-lstm/) remove this restriction.
 
 ## Files
 
-| File | Purpose |
+| File | Content |
 |---|---|
-| [S07_1_exercises.ipynb](S07_1_exercises.ipynb) | Pre-trained embeddings, analogies, custom Word2Vec, Skip-gram from scratch |
+| [`S07_1_exercises.ipynb`](S07_1_exercises.ipynb) | Statements, solutions and saved outputs |
 
-## How to run
+## Getting started
 
 ```bash
-pip install gensim torch
+cd natural-language-processing/embeddings
+pip install jupyter gensim torch
 jupyter notebook S07_1_exercises.ipynb
 ```
 
-The first run downloads pre-trained vectors (~hundreds of MB).
+The first run downloads the GloVe vectors, about 66 MB, to the Gensim data folder.
 
----
+## Limitations
 
-[← Text Classification](../text-classification/README.md) · [Back to portfolio](../README.md) · [Next: RNN & LSTM →](../rnn-lstm/README.md)
+- Five sentences are not enough to learn meaningful Word2Vec vectors. The exercise only demonstrates the training interface.
+- The PyTorch modules are checked with random input and have no accuracy figures.
+
+## Context and authorship
+
+Completed by Alan Salazar for the *Speech and Language Processing* course at UIE. The statements belong to the course. The GloVe vectors are the work of J. Pennington, R. Socher and C. D. Manning (Stanford University) and are distributed through Gensim. Part of [Natural Language and Speech Processing](../README.md).
