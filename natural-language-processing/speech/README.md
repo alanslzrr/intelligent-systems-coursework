@@ -22,7 +22,7 @@ Two notebooks on speech processing with pre-trained models. The first covers tra
 
 | Stage | Component | Observed result |
 |---|---|---|
-| Recognition, local | Whisper `turbo` | Full recording transcribed: 6,779 words |
+| Recognition, local | Whisper `turbo` | Complete audio file (one quarter of the episode) transcribed: 6,779 words |
 | Recognition, external | Google Web Speech API through SpeechRecognition | 13 of the 14 words of one synthesised sentence recognised; "to" returned as "toe" |
 | Synthesis, local | Tacotron 2 with HiFi-GAN, English | 6.5 s after silence trimming |
 | Synthesis, external | gTTS, English | 5.6 s |

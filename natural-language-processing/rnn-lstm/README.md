@@ -77,7 +77,7 @@ pip install jupyter torch pandas scikit-learn
 jupyter notebook S09_lab02_LSTM.ipynb
 ```
 
-The notebook uses CUDA when available and the CPU otherwise. A repeated run on the CPU with PyTorch 2.16.0 reproduced the saved metrics exactly.
+The notebook uses CUDA when available and the CPU otherwise.
 
 ## Limitations
 
