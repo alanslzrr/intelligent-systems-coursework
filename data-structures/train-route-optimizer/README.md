@@ -1,97 +1,87 @@
+# Train Route Optimizer
 
-# Graph-based Train Route Optimizer
+A C++11 console program that models a simplified railway network of Galicia as a weighted, undirected graph and answers two questions for any pair of stations: which routes exist, and which one is the fastest. A depth-first search lists every simple path, and Dijkstra's algorithm and a queue-based search compute the minimum travel time. The graph and the algorithms are implemented with the C++ standard library only. The project is an academic exercise in data structures.
 
-[![C++ Version](https://img.shields.io/badge/C%2B%2B-11-blue.svg)](https://en.cppreference.com/w/cpp/11)
-[![STL](https://img.shields.io/badge/STL-C%2B%2B-green.svg)](https://en.cppreference.com/w/cpp/container)
+![Map of the network with 14 stations, three lines, and the travel time in minutes on each connection](images/RED-Trains.jpg)
 
+*Network used by the program: 14 stations, 15 two-way connections, and travel times in minutes. The numbers in brackets are the vertex indices; Noia is vertex 10.*
 
-## Project Overview
+## Results
 
-This project implements a graph-based train route optimizer for the Xunta de Galicia's mobility project in the western region of Spain. The system models the train network as a weighted, undirected graph where nodes represent cities/towns and edges represent train connections with their associated travel times.
+The following results come from running the program in this folder.
 
-![Train Network Graph](images/RED-Trains.jpg)
+| Origin | Destination | Simple paths | Fastest route | Minutes |
+| --- | --- | ---: | --- | ---: |
+| A Coruña (0) | Forcarei (8) | 3 | 0 → 1 → 9 → 8 | 45 |
+| A Coruña (0) | Vigo (5) | 3 | 0 → 1 → 2 → 3 → 4 → 5 | 80 |
+| Sanxenxo (6) | Orense (12) | 4 | 6 → 7 → 4 → 8 → 11 → 12 | 65 |
 
-## Problem Statement
+Output for the first query:
 
-The main objectives of this project are:
-1. Computationally represent the train network using appropriate data structures.
-2. Find all possible routes between any two given cities/towns.
-3. Determine the optimal route with the shortest travel time between two points.
+```text
+--- PATHS BETWEEN VERTICES [0, 8]
+Paths from 0 to 8:
+0 -> 1 -> 2 -> 3 -> 4 -> 8	Cost: 72
+0 -> 1 -> 9 -> 8	Cost: 45
+0 -> 1 -> 13 -> 12 -> 11 -> 8	Cost: 97
 
-## Technologies Used
+--- MINIMUM PATH BETWEEN VERTICES [0, 8] - DIJKSTRA
+Shortest path using Dijkstra: 0 -> 1 -> 9 -> 8
+Cost: 45
 
-- C++11
-- Standard Template Library (STL)
-- Object-Oriented Programming (OOP)
-- Graph Theory
+--- MINIMUM PATH BETWEEN VERTICES [0, 8] - MODIFIED BFS
+Shortest path using modified BFS: 0 -> 1 -> 9 -> 8
+Cost: 45
+```
 
-## Project Structure
+## Method
 
-The project is structured around a `GrafoDP` class that represents the train network. Key components include:
+The `GrafoDP` class stores the network as an adjacency list, `vector<vector<Edge>>`, where each `Edge` holds a destination vertex and a weight. Every connection is inserted in both directions.
 
-- `Edge` struct: Represents connections between cities with associated weights (travel times).
-- `GrafoDP` class: The main class that encapsulates the graph structure and algorithms.
-- Vector of adjacency lists: Used to represent the graph efficiently.
-- Various methods for graph manipulation and path finding.
+| Method | Algorithm | Purpose | Time complexity |
+| --- | --- | --- | --- |
+| `Caminos` | Recursive depth-first search with backtracking | List all simple paths and their cost | Exponential in the worst case |
+| `Camino_Minimo_Dijkstra` | Dijkstra with a binary heap (`priority_queue`) | Minimum-cost path | O((V + E) log V) |
+| `Camino_Minimo_BFS` | FIFO queue that inserts a vertex again when its distance improves | Minimum-cost path, for comparison | O(V · E) in the worst case |
 
-## Key Features
+The third method is labelled "modified BFS" in the program. A plain breadth-first search minimises the number of edges, not the cost; the re-insertion makes it a queue-based variant of the Bellman–Ford algorithm.
 
-1. **Graph Representation**: Utilizes an adjacency list representation for efficient storage and traversal of the graph.
-2. **Bidirectional Connections**: All train connections are modeled as bidirectional edges.
-3. **Weighted Edges**: Each connection has an associated weight representing the travel time in minutes.
-4. **Multiple Path Finding**: Implements algorithms to find all possible paths between two points.
-5. **Optimal Route Calculation**: Determines the shortest path in terms of total travel time.
-6. **User Interaction**: Allows users to input origin and destination cities to find routes.
+## Repository structure
 
-## Algorithms Implemented
+```text
+train-route-optimizer/
+├── graph_program.cpp     Graph class, algorithms, network data, and console interface
+└── images/
+    └── RED-Trains.jpg    Map of the network and source of the travel times
+```
 
-1. **Depth-First Search (DFS)**: Used in the `Caminos` method to find all possible paths between two vertices.
-2. **Dijkstra's Algorithm**: Implemented in `Camino_Minimo_Dijkstra` to find the shortest path between two vertices.
-3. **Modified Breadth-First Search (BFS)**: Used in `Camino_Minimo_BFS` as an alternative method to find the shortest path.
+## Getting started
 
-## How to Use
+Requirement: a compiler with C++11 support.
 
-1. Compile the C++ program using a C++11 compatible compiler.
-2. Run the executable.
-3. The program will display the graph structure.
-4. Enter the index of the origin city when prompted.
-5. Enter the index of the destination city when prompted.
-6. The program will output:
-   - All possible paths between the origin and destination
-   - The shortest path using Dijkstra's algorithm
-   - The shortest path using the modified BFS algorithm
+```bash
+cd data-structures/train-route-optimizer
+clang++ -std=c++11 -Wall -Wextra -o route_optimizer graph_program.cpp    # or g++
+./route_optimizer
+```
 
-## Sample Output
+The program prints the graph and asks for the source and destination vertices, each an integer between 0 and 13. Invalid entries are rejected and requested again. The input can also be piped:
 
-The program provides detailed output showing the graph structure and the results of path-finding algorithms. Here are two example outputs:
+```bash
+printf '0\n8\n' | ./route_optimizer
+```
 
-### Graph Structure
-![Graph Structure Output](images/Locations.jpg)
+## Limitations
 
-This image shows the structure of the graph, detailing each vertex (city) with its connections (adjacent cities) and the associated travel times.
+- The network is defined in the source code; stations and connections cannot be loaded from a file.
+- The travel times are the values of the exercise map and do not represent real timetables.
+- Transfers between lines and waiting times are not modelled.
+- Stations are selected by index, not by name.
 
-### Path Finding Results
-![Path Finding Results](images/Output.jpg)
+## Context and authorship
 
-This image demonstrates the output for a specific route query:
-- Origin: A Coruña (Vertex 0)
-- Destination: Forcarei (Vertex 8)
+Academic exercise by Alan Salazar on graphs and shortest-path algorithms, published in August 2024.
 
-The output includes:
-1. All possible paths between A Coruña and Forcarei, with their respective costs.
-2. The shortest path found using Dijkstra's algorithm.
-3. The shortest path found using the modified BFS algorithm.
+## Licence
 
-Both Dijkstra's algorithm and the modified BFS algorithm found the same optimal path: 0 -> 1 -> 9 -> 8, with a total cost of 45 minutes.
-
-## Visualization
-
-The train network visualization (FRED-Trains.jpg) helps in understanding the structure of the network, including the three lines (A, B, and C) and the travel times between stations.
-
-## Contributing
-
-Contributions to this project are welcome. Please fork the repository and submit a pull request with your proposed changes.
-
-## License
-
-This project is open-source and available under the MIT License.
+The code is distributed under the [MIT License](../../LICENSE) of the repository.
