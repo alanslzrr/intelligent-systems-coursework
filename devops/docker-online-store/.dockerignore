@@ -50,7 +50,8 @@ logs/
 *.key
 
 ## Documentación no necesaria dentro de la imagen
-Tienda_Online/README.md
+README.md
+docs/
 
 ## Diagramas
 **/*.uml
