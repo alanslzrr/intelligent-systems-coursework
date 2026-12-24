@@ -1,33 +1,66 @@
-# TSP using Ant Colony Optimization
+# Travelling Salesman Problem with Ant Colony Optimisation
 
-## What this is about
+Ant colony optimisation written in Python and NumPy and applied to two instances of the travelling salesman problem: SP11, with 11 cities, and SGB128, with 128 cities. The colony finds a tour of length 136 on SP11, 2.3% above the optimum of 133. On SGB128 it finds a tour of 21,752, which is 13.0% shorter than the best nearest neighbour tour and 3.0% longer than nearest neighbour with 2-opt.
 
-For this lab the goal was to solve the Traveling Salesman Problem using Ant Colony Optimization. The idea is to find the shortest route that visits every city exactly once and comes back to where you started. We tested the algorithm on two datasets, SP11 with 11 cities and SGB128 with 128 cities, both from [John Burkardt's distance matrix collection](https://people.sc.fsu.edu/~jburkardt/datasets/cities/cities.html).
+![Line chart of the best SGB128 tour found by the ant colony, which reaches 21,752 at iteration 101, below nearest neighbour at 24,993 and above nearest neighbour with 2-opt at 21,111](../evaluation/figures/aco_sgb128_convergence.png)
 
-## How ACO works
-
-ACO is inspired by how real ants find food. When an ant walks from the nest to a food source it leaves pheromone on the path. Other ants are more likely to follow paths with more pheromone, so over time the colony naturally converges toward shorter routes.
-
-In this implementation each ant starts at a random city and keeps choosing the next one based on two things: how much pheromone is on that edge and how close the city is. The closer a city is the more attractive it looks, and the more pheromone an edge has the more likely it is to be chosen. After all ants finish their tours the pheromone on every edge evaporates a little, and then each ant deposits pheromone on the edges it used. The amount it deposits depends on how short its tour was, so good tours get reinforced and bad ones fade out.
-
-## Parameters
-
-We used different settings for each dataset because the problems are very different in scale. For SP11 with only 11 cities the algorithm doesn't need much to converge, so 20 ants and 300 iterations is more than enough. For SGB128 with 128 cities the search space is much bigger so we increased it to 50 ants and 500 iterations. We also raised the heuristic weight from 2 to 3 for SGB128 so ants prefer nearby cities more aggressively from the start, which helps avoid wasting iterations on obviously bad paths. The evaporation rate was kept slower for SGB128 at 0.3 instead of 0.5 so the colony remembers good partial routes for longer.
+*Best tour length per iteration on SGB128 with the seed of the script (42).*
 
 ## Results
 
-### SP11
+| Method | SP11 | SGB128 |
+| --- | ---: | ---: |
+| Exact optimum, Held-Karp | **133** | Not computed |
+| Nearest neighbour with 2-opt, best of 128 starts | | **21,111** |
+| Ant colony, seed 42 | 136 | 21,752 |
+| Ant colony, mean of other seeds | 136.55 (20 seeds) | 21,924 (5 seeds) |
+| Nearest neighbour, best of 128 starts | | 24,993 |
 
-The algorithm found a tour with total distance 136 and it got there by iteration 95, meaning the remaining 205 iterations didn't improve anything. That makes sense for 11 cities since the search space is small enough that the colony locks onto a good solution pretty fast.
+With seed 42 the best tour appears at iteration 95 of 300 on SP11 and at iteration 101 of 500 on SGB128. None of the 20 additional runs on SP11 reaches the optimum. Source: [`evaluation/results.json`](../evaluation/results.json).
 
-The best tour found was 8 → 1 → 5 → 11 → 9 → 2 → 10 → 3 → 6 → 4 → 7 → 8, and we verified every edge manually against the distance matrix to confirm the total is exactly 136.
+## Method
 
-### SGB128
+Each ant starts in a random city and chooses the next one with a probability proportional to `pheromone^alpha * (1 / distance)^beta`. After every iteration the pheromone evaporates at rate `rho`, and each ant deposits an amount inversely proportional to the length of its tour.
 
-For 128 cities the algorithm found a tour with total distance 21752 and converged at iteration 101 out of 500. The run took about 25 seconds. The full tour visits all 128 cities without repeating any, and we verified the distance by recalculating it directly from the matrix.
+| Parameter | SP11 | SGB128 |
+| --- | ---: | ---: |
+| Ants | 20 | 50 |
+| Iterations | 300 | 500 |
+| Pheromone weight, alpha | 1 | 1 |
+| Distance weight, beta | 2 | 3 |
+| Evaporation rate, rho | 0.5 | 0.3 |
+| Deposit constant, Q | 100 | 100 |
 
-It is hard to say how close to optimal 21752 is since the exact optimum for 128 cities is not known. What we can say is that the algorithm stabilized quickly and running more iterations would likely not improve it much because pheromone trails already converged.
+## Repository structure
 
-## What I noticed
+| File | Content |
+| --- | --- |
+| `aco_tsp.py` | Algorithm and execution on both instances |
+| `sp11_dist.txt`, `sgb128_dist.txt` | Symmetric distance matrices |
 
-The most interesting thing was how different the convergence behavior was between the two datasets. SP11 converged in less than a third of the budget while SGB128 also converged surprisingly early at iteration 101. After that point both runs basically flat-lined. Increasing beta to 3 for SGB128 made a real difference, running it with beta 2 consistently gave tours above 23000 so that parameter choice actually mattered.
+## Getting started
+
+```bash
+cd advanced-machine-learning
+pip install -r requirements.txt
+python evaluation/evaluate_optimisers.py tsp-ant-colony   # comparison with the references
+
+cd tsp-ant-colony
+python aco_tsp.py
+```
+
+`aco_tsp.py` reads the matrices from the current folder, fixes the seed and takes about 30 seconds.
+
+## Limitations
+
+- The colony has no local search and no elitist deposit. The comparison with 2-opt shows that the tours can still be shortened by simple edge exchanges.
+- The exact optimum of SGB128 was not computed; 21,111 is the best tour found by a heuristic, not a lower bound.
+- The parameters were set by hand and no search over them is stored.
+
+## Context and authorship
+
+Laboratory practice of the Advanced Machine Learning course, Universidad Intercontinental de la Empresa (UIE), 2025-2026. The distance matrices come from [John Burkardt's collection](https://people.math.sc.edu/Burkardt/datasets/cities/cities.html): SP11 from Spaeth (1985), and SGB128, with road distances between 128 North American cities, from the Stanford GraphBase. The collection is distributed under the GNU LGPL.
+
+## Licence
+
+The code is distributed under the [MIT License](../../LICENSE) of the repository. The distance matrices keep their own terms.
