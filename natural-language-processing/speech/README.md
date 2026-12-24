@@ -1,143 +1,102 @@
-# 08 — Speech: ASR, TTS & Speech-to-Speech Translation
+# Speech Recognition, Synthesis and Translation
 
-[← Back to portfolio](../README.md)
+Two notebooks on speech processing with pre-trained models. The first covers transcription and translation with Whisper, speech synthesis with gTTS, audio event classification, and a spoken question-answering chain. The second builds an English-to-Spanish speech translation chain with Whisper, MarianMT and a VITS voice, and uses a local and an external service for both recognition and synthesis. The outputs were inspected qualitatively: no word error rate, translation metric or listening test was computed.
 
-## What this is about
+![Mel spectrograms of the same English sentence synthesised with Tacotron 2 and HiFi-GAN and with gTTS](figures/tts-mel-spectrograms.png)
 
-The course is *Speech and Language Processing* — and this folder is the speech track. Everything before this was text. Here the audio modality enters: **automatic speech recognition (ASR)**, **text-to-speech (TTS)**, **audio classification**, and a full **speech-to-speech translation pipeline** (English audio in → Spanish audio out) that chains all three with a neural machine-translation model.
+*Mel spectrograms (80 bands, up to 8 kHz) of the sentence "Direct your attention, repeat the effort, and your brain will adapt to that path.", computed from [`sentence.wav`](outputs/sentence.wav) and [`sentence_gtts.wav`](outputs/sentence_gtts.wav).*
 
-The two parts build on each other: Part A introduces each component in isolation, Part B integrates them into one production-style pipeline.
+## Results
 
-## Part A — ASR, TTS & Audio Classification
+### Speech exercises (`S13_1_exercises.ipynb`)
 
-### 1. Automatic Speech Recognition with Whisper
-- OpenAI's **Whisper** — encoder-decoder transformer trained on 680k hours of multilingual audio
-- Available sizes (`tiny`, `base`, `small`, `medium`, `large`) — accuracy vs. speed trade-off
-- The pipeline:
-  ```
-  audio (wav, mp3) ──► resample to 16 kHz ──► log-Mel spectrogram
-                                                   │
-                                                   ▼
-                                        Whisper encoder + decoder
-                                                   │
-                                                   ▼
-                                      transcript + per-segment timestamps
-  ```
-- **Language detection** is built-in (Whisper auto-detects from the first 30 s)
-- Translation mode: `task="translate"` translates *anything* into English without a separate MT model
-
-### 2. Text-to-Speech with gTTS
-- Google's free TTS API wrapped in `gtts`
-- Multilingual (`en`, `es`, `fr`, ...), with a `slow` flag for slower delivery
-- Output: MP3 saved to disk — minimal-friction TTS
-
-### 3. Audio classification
-- `MIT/ast-finetuned-audioset-10-10-0.4593` — Audio Spectrogram Transformer fine-tuned on **AudioSet** (527 classes)
-- Loads audio at 16 kHz with `librosa`, predicts top-k labels:
-  ```
-  Speech (0.92) · Narration (0.78) · Inside, small room (0.31) ...
-  ```
-
-### 4. Voice-powered Q&A pipeline
-End-to-end:
-```
-spoken question ──► Whisper (ASR) ──► text question
-                                          │
-                                          ▼
-                                   text generation model
-                                          │
-                                          ▼
-                              text answer ──► gTTS ──► spoken answer (mp3)
-```
-
-## Part B — Speech-to-Speech Translation
-
-A complete **English-audio → Spanish-audio** pipeline. Both **fully local** and **API-based** versions of every stage are implemented and compared.
-
-```
-English audio (Andrew Huberman podcast)
-        │
-        ▼
-┌──────────────────────────────────────┐
-│  Stage 1 — ASR                       │
-│  Local : Whisper Turbo (1.51 GB)     │
-│  API   : SpeechRecognition + Google  │
-└──────────────────────────────────────┘
-        │
-        ▼  English text
-┌──────────────────────────────────────┐
-│  Stage 2 — Machine Translation       │
-│  MarianMT — Helsinki-NLP/opus-mt-en-es│
-└──────────────────────────────────────┘
-        │
-        ▼  Spanish text
-┌──────────────────────────────────────┐
-│  Stage 3 — TTS                       │
-│  Local : Tacotron2 (112 MB)          │
-│           + HiFiGAN vocoder (113 MB) │
-│  API   : gTTS                        │
-└──────────────────────────────────────┘
-        │
-        ▼
-Spanish audio
-```
-
-### Whisper Turbo (ASR)
-- The latest Whisper variant, ~8× faster than `large-v3` with comparable accuracy
-- Workflow:
-  1. Load audio, resample to 16 kHz
-  2. Compute log-Mel spectrogram (`whisper.log_mel_spectrogram`)
-  3. Detect language with `model.detect_language(...)` — confirmed `en` for the podcast
-  4. Decode with `DecodingOptions(...)` for fine-grained control over beam search and temperature
-
-### Tacotron2 + HiFiGAN (Local TTS)
-A two-stage neural TTS:
-- **Tacotron2** (encoder–decoder): text → mel spectrogram
-- **HiFiGAN** (GAN-based vocoder): mel spectrogram → waveform
-- Decoder steps had to be increased to handle long sentences without truncation
-
-### MarianMT (Machine Translation)
-- `Helsinki-NLP/opus-mt-en-es` — a small, focused EN→ES transformer
-- Loaded via Hugging Face `transformers` with the standard `tokenize → generate → decode` flow
-
-### Local vs. API trade-offs
-| Stage | Local | API |
+| Task | Model | Observed result |
 |---|---|---|
-| ASR | Whisper Turbo (offline, 1.5 GB on disk) | Google Speech Recognition (online, free tier) |
-| TTS | Tacotron2 + HiFiGAN (offline, ~225 MB) | gTTS (online) |
+| Transcription of an English podcast | Whisper `base` and `tiny` | Language detected as English with probability 0.9950. `tiny` misspells the guest's name and inserts a sentence, repeated four times, that is absent from the `base` transcript |
+| Spanish to English translation | Whisper `base` | "...convertir voz en texto y traducir entre idiomas" becomes "...convert voice in text and translate between idioms" |
+| Transcription of the same Spanish clip | Whisper `tiny`, `base`, `small` | Identical text in 0.42, 0.59 and 1.77 s, loading time included |
+| Audio event classification | Audio Spectrogram Transformer, AudioSet | "Speech" ranked first for the three clips: 0.5890 (podcast), 0.9213 and 0.9244 (synthesised) |
+| Spoken question answering | Whisper `base`, GPT-2, gTTS | The question is transcribed correctly; GPT-2 repeats the prompt and continues with repetitive text, so the answer is not useful |
 
-The local stack runs without internet and keeps audio private; the API stack is faster on cold start but depends on connectivity and quota.
+### Speech translation lab (`lab_14_salazar_alan.ipynb`)
 
-## Why this matters
+| Stage | Component | Observed result |
+|---|---|---|
+| Recognition, local | Whisper `turbo` | Full recording transcribed: 6,779 words |
+| Recognition, external | Google Web Speech API through SpeechRecognition | 13 of the 14 words of one synthesised sentence recognised; "to" returned as "toe" |
+| Synthesis, local | Tacotron 2 with HiFi-GAN, English | 6.5 s after silence trimming |
+| Synthesis, external | gTTS, English | 5.6 s |
+| Translation, local | MarianMT `opus-mt-en-es` | 110 Spanish words from the first 512 input tokens |
+| Synthesis, local | VITS, Spanish (`css10`) | 45.4 s of speech, generated in 1.45 s on the CPU |
 
-ASR and TTS are the last bridges between humans and language models. Speech-to-speech translation used to require a research lab — with Whisper + MarianMT + Tacotron2 it is a notebook. The exercise also makes the modular nature of these pipelines concrete: any stage can be swapped (e.g., MarianMT → NLLB, Tacotron2 → VITS) without touching the others.
+## Method
+
+The speech translation chain runs locally on the CPU:
+
+```mermaid
+flowchart LR
+    A[English recording] --> B[Whisper turbo]
+    B --> C[English transcript]
+    C --> D[MarianMT, first 512 tokens]
+    D --> E[Spanish text]
+    E --> F[VITS css10]
+    F --> G[Spanish waveform]
+```
+
+- **Recognition.** Whisper resamples the audio to 16 kHz and computes a log-Mel spectrogram. The lab first decodes a 30-second window with the low-level interface, then transcribes the complete recording.
+- **Translation.** The transcript exceeds the input length of MarianMT. After an index error, truncation to 512 tokens was enabled, so the remaining text is not translated.
+- **Synthesis.** Coqui TTS provides the English Tacotron 2 model with a HiFi-GAN vocoder and the Spanish VITS model. The decoder limit of Tacotron 2 is set to 700 steps.
+
+The external services require an internet connection. The local models only require it for the first download.
 
 ## Files
 
-| File | Purpose |
+| File | Content |
 |---|---|
-| [S13_1_exercises.ipynb](S13_1_exercises.ipynb) | Whisper, gTTS, audio classification, voice Q&A pipeline |
-| [lab_14_salazar_alan.ipynb](lab_14_salazar_alan.ipynb) | Speech-to-speech translation pipeline |
-| `example/` | Sample audio fixtures (podcasts, generated TTS) |
-| `outputs/` | Generated MP3s and WAVs from the exercises |
-| `andrew_huberman_podcast.wav` | Source English audio (gitignored — fetch separately) |
-| `requirements_s14.txt` | Pinned dependencies for the S2S translation lab |
+| [`S13_1_exercises.ipynb`](S13_1_exercises.ipynb) | Whisper, gTTS, audio classification, spoken question answering |
+| [`lab_14_salazar_alan.ipynb`](lab_14_salazar_alan.ipynb) | Local and external recognition and synthesis; speech translation |
+| `outputs/` | Audio clips generated by both notebooks. `question.wav` and `sentence_gtts.wav` contain MP3 data despite the extension |
+| `figures/` | Figure used in this document |
+| `requirements_s14.txt` | Dependencies of the translation lab |
 
-## How to run
+## Getting started
+
+[FFmpeg](https://ffmpeg.org/) must be installed. The notebooks read a podcast recording that is not distributed; any English speech recording can take its place. The following commands use one of the generated clips:
 
 ```bash
-# Common deps
-pip install openai-whisper gtts librosa soundfile transformers torch
-
-# Extra deps for the translation lab
-pip install -r requirements_s14.txt
-
-jupyter notebook S13_1_exercises.ipynb        # ASR + TTS + classification
-jupyter notebook lab_14_salazar_alan.ipynb    # speech-to-speech translation
+cd natural-language-processing/speech
+mkdir -p example
+cp outputs/sentence.wav example/andrew_huberman_podcast.wav
+cp outputs/sentence.wav andrew_huberman_podcast.wav
 ```
 
-First runs download Whisper weights, MarianMT (~300 MB), Tacotron2 (~112 MB) and HiFiGAN (~113 MB).
+Speech exercises, Python 3.12:
 
----
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install jupyter openai-whisper gtts transformers torch torchaudio librosa soundfile
+jupyter notebook S13_1_exercises.ipynb
+```
 
-[← LLMs & RAG](../llms-and-rag/README.md) · [Back to portfolio](../README.md) · [Next: RAG Financial Chatbot →](../rag-financial-chatbot/README.md)
+Speech translation lab, Python 3.11, in a separate environment because Coqui TTS 0.22 does not support Python 3.12:
+
+```bash
+python3.11 -m venv .venv-s14
+source .venv-s14/bin/activate
+pip install -r requirements_s14.txt "torch==2.8.0" "torchaudio==2.8.0"
+jupyter notebook lab_14_salazar_alan.ipynb
+```
+
+PyTorch is pinned because Coqui TTS 0.22 cannot be imported with PyTorch 2.16. The first run downloads the models, of which Whisper `turbo` is the largest (1.51 GB).
+
+## Limitations
+
+- The original recording is not included, so the saved transcripts cannot be reproduced exactly.
+- The Spanish translation covers only the beginning of the recording. It omits and alters parts of the source text.
+- The synthesised Spanish speech is held in memory. The notebook defines an output path but does not write the file, which is therefore not in `outputs/`.
+- The processing times come from single runs on one computer.
+
+## Context and authorship
+
+Completed by Alan Salazar for the *Speech and Language Processing* course at UIE; the statements belong to the course. The recording is an interview with Dr. Andrew Huberman from a third-party podcast and is used only as test input. The models belong to their authors: OpenAI (Whisper, GPT-2), Helsinki-NLP (MarianMT), MIT (Audio Spectrogram Transformer) and the Coqui TTS project. Part of [Natural Language and Speech Processing](../README.md).
