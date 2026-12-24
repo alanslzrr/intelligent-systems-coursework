@@ -131,7 +131,7 @@ if st.button("Calcular Ruta Más Corta"):
             path_edges = list(zip(path_adjusted[:-1], path_adjusted[1:]))
 
             # Configuración de PyVis
-            net = Network(height="600px", width="100%", directed=True)
+            net = Network(height="600px", width="100%", directed=True, cdn_resources="remote")
             net.toggle_physics(True)
             net.set_options("""
                 var options = {
@@ -197,15 +197,15 @@ if st.button("Calcular Ruta Más Corta"):
             # Añadir nodos al grafo
             for node in G_adjusted.nodes:
                 node_color = get_node_color(node)
-                title_info = f"<b>{node}</b>"
+                title_info = node
                 if node in delayed_stations:
-                    title_info += f"<br>Retraso: {st.session_state.delays[node]} minutos"
+                    title_info += f"\nRetraso: {st.session_state.delays[node]} minutos"
                 if node in path_adjusted:
-                    title_info += "<br>Parte de la ruta seleccionada"
+                    title_info += "\nParte de la ruta seleccionada"
                 if node == start_station:
-                    title_info += "<br>Estación de inicio"
+                    title_info += "\nEstación de inicio"
                 if node == end_station:
-                    title_info += "<br>Estación de destino"
+                    title_info += "\nEstación de destino"
 
                 net.add_node(
                     node,
@@ -220,9 +220,9 @@ if st.button("Calcular Ruta Más Corta"):
                 edge_width = 2 if (edge[0], edge[1]) in path_edges else 1
                 base_title = f"Tiempo original: {edge[2]['original_time']} min"
                 if edge[2]['delay'] > 0:
-                    base_title += f"<br>Retraso: +{edge[2]['delay']} min"
+                    base_title += f"\nRetraso: +{edge[2]['delay']} min"
                 if (edge[0], edge[1]) in path_edges:
-                    base_title += "<br>Parte de la ruta seleccionada"
+                    base_title += "\nParte de la ruta seleccionada"
 
                 net.add_edge(
                     edge[0],
@@ -233,10 +233,8 @@ if st.button("Calcular Ruta Más Corta"):
                 )
 
             # Generar y mostrar el grafo
-            net.save_graph("graph.html")
-            with open("graph.html", "r", encoding="utf-8") as f:
-                html_content = f.read()
-            st.components.v1.html(html_content, height=600)
+            html_content = net.generate_html()
+            st.iframe(html_content, height=620)
 
         else:
             st.error("No hay ruta disponible entre las estaciones seleccionadas.")
