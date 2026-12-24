@@ -49,8 +49,15 @@ class TiendaService:
         usuario = self.usuarios.get(usuario_id)  
         if not isinstance(usuario, Cliente):  # Verifico que el usuario exista y sea de tipo cliente
             return None  
+        cantidades: Dict[str, int] = {}  # Agrupo las cantidades por producto para comprobar el stock sobre el total pedido
+        for prod_id, cantidad in items:
+            if cantidad <= 0:  # Rechazo el pedido completo si alguna cantidad no es positiva
+                return None
+            cantidades[prod_id] = cantidades.get(prod_id, 0) + cantidad
+        if not cantidades:  # Un pedido sin líneas no es válido
+            return None
         lineas: List[Tuple[Producto, int]] = []  # Preparo una lista para almacenar las líneas con objetos producto y cantidades
-        for prod_id, cantidad in items:   
+        for prod_id, cantidad in cantidades.items():
             producto = self.productos.get(prod_id)  
             if producto is None:  
                 return None  
