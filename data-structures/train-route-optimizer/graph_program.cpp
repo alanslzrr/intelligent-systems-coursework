@@ -1,10 +1,12 @@
 // Libraries
+#include <functional>
 #include <iostream>
-#include <vector>
-#include <queue>
-#include <stack>
 #include <limits>
+#include <queue>
+#include <sstream>
+#include <stack>
 #include <string>
+#include <vector>
 using namespace std;
 
 // Define the Edge structure
@@ -61,7 +63,7 @@ class GrafoDP {
 
   // Method to find and display all possible paths between two vertices
   void Caminos(int VO, int VD);
-  void Buscar_CaminosAux(int V_Actual, int VD, vector<bool>& Visto, vector<int>& Ruta, int& Peso_T);
+  void Buscar_CaminosAux(int V_Actual, int VD, vector<bool>& Visto, vector<int>& Ruta, float& Peso_T);
 
   // Method to find and display the minimum path between two vertices using Dijkstra
   void Camino_Minimo_Dijkstra(int VO, int VD);
@@ -74,13 +76,13 @@ class GrafoDP {
 void GrafoDP::Caminos(int VO, int VD) {
     vector<bool> Visto(V, false);
     vector<int> Ruta;
-    int Peso_T = 0;
+    float Peso_T = 0;
     cout << "Paths from " << VO << " to " << VD << ":" << endl;
     Buscar_CaminosAux(VO, VD, Visto, Ruta, Peso_T);
 }
 
 // Auxiliary function to search for paths between two vertices
-void GrafoDP::Buscar_CaminosAux(int V_Actual, int VD, vector<bool>& Visto, vector<int>& Ruta, int& Peso_T) {
+void GrafoDP::Buscar_CaminosAux(int V_Actual, int VD, vector<bool>& Visto, vector<int>& Ruta, float& Peso_T) {
     Visto[V_Actual] = true;
     Ruta.push_back(V_Actual);
     
@@ -94,7 +96,7 @@ void GrafoDP::Buscar_CaminosAux(int V_Actual, int VD, vector<bool>& Visto, vecto
     } else {
         for (const Edge& e : adjList[V_Actual]) {
             if (!Visto[e.to]) {
-                int peso_original = Peso_T;
+                float peso_original = Peso_T;
                 Peso_T += e.weight;
                 Buscar_CaminosAux(e.to, VD, Visto, Ruta, Peso_T);
                 Peso_T = peso_original; // Restore the original weight when backtracking
@@ -137,6 +139,11 @@ void GrafoDP::Camino_Minimo_Dijkstra(int VO, int VD) {
         }
     }
     
+    if (dist[VD] == numeric_limits<float>::max()) {
+        cout << "There is no path from " << VO << " to " << VD << endl;
+        return;
+    }
+
     // Reconstruct the path
     stack<int> path;
     int u = VD;
@@ -184,7 +191,7 @@ void GrafoDP::Camino_Minimo_BFS(int VO, int VD) {
 
     stack<int> camino;
     int nodo_actual = VD;
-    if (prev[nodo_actual] == -1) {
+    if (dist[VD] == numeric_limits<float>::max()) {
         cout << "There is no path from " << VO << " to " << VD << endl;
         return;
     }
@@ -204,6 +211,24 @@ void GrafoDP::Camino_Minimo_BFS(int VO, int VD) {
     cout << "\nCost: " << dist[VD] << endl;
 }
 
+// Read a vertex index in [0, V - 1], asking again after an invalid entry.
+// Returns false when the input ends before a valid vertex is entered.
+bool Leer_Vertice(const string& mensaje, int V, int& vertice) {
+    string linea;
+    cout << mensaje;
+    while (getline(cin, linea)) {
+        istringstream entrada(linea);
+        int valor;
+        if (entrada >> valor && (entrada >> ws).eof() && valor >= 0 && valor < V) {
+            vertice = valor;
+            return true;
+        }
+        cout << "Invalid vertex. Enter an integer between 0 and " << V - 1 << "." << endl;
+        cout << mensaje;
+    }
+    return false;
+}
+
 int main() {
     // Define the city names corresponding to each index
     vector<string> nombres = {
@@ -221,7 +246,7 @@ int main() {
     GND.Agregar_Arista(1, 9, 15);
     GND.Agregar_Arista(1, 10, 20);
     GND.Agregar_Arista(1, 13, 35);
-    GND.Agregar_Arista(2, 3, 3);
+    GND.Agregar_Arista(2, 3, 10);
     GND.Agregar_Arista(3, 4, 15);
     GND.Agregar_Arista(4, 5, 25);
     GND.Agregar_Arista(4, 7, 8);
@@ -233,16 +258,17 @@ int main() {
     GND.Agregar_Arista(12,13,15);
 
     // Display the graph.
-    cout << "**** WEIGHTED DIRECTED GRAPH ****" << endl;
+    cout << "**** WEIGHTED UNDIRECTED GRAPH ****" << endl;
     GND.Muestra_GrafoDP();
     cout << endl;
 
     // Ask the user to enter the source and destination vertices.
     int vi, vf;
-    cout << "SOURCE VERTEX: ";
-    cin >> vi;
-    cout << "DESTINATION VERTEX: ";
-    cin >> vf;
+    const int V = static_cast<int>(nombres.size());
+    if (!Leer_Vertice("SOURCE VERTEX: ", V, vi) || !Leer_Vertice("DESTINATION VERTEX: ", V, vf)) {
+        cerr << "\nInput ended before both vertices were entered." << endl;
+        return 1;
+    }
     cout << endl;
 
     // Find and display all possible paths from source to destination.
