@@ -1,92 +1,72 @@
-# 02 — Tokenization, Regex, Unicode & Subwords (BPE)
+# Tokenization, Regular Expressions and Byte-Pair Encoding
 
-[← Back to portfolio](../README.md)
+Exercises on dividing text into sentences, words and subwords. They cover rule-based processing with regular expressions, sentence segmentation and tokenization with spaCy, type and token statistics, affix stripping, and a byte-pair encoding (BPE) learner written in plain Python.
 
-## What this is about
+## Results
 
-The very first step of any NLP system is splitting raw text into units. This folder walks through the full tokenization story:
-- **What is a token?** — types vs. instances, disfluencies, edge cases
-- **The regex toolkit** that recognizes them
-- **The Unicode mechanics** that decide where one character ends and another begins
-- **The subword algorithms (BPE)** that power every modern transformer
+| Exercise | Data | Result | Notebook |
+|---|---|---|---|
+| Sentence splitting, regular expression with protected abbreviations | Synthetic text of 3 sentences | 2 sentences found: the boundary after "Corp." is missed | `S03_1` |
+| Sentence splitting, spaCy `en_core_web_sm` | Same text | 3 sentences found | `S03_1` |
+| Word tokenization | Same text | 40 tokens by whitespace, 49 with spaCy | `S03_1` |
+| Word frequency | Complete works of Shakespeare | *the* 27,843, *and* 26,845, *i* 20,717, *to* 19,773, *of* 18,299 | `S03_1` |
+| Type-token ratio | 10-word sentence | 7 types, ratio 0.7 | `S03_4` |
+| BPE, 5 merges | `low lower newest widest` | `lo`, `low`, `es`, `est`, `lowe` | `S03_4` |
 
-It combines two consecutive sessions because they are really one continuous topic: classical word tokenization on one end, and the data-driven subword tokenization used by GPT and BERT on the other.
+## Method
 
-## Part A — Tokenization, Regex & Unicode
+**Sentence splitting.** The regular-expression version replaces known abbreviations with a marked form, splits on terminal punctuation followed by whitespace, and restores the final period. The internal periods of acronyms are lost, so "Ph.D." becomes "PhD." and "U.S.A." becomes "USA.". Because "Corp." is in the list of abbreviations, the sentence that ends with it is not separated from the next one. spaCy determines the boundaries with its dependency parser and separates all three sentences.
 
-### Tokenization concepts
-- **Types vs. instances:** distinguishing the size of a vocabulary from the length of a corpus
-- **Disfluencies:** filled pauses, fragments, repetitions and how they affect counts
-- **Word boundaries:** punctuation handling, contractions, hyphenation
+**Byte-pair encoding.** The learner starts from characters, counts adjacent symbol pairs, merges the most frequent pair and repeats:
 
-### Regular expressions
-- Anchors `^`, `$`, `\b`
-- Kleene operators `*`, `+`, `?`
-- Capture groups `( ... )` and back-references for substitution
-- Lookahead `(?=...)` for non-consuming matches
-- Date format conversion, email anonymization, contraction expansion (`I'm` → `I am`)
-- **ELIZA**: a regex pattern-matching chatbot — the original symbolic NLP system
+```mermaid
+flowchart LR
+    A[Words as character lists] --> B[Count adjacent pairs]
+    B --> C[Select the most frequent pair]
+    C --> D[Merge it in every word]
+    D --> E{Merges left?}
+    E -- yes --> B
+    E -- no --> F[Segmented words]
+```
 
-### Unicode and encoding
-- Code points (U+0061 for `a`, U+00F1 for `ñ`)
-- UTF-8 byte encoding, multi-byte characters (Spanish `ñ`, Chinese characters, emoji)
-- The difference between string length (characters) and byte length
+After five merges the corpus is segmented as `low`, `lowe r`, `n e w est`, `w i d est`.
 
-### Shell text processing
-- `tr` for character-level transformations
-- The classic word-frequency pipeline: `tr -sc 'A-Za-z' '\n' | sort | uniq -c | sort -rn`
-- Why piped Unix tools were the de-facto NLP toolkit before Python
+**Regular expressions.** Further exercises cover lookahead, non-capturing groups, and a simplified GPT-2 pre-tokenization pattern that separates contractions, words and punctuation. The pattern omits the Unicode classes and the leading-space handling of the original.
 
-## Part B — Vocabulary Growth, Morphology & BPE
-
-### Vocabulary growth
-- **Type-Token Ratio (TTR):** types ÷ tokens — a measure of lexical diversity
-- **Heaps' Law:** vocabulary size grows roughly as `V ≈ k · N^β` (β ≈ 0.5).
-  Demonstrated empirically by sampling growing slices of a corpus.
-
-### Morphology
-- Morphemes, free vs. bound, prefixes (`un-`, `re-`, `pre-`, `dis-`) and suffixes (`-ed`, `-ing`, `-s`, `-ly`, `-ful`)
-- Stem extraction: separating root from inflection
-
-### Byte-Pair Encoding (BPE)
-The algorithm in five lines:
-1. Start with a character-level vocabulary
-2. Count all adjacent symbol pairs in the corpus
-3. Merge the most frequent pair into a new symbol
-4. Repeat for `N` merges
-5. The resulting symbols are the tokenizer's subword vocabulary
-
-Implemented from scratch on a toy corpus (`low`, `lower`, `newest`, `widest`), then applied to real text.
-
-### Advanced regex (production tokenization)
-- Lookahead/lookbehind assertions
-- Non-capturing groups `(?: ... )`
-- The actual GPT-2 pre-tokenization regex, dissected piece by piece
-
-## Why this matters
-
-Every later folder — from n-grams to BERT — assumes the input has been tokenized correctly. Knowing the difference between a *character*, a *byte* and a *token* stops downstream models from silently breaking on accents, emoji, or unusual punctuation. BPE specifically is the bridge between classical tokenization and modern transformers.
+**Rule-based word processing.** Other exercises build English plurals with suffix rules and a table of irregular nouns, extract e-mail addresses and hashtags, and strip common prefixes and suffixes.
 
 ## Files
 
-| File | Purpose |
+| File | Content |
 |---|---|
-| [S02_4_exercises.ipynb](S02_4_exercises.ipynb) | Tokenization, regex, Unicode, ELIZA, shell pipelines |
-| [S02_1_exercises_before.ipynb](S02_1_exercises_before.ipynb) | Earlier draft of the same exercises |
-| [S03_4_exercises.ipynb](S03_4_exercises.ipynb) | Heaps' Law, morphology, BPE, GPT-2 regex |
-| [S03_1_exercises_before.ipynb](S03_1_exercises_before.ipynb) | Earlier draft |
-| `books/` | Plain-text corpora (Shakespeare, Marcus Aurelius, Cantares Gallegos) |
-| `sample.txt` | Small text used to demo BPE merges |
+| [`S02_1_exercises_before.ipynb`](S02_1_exercises_before.ipynb) | Plural formation, e-mail and hashtag extraction |
+| [`S02_4_exercises.ipynb`](S02_4_exercises.ipynb) | Exercise statements on counting, regular expressions, Unicode and Unix tools. Only Exercise 2.4 (dates, e-mail addresses, contractions) has code; the notebook has no saved outputs |
+| [`S03_1_exercises_before.ipynb`](S03_1_exercises_before.ipynb) | Sentence and word tokenization, word frequencies in Shakespeare |
+| [`S03_4_exercises.ipynb`](S03_4_exercises.ipynb) | Types and tokens, BPE, advanced regular expressions, morphology |
+| `books/` | Project Gutenberg texts: Shakespeare, Marcus Aurelius, Rosalía de Castro |
+| `sample.txt` | The synthetic text used in `S03_1` |
 
-## How to run
+## Getting started
 
 ```bash
-pip install nltk
-jupyter notebook S02_4_exercises.ipynb    # or S03_4_exercises.ipynb
+cd natural-language-processing/tokenization
+pip install jupyter nltk spacy
+jupyter notebook S03_4_exercises.ipynb
 ```
 
-Some shell-based exercises require a Unix-like environment (macOS or Linux).
+`S03_1_exercises_before.ipynb` downloads the spaCy model `en_core_web_sm` and the NLTK tokenizers on the first run.
 
----
+## Limitations
 
-[← Foundations](../foundations/README.md) · [Back to portfolio](../README.md) · [Next: Language Models →](../language-models/README.md)
+- The vocabulary growth exercise samples words from a fixed list of 29, so the vocabulary saturates at 29 types from 200 tokens onwards. It does not reproduce the growth described by Heaps' law.
+- The Shakespeare counts are computed on the complete file, including the Project Gutenberg header and licence text.
+- Affix stripping only removes characters; "glasses" is reduced to "glasse".
+- Only the Shakespeare text is read by a notebook. The other two books are included but not used.
+
+## Context and authorship
+
+Completed by Alan Salazar for the *Speech and Language Processing* course at UIE. The statements belong to the course. Part of [Natural Language and Speech Processing](../README.md).
+
+## Data and licence
+
+The books come from [Project Gutenberg](https://www.gutenberg.org/) and keep its licence terms. The Shakespeare edition (eBook 100) is copyright 1990-1993 World Library, Inc. and may be distributed only for personal, non-commercial use, as stated in the file header. The MIT License of the repository does not apply to these texts.
