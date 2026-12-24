@@ -2,6 +2,8 @@
 ## Informe Final – Snake 3D: Vóxel Planetario
 **Grupo 3**
 
+> **Nota de edición.** Este es el informe original del equipo. Se han corregido los valores que no coincidían con el código entregado: opacidad y color del tablero, grosor de línea y tipo de proyección de la cámara 1. Los 60 FPS son el límite configurado en `configuracion.py` (`FPS = 60`); el repositorio no contiene mediciones de rendimiento.
+
 **Integrantes:**
 * Yago Ramos Sánchez
 * Alan Ariel Salazar
@@ -31,7 +33,7 @@ El responsable del equipo, ubicado en la primera fila, garantiza el cumplimiento
 
 Trabajamos con PyOpenGL y Pygame, combinando diseño modular, matrices jerárquicas y renderizado híbrido (opaco + translúcido). Esto nos permitió separar la lógica discreta del tablero y la serpiente, sincronizar la rotación global con el movimiento local y garantizar la estabilidad visual del "cubo de cristal".
 
-El resultado es un prototipo estable a 60 FPS gracias al uso de Display Lists, optimizaciones de transparencia y una arquitectura orientada a objetos que facilita la incorporación de cámaras múltiples, UI y mecánicas completas de crecimiento, colisiones y puntuación.
+El resultado es un prototipo con un límite configurado de 60 FPS que se apoya en Display Lists, optimizaciones de transparencia y una arquitectura orientada a objetos que facilita la incorporación de cámaras múltiples, UI y mecánicas completas de crecimiento, colisiones y puntuación.
 
 ## 2. Introducción
 
@@ -168,7 +170,7 @@ Esta separación nos permitió trabajar en características aisladas sin romper 
 
 ### 5.3 Pipeline gráfico y técnicas de renderizado
 
-Aunque el temario enfatiza el pipeline programable (Shaders, VBO/VAO), en Python el costo de emitir miles de draw calls impone un límite práctico. Por ello utilizamos **Display Lists** del pipeline fijo para precompilar la geometría en GPU. Esta decisión, aunque menos moderna, reproduce la eficiencia buscada logrando 60 FPS estables.
+Aunque el temario enfatiza el pipeline programable (Shaders, VBO/VAO), en Python el costo de emitir miles de draw calls impone un límite práctico. Por ello utilizamos **Display Lists** del pipeline fijo para precompilar la geometría en GPU. Esta decisión, aunque menos moderna, reproduce la eficiencia buscada con un límite configurado de 60 FPS.
 
 El modelado por vóxeles implica dibujar cientos de cubos pequeños por fotograma. Para gestionar esta carga:
 * Precompilamos la geometría del tablero en Display Lists durante la inicialización.
@@ -230,7 +232,7 @@ La clase `Tablero` pasó de dibujar un simple `GL_QUAD` a iterar en tres dimensi
 
 Una vez tuvimos el mundo, colocamos a la serpiente. El reto fue migrar de coordenadas 2D a 3D. Actualizamos la clase `Segmento` para almacenar $(x, y, z)$ completas y programamos la lógica para que la serpiente apareciera en la cara frontal del cubo (la cara con Z positivo máximo).
 
-![Fase 3 - Serpiente en cara frontal](FasesCompletadas/Hasta_Fase3.gif)
+![Fase 3 - Serpiente en cara frontal](../FasesCompletadas/Hasta_Fase3.gif)
 
 Implementamos el movimiento discreto clásico del Snake: cada cierto intervalo de tiempo (`TIEMPO_PASO = 150ms`), la serpiente avanza una celda en la dirección indicada. Separamos claramente los controles:
 * **Flechas del teclado:** Controlan la dirección de la serpiente, con validación para prevenir giros de 180°.
@@ -238,13 +240,13 @@ Implementamos el movimiento discreto clásico del Snake: cada cierto intervalo d
 
 El mapeo de flechas se mantiene en el plano local visible, de modo que tras cada giro los controles siguen siendo consistentes con la percepción del jugador.
 
-![Fase 4 - Movimiento discreto funcionando](FasesCompletadas/Hasta_Fase4.gif)
+![Fase 4 - Movimiento discreto funcionando](../FasesCompletadas/Hasta_Fase4.gif)
 
 ### 6.3 Fase 5: Transición automática de caras
 
 Este fue el punto de inflexión del proyecto. Implementamos el concepto de "frente infinito": la serpiente siempre cree que está en la cara frontal, y cuando cruza un borde, rotamos su sistema de coordenadas y animamos el mundo para que la nueva cara se convierta en el frente visible.
 
-![Fase 5 - Transición automática entre caras](FasesCompletadas/Hasta_Fase5.gif)
+![Fase 5 - Transición automática entre caras](../FasesCompletadas/Hasta_Fase5.gif)
 
 **Implementación en dos frentes:**
 
@@ -269,32 +271,32 @@ Implementamos el crecimiento mediante el método `crecer()` que duplica el últi
 
 Activamos el pipeline de iluminación de OpenGL configurando `GL_LIGHT0` y `GL_COLOR_MATERIAL` para dar volumen y brillo a la escena. Refactorizamos el código de un script monolítico a una arquitectura orientada a objetos con `game.py` e `input_handler.py`.
 
-![Fase 7 - Iluminación y arquitectura](FasesCompletadas/Hasta_Fase7.gif)
+![Fase 7 - Iluminación y arquitectura](../FasesCompletadas/Hasta_Fase7.gif)
 
 Implementamos una máquina de estados con tres fases: `MENU` → `JUGANDO` → `GAMEOVER`. Creamos `text_renderer.py` para mostrar instrucciones y puntuación sobre la escena 3D.
 
 **Problema crítico de rendimiento:** Al dibujar 3,375 cubos individuales ($15^3$) en cada frame, Python generaba un cuello de botella masivo. El juego sufría de *lag* severo con FPS muy por debajo de 60.
 
-**Solución: Display Lists.** Implementamos esta técnica de OpenGL que permite "grabar" toda la geometría del tablero en la memoria de la GPU una sola vez durante la inicialización. A partir de entonces, renderizar el tablero requiere una única llamada (`glCallList`) que ejecuta todos los comandos pregrabados. El resultado fue espectacular: pasamos de *lag* constante a **60 FPS estables**.
+**Solución: Display Lists.** Implementamos esta técnica de OpenGL que permite "grabar" toda la geometría del tablero en la memoria de la GPU una sola vez durante la inicialización. A partir de entonces, renderizar el tablero requiere una única llamada (`glCallList`) que ejecuta todos los comandos pregrabados. El *lag* constante desapareció con el bucle limitado a **60 FPS**.
 
 También implementamos:
 * **Caché de texturas de texto** para evitar regenerar las texturas en cada frame.
 * **Feedback visual (flash)** al comer: incremento temporal de la luz ambiental y un overlay 2D blanco semitransparente.
 
-![Fase 9 - UI, estados y feedback visual](FasesCompletadas/Hasta_Fase9.gif)
+![Fase 9 - UI, estados y feedback visual](../FasesCompletadas/Hasta_Fase9.gif)
 
 ### 6.6 Fase 10: Sistema de cámaras
 
 Añadimos un sistema de cámaras seleccionables para que el jugador pudiera elegir la perspectiva que mejor se adaptara a su estilo:
 
-* **Cámara 1 (Isométrica):** Vista diagonal clásica que muestra tres caras del cubo simultáneamente. Utiliza proyección ortogonal para mantener el tamaño aparente constante.
+* **Cámara 1 (Isométrica):** Vista diagonal clásica que muestra tres caras del cubo simultáneamente. Utiliza la misma proyección en perspectiva que el resto de cámaras.
 * **Cámara 2 (Frontal):** Vista frontal ligeramente elevada, centrada en la cara activa. Proyección en perspectiva.
 * **Cámara 3 (Seguimiento / Third Person):** Cámara dinámica que sigue la posición de la cabeza de la serpiente.
 * **Cámara 4 (Primera Persona / FPS):** La cámara se sitúa sobre la cabeza de la serpiente, mirando hacia adelante en la dirección del movimiento.
 
 Esta adición requirió actualizar `configuracion.py` para definir los vectores de posición de cada cámara y modificar `game.py` para alterar dinámicamente los parámetros de `gluLookAt`.
 
-![Fase 10 - Sistema de 4 cámaras](FasesCompletadas/Hasta_Fase10.gif)
+![Fase 10 - Sistema de 4 cámaras](../FasesCompletadas/Hasta_Fase10.gif)
 
 ### 6.7 Fase 11: Estética y legibilidad
 
@@ -302,8 +304,8 @@ Refinamos la estética del mundo para mejorar la legibilidad visual:
 
 * **Gap entre vóxeles:** Introdujimos un espaciado físico (`ESPACIO_CELDA = 0.2`) para que cada celda sea distinguible.
 * **Eliminación de cubos internos:** Dado que la serpiente solo se mueve por la superficie, los vóxeles del núcleo eran innecesarios. Al dibujar solo el "cascarón", limpiamos visualmente el centro y mejoramos el rendimiento.
-* **Ajuste de colores:** Incrementamos la opacidad de las caras al 15% y cambiamos el color de los bordes a un cyan brillante con mayor opacidad (0.6).
-* **Bordes engrosados:** Aumentamos `glLineWidth` para facilitar la navegación espacial.
+* **Ajuste de colores:** La versión entregada usa caras azul oscuro con opacidad del 2% (0.02) y bordes azules con opacidad 0.25.
+* **Bordes:** Las aristas se dibujan con `glLineWidth(1.0)` y sin iluminación para mantener la rejilla visible.
 
 El resultado es un tablero mucho más legible y estético, donde cada celda es una entidad distinta que parece flotar en el espacio.
 
@@ -315,9 +317,9 @@ El resultado final es **"Snake 3D: Vóxel Planetario"**, un videojuego completo 
 
 ### 7.1 Rendimiento
 
-* **60 FPS constantes** en un cubo 15×15×15 gracias a Display Lists y eliminación de geometría innecesaria.
+* **Límite de 60 FPS** (`FPS = 60`) en un cubo 15×15×15, con Display Lists y eliminación de geometría innecesaria.
 * **Tiempo de carga mínimo:** La precompilación de la geometría en Display Lists ocurre una sola vez al inicio.
-* **Sin caídas de rendimiento** durante las rotaciones animadas ni al crecer la serpiente.
+* **Sin caídas de rendimiento apreciadas por el equipo** durante las rotaciones animadas ni al crecer la serpiente.
 
 ### 7.2 Funcionalidad técnica
 
@@ -356,7 +358,7 @@ El prototipo cubre de forma práctica los siguientes temas del curso:
 * Gestión del *depth buffer* y *alpha blending*.
 * Iluminación básica con `GL_LIGHT0`.
 * Animación en tiempo real con interpolación.
-* Proyecciones ortogonal y en perspectiva.
+* Proyección en perspectiva para la escena y ortogonal para el texto y el destello.
 
 No solo buscamos un comprensión teórica, sino capacidad para aplicar estos conceptos en un entorno interactivo.
 
@@ -375,7 +377,7 @@ Todos los objetivos planteados fueron alcanzados satisfactoriamente:
 | Rotación global suave | ✓ Completado | Interpolación de 90° sin saltos visuales |
 | Transición entre caras | ✓ Completado | Reorientación automática de segmentos y comida |
 | Objetos interactivos | ✓ Completado | Comida superficial sincronizada con rotaciones |
-| Renderizado avanzado | ✓ Completado | 60 FPS estables con Display Lists |
+| Renderizado avanzado | ✓ Completado | Display Lists, con límite de 60 FPS |
 | Experiencia completa | ✓ Completado | UI, estados, 4 cámaras, feedback visual |
 
 ### 8.2 Lecciones aprendidas
