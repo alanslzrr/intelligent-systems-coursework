@@ -1,52 +1,56 @@
-# 03 — N-Gram Language Models
+# N-gram Language Models
 
-[← Back to portfolio](../README.md)
+Bigram language models written with the Python standard library: maximum likelihood estimation, next-word prediction, add-one (Laplace) smoothing and evaluation by perplexity. The corpora are toy examples small enough to verify every probability by hand.
 
-## What this is about
+## Results
 
-A language model assigns a probability to a sequence of words. Before neural networks, the dominant approach was **n-gram counting**: estimate the next word from the last *n−1* words using only corpus statistics. This folder builds bigram and trigram models from scratch and evaluates them with perplexity.
+| Exercise | Corpus | Result | Notebook |
+|---|---|---|---|
+| Probability of the sentence "I am Sam" | 3 sentences ("I am Sam" example) | 0.1111 | `S04` |
+| Probability of the sentence "Sam I am" | Same | 0.0556 | `S04` |
+| Sentences with an unseen bigram | Same | 0 | `S04` |
+| P(love \| i), maximum likelihood | 4 sentences | 0.6667 | `S04_2` |
+| P(cat \| the), add-one smoothing | 3 sentences, vocabulary of 9 | 0.2000 | `S04_2` |
+| P(rug \| the), add-one smoothing | Same | 0.1333 | `S04_2` |
+| Perplexity of "the cat sat on the rug" | Same, smoothed model | 4.69 (a uniform model over 9 words gives 9) | `S04_2` |
 
-## Concepts covered
+## Method
 
-### N-grams
-- Bigrams `(w_{i-1}, w_i)`, trigrams, general n-grams
-- Sliding window over a tokenized sentence
+**Maximum likelihood estimation.** The probability of a word given the previous one is the relative frequency of the bigram:
 
-### Maximum Likelihood Estimation
-$$P(w_i \mid w_{i-1}) = \frac{\text{count}(w_{i-1}, w_i)}{\text{count}(w_{i-1})}$$
+$$P(w_i \mid w_{i-1}) = \frac{C(w_{i-1}, w_i)}{C(w_{i-1})}$$
 
-The closed-form MLE: just normalize co-occurrence counts.
+An unseen bigram has probability zero, and so does any sentence that contains it.
 
-### Smoothing
-- The **zero-probability problem**: unseen bigrams break MLE (the probability of an entire sentence collapses to 0)
-- **Add-1 (Laplace) smoothing:** add one to every count, normalize over the full vocabulary
+**Add-one smoothing.** Every bigram count is increased by one and the denominator by the vocabulary size $V$:
 
-$$P_{\text{Laplace}}(w_i \mid w_{i-1}) = \frac{\text{count}(w_{i-1}, w_i) + 1}{\text{count}(w_{i-1}) + V}$$
+$$P(w_i \mid w_{i-1}) = \frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + V}$$
 
-### Perplexity (model evaluation)
-$$PP(W) = \exp\!\left(-\frac{1}{N} \sum_{i=1}^{N} \log P(w_i \mid w_{i-1})\right)$$
+**Perplexity.** The model is evaluated with the exponential of the mean negative log-probability of the $N$ bigrams in the test sentence. Lower values are better:
 
-Lower is better. Equivalently: the geometric mean of the inverse probabilities.
-
-## Why this matters
-
-N-grams are the conceptual foundation of every modern LM, including GPT. Transformers replace counts with neural estimators, but the objective (predict the next token given the prefix) is identical. Perplexity is still the headline number for any LM today.
+$$PP = \exp\left(-\frac{1}{N} \sum_{i=1}^{N} \log P(w_i \mid w_{i-1})\right)$$
 
 ## Files
 
-| File | Purpose |
+| File | Content |
 |---|---|
-| [S04_2_exercises.ipynb](S04_2_exercises.ipynb) | Final exercises: bigram/trigram MLE, smoothing, perplexity |
-| [S04_exercises.ipynb](S04_exercises.ipynb) | Earlier version |
+| [`S04_exercises.ipynb`](S04_exercises.ipynb) | Bigram probabilities and sentence probabilities with start and end symbols |
+| [`S04_2_exercises.ipynb`](S04_2_exercises.ipynb) | N-gram extraction, next-word prediction, smoothing, perplexity |
 
-## How to run
+## Getting started
 
 ```bash
+cd natural-language-processing/language-models
+pip install jupyter
 jupyter notebook S04_2_exercises.ipynb
 ```
 
-Uses only `collections.Counter` and `defaultdict` — no external NLP libraries.
+## Limitations
 
----
+- The corpora have three or four sentences, and the perplexity is measured on a single sentence whose bigrams all occur in the training text.
+- Trigrams are extracted but no trigram model is estimated.
+- Words outside the vocabulary are not handled.
 
-[← Tokenization](../tokenization/README.md) · [Back to portfolio](../README.md) · [Next: Text Classification →](../text-classification/README.md)
+## Context and authorship
+
+Completed by Alan Salazar for the *Speech and Language Processing* course at UIE. `S04_exercises.ipynb` reproduces the "I am Sam" example from the course slides, which originates in *Speech and Language Processing* by D. Jurafsky and J. H. Martin. Part of [Natural Language and Speech Processing](../README.md).
