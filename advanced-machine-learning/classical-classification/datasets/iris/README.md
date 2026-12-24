@@ -1,12 +1,10 @@
-# Iris Dataset
+# Iris
 
-This folder contains the Iris dataset files and my notebook for the corresponding session 10 activity.
+| File | Content |
+| --- | --- |
+| `iris_alan_salazar.ipynb` | Exploration, cross-validation and test evaluation |
+| `iris.data` | 150 samples, four measurements in centimetres and three species, as distributed by UCI |
+| `bezdekIris.data` | Corrected version of the same data distributed by UCI |
+| `iris.names` | Original documentation |
 
-## Contents
-
-- `iris.data`
-- `bezdekIris.data`
-- `iris.names`
-- `iris_alan_salazar.ipynb`
-
-This is the dataset area I used to test and compare basic classification workflows.
+The best test result is a macro F1 of 0.967 with an RBF support vector machine and with Gaussian naive Bayes. The comparison is in the [README of the practice](../../README.md).

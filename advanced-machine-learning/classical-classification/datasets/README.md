@@ -1,9 +1,9 @@
-# Session 10 Datasets
+# Datasets
 
-This folder groups the datasets and practical notebooks for session 10.
+| Path | Content |
+| --- | --- |
+| [`iris/`](iris/) | Iris data and notebook |
+| [`breast-cancer-wisconsin-diagnostic/`](breast-cancer-wisconsin-diagnostic/) | WDBC data and notebook |
+| `brief-activity01.pdf` | Assignment brief |
 
-## Contents
-
-- `breast-cancer-wisconsin-diagnostic/`
-- `iris/`
-- `brief-activity01.pdf`
+Results are summarised in the [README of the practice](../README.md).

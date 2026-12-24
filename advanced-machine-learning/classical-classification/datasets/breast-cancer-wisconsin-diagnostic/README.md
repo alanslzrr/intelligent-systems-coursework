@@ -1,12 +1,9 @@
 # Breast Cancer Wisconsin Diagnostic
 
-This folder contains the dataset files and notebook used for the breast cancer diagnostic activity.
+| File | Content |
+| --- | --- |
+| `wdbc_salazar-alan.ipynb` | Exploration, cross-validation, test evaluation and confusion matrix |
+| `wdbc.data` | 569 samples (357 benign, 212 malignant) with 30 features computed from cell nuclei images |
+| `wdbc.names` | Original documentation |
 
-## Contents
-
-- `wdbc.data`
-- `wdbc.names`
-- `wdbc_salazar-alan.ipynb`
-- `best_model_wdbc.pkl`
-
-I kept the trained model file because it is part of the practical output for this session.
+The best test result is an F1 of 0.976 with an RBF support vector machine, selected by its test score. The comparison is in the [README of the practice](../../README.md). Running the notebook writes `best_model_wdbc.pkl`, which is not included.
