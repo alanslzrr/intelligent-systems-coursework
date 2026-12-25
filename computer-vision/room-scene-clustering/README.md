@@ -6,7 +6,7 @@ The answer is clear. With the same algorithm, moving from raw pixels to the feat
 
 ![Six photos closest to the centre of each of the ten clusters, with the name of the room given to each one](figures/examples.jpg)
 
-*Photos closest to the centre of each cluster. Nine clusters are types of room. The one named "living" collects loose objects, drawings and other photos that show no room.*
+*Photos closest to the centre of each cluster. Nine clusters are types of room. The one named "living" collects loose objects, drawings and other photos that show no room. The dataset contains resized copies, so a photo can appear twice.*
 
 ## Results
 

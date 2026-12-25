@@ -56,7 +56,7 @@ def projection(x: np.ndarray, truth: np.ndarray, predicted: np.ndarray, path: Pa
 
 
 def examples(paths: list[Path], x: np.ndarray, labels: np.ndarray, names: dict[int, str], path: Path) -> None:
-    """The six photos closest to the centre of each cluster, without repeated files."""
+    """The six photos closest to the centre of each cluster. Identical files are skipped; resized copies are not."""
     figure, axes = plt.subplots(len(names), 6, figsize=(8, 1.36 * len(names)), layout="constrained", squeeze=False)
     for row, (cluster, name) in zip(axes, sorted(names.items(), key=lambda item: item[1])):
         own = np.flatnonzero(labels == cluster)
