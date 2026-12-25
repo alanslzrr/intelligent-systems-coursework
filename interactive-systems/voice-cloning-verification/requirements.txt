@@ -1,0 +1,10 @@
+coqui-tts[codec]==0.28.0
+six==1.17.0
+transformers==4.57.3
+torch==2.15.0
+torchaudio==2.11.1
+torchcodec==1.0.0
+speechbrain==1.1.2
+faster-whisper==1.2.1
+soundfile==0.14.0
+pytest==9.2.0
