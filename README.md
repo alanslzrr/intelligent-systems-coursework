@@ -19,7 +19,7 @@ Three of the models run in the browser. Each page evaluates the fitted model, so
 
 | Project | Subject | Technologies | Main result |
 | --- | --- | --- | --- |
-| [Turbofan Predictive Maintenance](digital-twins/turbofan-predictive-maintenance/) | Digital Twins | PyTorch, scikit-learn, ONNX, Node-RED, TimesFM | Detects 20 of 20 unseen engines, a median of 56 flights before the failure, without false alarms |
+| [Turbofan Predictive Maintenance](digital-twins/turbofan-predictive-maintenance/) | Digital Twins | PyTorch, scikit-learn, ONNX, Node-RED, TimesFM | Detects 20 of 20 unseen engines, a median of 54 flights before the failure, without false alarms |
 | [Air Filter Health Monitor](digital-twins/air-filter-health-monitor/) | Digital Twins | Gaussian processes, scikit-learn, JavaScript | Clogging index with a mean error of 2.6 points; expected flow with R² 0.973 |
 | [Elevator Dynamics Discovery](digital-twins/elevator-dynamics-discovery/) | Digital Twins | PySINDy, SciPy, JavaScript | Equations of five terms that reproduce an ascent of 7.7 m with an error of 9 cm |
 | [Local Agent Harness](interactive-systems/local-agent-harness/) | Interactive Systems | Python standard library, llama.cpp, Qwen3.5, Docker | 42 of 45 requests completed with a model of 2 billion parameters on the CPU |
@@ -29,7 +29,7 @@ Three of the models run in the browser. Each page evaluates the fitted model, so
 | [Retail Customer Analytics](machine-learning/retail-customer-analytics/) (team of four) | Machine Learning | pandas, scikit-learn, HDBSCAN | Campaign response: test ROC-AUC 0.953 and average precision 0.606; baselines: 0.500 and 0.091 |
 | [Fashion DCGAN](computer-vision/fashion-dcgan/) | Computer Vision | PyTorch, torchvision | FID from 49.4 to 17.2 in 50 epochs, without mode collapse |
 | [Room Scene Clustering](computer-vision/room-scene-clustering/) | Computer Vision | ResNet-50, scikit-learn, UMAP | 62 % of 12,322 photos grouped by room without labels; 24 % from raw pixels |
-| [Quantum Algorithms Lab](quantum-computing/quantum-algorithms-lab/) | Quantum Computing | PennyLane, pyQuil, ML-KEM-768 | Factors of 15 and 21 with a simulated Shor; noise models equal to their theory |
+| [Quantum Algorithms Lab](quantum-computing/quantum-algorithms-lab/) | Quantum Computing | PennyLane, pyQuil, ML-KEM-768 | Factors of 15 and 21 with a simulated Shor; damping and depolarising noise follow their theory |
 | [Snake 3D: Vóxel Planetario](computer-graphics/snake-3d/) (team of five) | Computer Graphics | Pygame, PyOpenGL | Playable game on the six faces of a 15 × 15 × 15 voxel cube, with four cameras |
 | [Galicia Route Planner](discrete-mathematics/galicia-route-planner/) | Discrete Mathematics | Neo4j, NetworkX, Streamlit, Pyvis | Web application that recalculates the fastest route when stations have delays |
 | [Train Route Optimizer](data-structures/train-route-optimizer/) | Data Structures | C++11, standard library | All simple routes and the fastest one between any two of 14 stations |
@@ -42,14 +42,14 @@ Three of the models run in the browser. Each page evaluates the fitted model, so
 ### 1. Turbofan Predictive Maintenance
 
 <p align="center">
-  <img src="digital-twins/turbofan-predictive-maintenance/figures/detection-lead.png" width="760" alt="Flights left at the first detection for nine detectors and 20 engines: PCA T² detects all of them with a median of 56">
+  <img src="digital-twins/turbofan-predictive-maintenance/figures/detection-lead.png" width="760" alt="Flights left when the alarm sounds for nine detectors and 20 engines: PCA T² detects all of them with a median of 54">
 </p>
-<p align="center"><em>Flights left before the failure at the first detection of each engine. The line marks the median.</em></p>
+<p align="center"><em>Flights left before the failure when the alarm of each engine sounds. The line marks the median.</em></p>
 
 - **Problem:** warn that an aircraft engine is degrading, without examples of every way it can fail.
-- **Method:** ten detectors learn only the healthy part of the life of 80 engines simulated by NASA and are compared on 20 engines that none of them has seen, with the same threshold and alarm rule. A second experiment tests whether the frozen representation of TimesFM 2.5 helps to predict the remaining life.
+- **Method:** nine detectors learn what a healthy engine looks like and are compared on 20 engines simulated by NASA, with the same threshold and alarm rule. A tenth one is tested on 52 engines with changing flight conditions. A second experiment tests whether the frozen representation of TimesFM 2.5 helps to predict the remaining life.
 - **Technologies:** Python, scikit-learn, PyTorch, ONNX Runtime, Node-RED, TimesFM and JavaScript.
-- **Result:** Hotelling's T² over a principal component analysis detects the 20 engines with a median of 56 flights and no false alarms, ahead of three neural networks. TimesFM does not improve a linear regression on the plain readings.
+- **Result:** Hotelling's T² over a principal component analysis detects the 20 engines with a median warning of 54 flights and no false alarms, ahead of three neural networks. TimesFM does not improve a linear regression on the plain readings.
 
 Full description: [digital-twins/turbofan-predictive-maintenance](digital-twins/turbofan-predictive-maintenance/). Live page: [turbofan](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/).
 
@@ -75,7 +75,7 @@ Full description: [digital-twins/air-filter-health-monitor](digital-twins/air-fi
 <p align="center"><em>Recorded trips and integration of the discovered equations.</em></p>
 
 - **Problem:** obtain the equations of motion of a machine without access to its motor or its controller.
-- **Method:** SINDy looks for the differential equations with the fewest terms that explain two trips recorded with the barometer and the accelerometer of a phone. Each of the 28 candidates is integrated from its first state and compared with the recording.
+- **Method:** SINDy looks for the differential equations with the fewest terms that explain two trips recorded with the barometer of a phone. Each of the 28 candidates is integrated from its first state and compared with the recording.
 - **Technologies:** Python, PySINDy, SciPy and JavaScript.
 - **Result:** a system of five terms reproduces the ascent with an error of 9 cm in height and 0.03 m/s in velocity, and one of three terms reproduces the descent with 57 cm and 0.11 m/s.
 
@@ -286,7 +286,7 @@ Full description: [devops/docker-online-store](devops/docker-online-store/).
 
 ## Repository structure
 
-Projects are grouped by subject. Each one is independent and has its own README, dependencies and instructions. The history of the first seven, which had their own repositories, is preserved.
+Projects are grouped by subject. Each one is independent and has its own README, dependencies and instructions. The history of projects 6 to 8 and 12 to 15, which had their own repositories, is preserved.
 
 ```text
 intelligent-systems-coursework/
