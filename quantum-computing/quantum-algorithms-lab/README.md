@@ -1,6 +1,6 @@
 # Quantum Algorithms Lab
 
-Quantum computing is usually explained with circuits that are taken on trust. This project comes from the need to check them: every algorithm, noise model and protocol is executed and compared with the formula that predicts its result, so the advantage of a quantum method, and its limits, can be measured instead of assumed.
+Quantum computing is usually explained with circuits that are taken on trust. This project comes from the need to check them: every algorithm, noise model and protocol is executed and compared with the formula that predicts its result, or with its noiseless version when there is no formula, so the advantage of a quantum method, and its limits, can be measured instead of assumed.
 
 It covers three algorithms (Deutsch–Jozsa, Grover and the period finding of Shor), three noise models, programs with classical control such as teleportation, and a key exchange with ML-KEM-768, the standard designed to resist the attack that Shor makes possible.
 

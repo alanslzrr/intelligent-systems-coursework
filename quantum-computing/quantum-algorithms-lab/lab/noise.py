@@ -1,4 +1,5 @@
-"""Three noise models on the Quantum Virtual Machine, next to what theory predicts."""
+"""Three noise models on the Quantum Virtual Machine. Damping and depolarising have a formula;
+decoherence is compared with the noiseless pair."""
 
 from __future__ import annotations
 
