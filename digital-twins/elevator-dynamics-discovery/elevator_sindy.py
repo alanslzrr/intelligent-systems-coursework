@@ -1,7 +1,7 @@
 """Equations of motion of an elevator, discovered from two phone recordings.
 
-Each trip was recorded with the barometer and the accelerometer of a phone. SINDy looks
-for a sparse system dh/dt = f(h, v), dv/dt = g(h, v) that explains the height and the
+Each trip was recorded with a phone. The equations come from the barometer, and the
+accelerometer only marks the start and the braking. SINDy looks for a sparse system dh/dt = f(h, v), dv/dt = g(h, v) that explains the height and the
 velocity. Every candidate is integrated from its first measured state, and the simplest
 one that stays close to the recording is kept.
 

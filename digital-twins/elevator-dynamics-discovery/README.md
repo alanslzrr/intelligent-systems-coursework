@@ -1,6 +1,6 @@
 # Elevator Dynamics Discovery
 
-A digital twin needs the equations of the machine it represents, and most machines come without them. This project obtains them from the outside: with the barometer and the accelerometer of a phone, two trips in an elevator are enough to discover a system of differential equations that reproduces the ride, with no access to the motor or its controller.
+A digital twin needs the equations of the machine it represents, and most machines come without them. This project obtains them from the outside: with the barometer of a phone, two trips in an elevator are enough to discover a system of differential equations that reproduces the ride, with no access to the motor or its controller.
 
 The method is SINDy (sparse identification of nonlinear dynamics), which looks for the equation with the fewest terms that still explains the data.
 
@@ -19,7 +19,7 @@ With `h` the height in metres and `v` the velocity in m/s:
 
 The errors come from integrating the system from its first measured state, not from predicting one step ahead. A small mistake in the equation would accumulate along the whole trip.
 
-Two readings with physical meaning: both systems recover `dh/dt ≈ v` without being told that velocity is the derivative of height, and in the ascent the acceleration falls linearly with height, as if a spring slowed the cabin near its floor.
+The velocity is computed from the height, so `dh/dt ≈ v` is expected, and recovering it checks the method. The reading with physical meaning is in the ascent: the acceleration falls linearly with height, as if a spring slowed the cabin near its floor.
 
 ![Vertical acceleration of both trips, with the start and the braking pulses marked](figures/acceleration-phases.png)
 
@@ -27,7 +27,7 @@ Two readings with physical meaning: both systems recover `dh/dt ≈ v` without b
 
 ```mermaid
 flowchart LR
-    phone[Phone<br/>barometer, accelerometer] --> align[Common grid<br/>of one second]
+    phone[Phone<br/>barometer] --> align[Common grid<br/>of one second]
     align --> sweep[SINDy<br/>2 degrees × 7 thresholds]
     sweep --> integrate[Integration from the<br/>first moving state]
     integrate --> filter{Stable and<br/>within the limits?}
@@ -35,7 +35,7 @@ flowchart LR
     filter -- no --> discard[Discarded]
 ```
 
-1. **Alignment.** The app samples height and velocity at different instants. Both are taken to one grid.
+1. **Alignment.** The equations use only the barometer; the accelerometer marks the start and the braking pulses of the figure above. The app samples height and velocity at different instants. Both are taken to one grid.
 2. **Sweep.** Polynomials of degree 2 and 3 with seven sparsity thresholds give 14 candidates per trip.
 3. **Test by integration.** Each candidate is integrated with an adaptive method. It is eligible if the error stays below 10 % of the range in height and 15 % in velocity: 8 candidates in the ascent and 7 in the descent.
 4. **Selection.** The eligible candidate with the fewest terms is kept. Accuracy only decides between models of the same size.
