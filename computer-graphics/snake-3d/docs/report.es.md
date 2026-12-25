@@ -155,11 +155,11 @@ Adoptamos un enfoque orientado a objetos con separación clara de responsabilida
 | Módulo | Responsabilidad |
 |--------|-----------------|
 | `main.py` | Punto de entrada e inicialización |
-| `game.py` | Bucle principal, máquina de estados y render loop |
+| `game.py` | Bucle principal, máquina de estados, modos de cámara y render loop |
 | `tablero.py` | Generación y renderizado del mundo vóxel (optimizado con Display Lists) |
 | `snake.py` | Lógica de la entidad, movimiento y colisiones |
 | `comida.py` | Generación aleatoria de comida en celdas superficiales |
-| `camara.py` | Configuración de los diferentes modos de cámara |
+| `camara.py` | Módulo de apoyo de las primeras fases, no usado por el juego |
 | `luces.py` | Configuración de la iluminación OpenGL |
 | `input_handler.py` | Abstracción de la lectura del teclado |
 | `text_renderer.py` | Renderizado de texto 2D sobre la escena 3D |
