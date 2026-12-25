@@ -1,36 +1,38 @@
 # Turbofan Predictive Maintenance
 
-An aircraft engine is repaired too early, which wastes useful life, or too late, which is unacceptable. This project comes from the need to know when an engine stops being healthy without having examples of every way it can fail: ten detectors learn only what a healthy engine looks like, and are compared on engines that none of them has seen.
+An aircraft engine is repaired too early, which wastes useful life, or too late, which is unacceptable. This project comes from the need to know when an engine stops being healthy without having examples of every way it can fail: ten detectors learn only what a healthy engine looks like. Nine are compared on the same 20 engines, and the tenth is tested on a second fleet with changing flight conditions.
 
-The best one is also one of the simplest. Hotelling's T² over a principal component analysis detects the 20 test engines, with a median of 56 flights before the failure and no false alarms, ahead of three neural networks. It is explained by sensor, exported to ONNX, connected to a Node-RED flow and published as a live page.
+The best one is also one of the simplest. Hotelling's T² over a principal component analysis detects the 20 test engines, with a median warning of 54 flights before the failure and no false alarms, ahead of three neural networks. It is explained by sensor, exported to ONNX, connected to a Node-RED flow and published as a live page.
 
 **[Open the live detector](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/)**: fly an engine until it fails, change the alarm rule and see which part of the engine explains the warning.
 
-![Flights left at the first detection for each detector and engine. PCA T² detects all 20 engines with a median of 56](figures/detection-lead.png)
+![Flights left when the alarm sounds for each detector and engine. PCA T² detects all 20 engines with a median of 54](figures/detection-lead.png)
 
 ## Results
 
-Engines of C-MAPSS FD001 that no detector saw during the fit:
+Twenty engines of C-MAPSS FD001 kept out of the fit. The warning is the number of flights left when the alarm sounds, which needs three flights in a row above the threshold:
 
 | Detector | Detected | Median warning | Shortest | False alarms |
 | --- | ---: | ---: | ---: | ---: |
-| **PCA, Hotelling's T²** | **20 of 20** | **56 flights** | **25** | **0** |
-| Isolation Forest | 20 of 20 | 50.5 | 26 | 1 |
-| One-Class SVM | 20 of 20 | 45.5 | 17 | 0 |
-| LSTM autoencoder | 20 of 20 | 44 | 24 | 1 |
-| Gaussian process per engine | 20 of 20 | 35.5 | 19 | 0 |
-| TCN variational autoencoder | 19 of 20 | 32 | 6 | 1 |
-| Z-score of one sensor | 20 of 20 | 28 | 16 | 0 |
-| Dense autoencoder | 18 of 20 | 9 | 2 | 0 |
-| PCA, Q residual | 1 of 20 | 3 | 3 | 0 |
+| **PCA, Hotelling's T²** | **20 of 20** | **54 flights** | **23** | **0** |
+| Isolation Forest | 20 of 20 | 48.5 | 24 | 1 |
+| One-Class SVM | 20 of 20 | 43.5 | 15 | 0 |
+| LSTM autoencoder | 20 of 20 | 42 | 22 | 0 |
+| Gaussian process per engine | 20 of 20 | 33.5 | 17 | 0 |
+| TCN variational autoencoder | 19 of 20 | 30 | 4 | 1 |
+| Z-score of one sensor | 20 of 20 | 26 | 14 | 0 |
+| Dense autoencoder | 18 of 20 | 7 | 0 | 0 |
+| PCA, Q residual | 1 of 20 | 1 | 1 | 0 |
 
-With the six flight conditions of FD002, a mixture of Gaussian processes, one per condition, detects 52 of 52 engines with a median of 24.5 flights.
+The Gaussian process per engine is fitted on the first 60 % of the life of each test engine, so it can only give the alarm after that point.
+
+With the six flight conditions of FD002, a mixture of Gaussian processes, one per condition, detects 52 of 52 engines with a median of 22.5 flights.
 
 - **Why PCA wins.** The 14 sensors degrade together, so the wear appears as a large movement along the main components. The Q residual, which measures what the components do not explain, sees almost nothing.
 - **What explains the warning.** The five sensors with the largest share are the core speed (17 %), the corrected core speed (12 %), the static pressure at the compressor outlet (8 %), the turbine outlet temperature (7 %) and the turbine coolant bleed (7 %). The simulated fault is in the high-pressure compressor.
-- **How stable it is.** Moving the threshold between the 98th and the 99.5th percentile changes the median between 58 and 46 flights. The complete study is in [`results/ablations.csv`](results/ablations.csv).
+- **How stable it is.** Moving the threshold between the 98th and the 99.5th percentile changes the median between 56 and 44 flights. The complete study is in [`results/ablations.csv`](results/ablations.csv).
 
-![T² of one engine: flat during 100 flights and growing until the failure. The alarm sounds 57 flights before](figures/engine-replay.png)
+![T² of one engine: flat during 100 flights and growing until the failure. The alarm sounds 55 flights before](figures/engine-replay.png)
 
 ### Does a foundation model help to predict the flights left?
 
@@ -64,14 +66,14 @@ flowchart LR
 
 - **Split by engine.** No engine appears in both parts, so the test measures new engines and not new flights of known ones.
 - **Same rule for all.** Each detector gives one score per flight. The threshold is the 99th percentile of its scores on healthy flights, the average only looks back, and the alarm needs three flights in a row.
-- **False alarm.** A detection with more than 100 flights left.
+- **False alarm.** An alarm with more than 100 flights left.
 - **Detectors.** Z-score of one sensor, PCA (T² and Q), Isolation Forest, One-Class SVM, three neural networks trained to rebuild healthy windows and two variants of Gaussian processes.
 
 ### Deployment
 
 [`node-red/pca_t2_fd001.onnx`](node-red/pca_t2_fd001.onnx) takes the raw readings and returns the T². The alarm rule travels inside the model, so the program that uses it does not repeat any constant. Its results differ from scikit-learn by less than 10⁻¹².
 
-[`node-red/flow.json`](node-red/flow.json) reads the flights of an engine, runs the model and shows the alarm. Executed in Node-RED 5.0, it gives the alarm for engine 13 at flight 106, 57 before the failure, as the Python version does.
+[`node-red/flow.json`](node-red/flow.json) reads the flights of an engine, runs the model and shows the alarm. Executed in Node-RED 5.0, it gives the alarm for engine 13 at flight 108, 55 before the failure, as the Python version does.
 
 ## Data
 
