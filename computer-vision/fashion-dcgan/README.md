@@ -4,7 +4,7 @@ Generative adversarial networks are known for failing in silence: the loss looks
 
 After 50 epochs on Fashion-MNIST, the Fréchet Inception Distance falls from 49.4 at epoch 5 to **17.2**, without mode collapse and in 32 minutes on a laptop.
 
-![Images generated from the same noise at three epochs: the garments go from blurred to clear, with the same shape in each position](figures/samples.png)
+![Images generated from the same noise at three epochs: the garments go from blurred to clear, and most positions keep the same kind of garment](figures/samples.png)
 
 *Each position uses the same noise in the three grids, so the changes come only from the training.*
 
