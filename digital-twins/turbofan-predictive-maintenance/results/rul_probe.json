@@ -1,0 +1,54 @@
+{
+ "FD002": {
+  "training_windows": 3967,
+  "test_engines": 259,
+  "models": {
+   "readings of the window": {
+    "inputs": 420,
+    "rmse": 17.19,
+    "nasa_score": 1331.0
+   },
+   "TimesFM, mean of the sensors": {
+    "inputs": 1280,
+    "rmse": 22.07,
+    "nasa_score": 3881.1
+   },
+   "TimesFM, all the sensors": {
+    "inputs": 17920,
+    "rmse": 19.07,
+    "nasa_score": 1889.5
+   },
+   "always the mean of the training set": {
+    "inputs": 0,
+    "rmse": 43.17,
+    "nasa_score": 50307.3
+   }
+  }
+ },
+ "FD001": {
+  "training_windows": 17731,
+  "test_engines": 100,
+  "models": {
+   "readings of the window": {
+    "inputs": 420,
+    "rmse": 14.73,
+    "nasa_score": 366.8
+   },
+   "TimesFM, mean of the sensors": {
+    "inputs": 1280,
+    "rmse": 18.18,
+    "nasa_score": 655.9
+   },
+   "TimesFM, all the sensors": {
+    "inputs": 17920,
+    "rmse": 17.71,
+    "nasa_score": 538.3
+   },
+   "always the mean of the training set": {
+    "inputs": 0,
+    "rmse": 40.55,
+    "nasa_score": 18365.5
+   }
+  }
+ }
+}
