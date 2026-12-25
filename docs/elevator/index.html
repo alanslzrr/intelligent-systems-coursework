@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevator dynamics discovery | Live model</title>
+<meta name="description" content="Equations of motion of an elevator, discovered with SINDy from phone recordings and integrated in the browser.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Live models">
+  <a href="../">All models</a>
+  <a href="../air-filter/">Air filter</a>
+  <a href="../turbofan/">Turbofan</a>
+  <a href="./" aria-current="page">Elevator</a>
+  <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/elevator-dynamics-discovery">Source code</a>
+</nav>
+
+<header>
+  <h1>Elevator dynamics discovery</h1>
+  <p class="lede">A phone inside an elevator is enough to write its equations of motion. SINDy starts from a list of possible terms and removes the ones it does not need. This page integrates each result from the first measured point and compares it with the real trip.</p>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="choose">
+  <h2 id="choose">Choose the equations</h2>
+  <p class="note">A higher threshold removes more terms. The accepted model with the fewest terms is the one that was kept.</p>
+  <div class="side">
+    <form onsubmit="return false">
+      <label class="control"><span>Trip</span><select id="trip"><option value="ascent">Ascent, 7.7 m</option><option value="descent">Descent, 8.8 m</option></select></label>
+      <label class="control"><span>Degree of the polynomials</span><select id="degree"><option value="2">2</option><option value="3">3</option></select></label>
+      <label class="control"><span>Sparsity threshold <output for="threshold"></output></span><input type="range" id="threshold" min="0" max="6" value="3"></label>
+      <label class="control"><span>Start from</span><select id="from"><option value="moving">When the elevator moves</option><option value="recording">The first sample, still stopped</option></select></label>
+      <label class="control"><span>Change in the initial speed <output for="push"></output></span><input type="range" id="push" min="-60" max="60" step="5" value="0"></label>
+      <div class="row"><button class="primary" id="play" type="button">Play</button><button id="reset" type="button">Reset</button></div>
+    </form>
+    <div>
+      <p class="eq" id="equations"></p>
+      <dl class="tiles" id="tiles"></dl>
+      <div id="shaft"></div>
+      <label class="control" style="margin-top:12px"><span>Time <output for="time"></output></span><input type="range" id="time" min="0" max="80" value="80"></label>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+  <section class="panel" aria-labelledby="height"><h2 id="height">Height</h2><p class="note">From the barometer, relative to the start.</p><div id="height-chart"></div></section>
+  <section class="panel" aria-labelledby="velocity"><h2 id="velocity">Velocity</h2><p class="note">Change of the height in each second.</p><div id="velocity-chart"></div></section>
+</div>
+
+<section class="panel" aria-labelledby="candidates">
+  <h2 id="candidates">The 14 candidates of this trip</h2>
+  <p class="note">A model is accepted if its error stays below 10 % of the range in height and 15 % in velocity.</p>
+  <div class="scroll" style="max-height:none"><table id="table"></table></div>
+</section>
+
+<section class="panel" aria-labelledby="limits">
+  <h2 id="limits">What the equations can and cannot say</h2>
+  <p class="note" style="margin:0">Each trip gave 12 or 14 points and there is no third trip to test the result, so these equations summarise two recordings. They are not a general model of the elevator. The motor decides when to start and brake, and nothing in height and velocity contains that order: start the ascent from the first sample, while it is still stopped, to see the model leave before the elevator does.</p>
+</section>
+</main>
+<footer>Alan Salazar. Part of <a href="https://github.com/alanslzrr/intelligent-systems-coursework">intelligent-systems-coursework</a>.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
