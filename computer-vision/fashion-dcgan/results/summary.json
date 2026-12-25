@@ -1,0 +1,10 @@
+{
+  "epochs": 50,
+  "device": "mps",
+  "minutes": 32.4,
+  "generator_parameters": 2305473,
+  "discriminator_parameters": 213249,
+  "final_fid": 17.23,
+  "best_fid": 17.23,
+  "best_epoch": 50
+}
