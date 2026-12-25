@@ -1,7 +1,7 @@
 """Train the DCGAN on Fashion-MNIST and record the balance of the game and the FID.
 
-    python train.py                                          # 50 epochs, 60,000 images
-    python train.py --epochs 1 --images 2560 --fid-images 256  # quick check
+    python train.py                                                           # 50 epochs, 60,000 images
+    python train.py --epochs 1 --images 2560 --fid-images 256 --output quick  # quick check
 """
 
 from __future__ import annotations

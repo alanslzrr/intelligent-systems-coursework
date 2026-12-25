@@ -61,7 +61,7 @@ fashion-dcgan/
 
 ## Getting started
 
-Requirements: Python 3.12. The dataset, of 30 MB, is downloaded the first time.
+Requirements: Python 3.12. The dataset (30 MB) and the Inception weights used by the FID (91 MB) are downloaded the first time.
 
 ```bash
 cd computer-vision/fashion-dcgan
