@@ -1,0 +1,11 @@
+numpy==2.3.5
+scipy==1.17.0
+pandas==3.1.2
+matplotlib==3.11.2
+scikit-learn==1.8.0
+threadpoolctl==3.8.0
+torch==2.16.0
+onnx==1.24.0
+onnxruntime==1.32.0
+timesfm==3.0.2
+pytest==9.2.0
