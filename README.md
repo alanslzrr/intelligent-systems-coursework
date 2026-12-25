@@ -1,6 +1,10 @@
 # Intelligent Systems Engineering Coursework
 
-Academic projects completed by Alan Salazar between August 2024 and May 2026 in the degree in Intelligent Systems Engineering at Universidad Intercontinental de la Empresa (UIE), A Coruña, Spain. The repository contains seven projects on natural language and speech processing, advanced machine learning, customer analytics, computer graphics, graph algorithms and containerisation. They are written in Python and C++ with PyTorch, scikit-learn, Keras, Hugging Face Transformers, OpenGL, Neo4j and Docker, among other tools. Results come from executed scripts and notebooks and are given with a baseline or an exact solution when one exists. Two of the seven projects were developed by teams.
+**Seven projects that take a problem to a working and measured solution.**
+
+This repository comes from the need to show in one place how the subjects of a degree in intelligent systems are applied in practice. Its main value is that each project can be examined from start to finish: the problem, the method, the code and a result that is compared with a reference whenever one exists.
+
+The projects were completed by Alan Salazar between August 2024 and May 2026 in the degree in Intelligent Systems Engineering at Universidad Intercontinental de la Empresa (UIE), A Coruña, Spain. The repository contains seven projects on natural language and speech processing, advanced machine learning, customer analytics, computer graphics, graph algorithms and containerisation. They are written in Python and C++ with PyTorch, scikit-learn, Keras, Hugging Face Transformers, OpenGL, Neo4j and Docker, among other tools. Results come from executed scripts and notebooks and are given with a baseline or an exact solution when one exists. Two of the seven projects were developed by teams.
 
 ## Overview
 
