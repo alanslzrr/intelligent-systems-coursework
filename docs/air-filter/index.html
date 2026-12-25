@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air filter health monitor | Live model</title>
+<meta name="description" content="A mixture of Gaussian processes that learns the clean air flow of an engine and detects a clogged air filter, running in the browser.">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Live models">
+  <a href="../">All models</a>
+  <a href="./" aria-current="page">Air filter</a>
+  <a href="../turbofan/">Turbofan</a>
+  <a href="../elevator/">Elevator</a>
+  <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/air-filter-health-monitor">Source code</a>
+</nav>
+
+<header>
+  <h1>Air filter health monitor</h1>
+  <p class="lede">A clogged air filter lowers the air flow, but so does driving slowly. This digital twin learns how much air a clean engine takes in at each operating point, so the difference that remains is the filter. The model runs in this page on a recorded trip of a real car.</p>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="replay">
+  <h2 id="replay">Replay the trip</h2>
+  <p class="note">The clogging is simulated on top of the recorded flow. Choose how the filter degrades and how the monitor reacts.</p>
+  <div class="side">
+    <form onsubmit="return false">
+      <label class="control"><span>Final clogging <output for="final"></output></span><input type="range" id="final" min="0" max="50" value="25"></label>
+      <label class="control"><span>Clogging starts at <output for="start"></output></span><input type="range" id="start" min="1080" max="1920" step="10" value="1080"></label>
+      <label class="control"><span>Added sensor noise <output for="noise"></output></span><input type="range" id="noise" min="0" max="10" step="0.5" value="2"></label>
+      <label class="control"><span>Averaging window <output for="window"></output></span><input type="range" id="window" min="60" max="600" step="20" value="300"></label>
+      <label class="control"><span>Alarm level <output for="level"></output></span><input type="range" id="level" min="5" max="40" value="20"></label>
+      <div class="row"><button class="primary" id="play" type="button">Play</button><button id="reset" type="button">Reset</button></div>
+    </form>
+    <div>
+      <canvas id="intake" height="230" role="img" aria-label="Diagram of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine"></canvas>
+      <label class="control" style="margin-top:12px"><span>Trip time <output for="time"></output></span><input type="range" id="time" min="0" max="535" value="535"></label>
+      <dl class="tiles" id="tiles"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow">
+  <h2 id="flow">Air flow: measured and expected</h2>
+  <p class="note">The expected flow is what the model predicts for a clean filter. The band covers two standard deviations.</p>
+  <div id="flow-chart"></div>
+</section>
+
+<section class="panel" aria-labelledby="index">
+  <h2 id="index">Clogging index</h2>
+  <p class="note">One minus the ratio between measured and expected air in the window. The alarm needs one minute above the level.</p>
+  <div id="index-chart"></div>
+</section>
+
+<section class="panel" aria-labelledby="explorer">
+  <h2 id="explorer">Ask the model about an operating point</h2>
+  <p class="note">Three Gaussian processes learn different driving regimes and a gate weighs them from speed and engine load. A point far from the trip gives a wide uncertainty.</p>
+  <div class="side">
+    <form onsubmit="return false">
+      <label class="control"><span>Driving regime</span><select id="preset"></select></label>
+      <label class="control"><span>Engine speed <output for="rpm"></output></span><input type="range" id="rpm" step="10"></label>
+      <label class="control"><span>Engine load <output for="load"></output></span><input type="range" id="load" step="1"></label>
+      <label class="control"><span>Manifold pressure <output for="map"></output></span><input type="range" id="map" step="1"></label>
+      <label class="control"><span>Intake air temperature <output for="iat"></output></span><input type="range" id="iat" step="1"></label>
+      <label class="control"><span>Vehicle speed <output for="speed"></output></span><input type="range" id="speed" step="1"></label>
+    </form>
+    <div>
+      <dl class="tiles" id="point"></dl>
+      <div class="split" style="margin-bottom:18px">
+        <div><p class="note" style="margin-bottom:8px">Weight of each expert</p><div id="weights"></div></div>
+        <div><p class="note" style="margin-bottom:8px">Flow each expert predicts, g/s</p><div id="outputs"></div></div>
+      </div>
+      <div id="sweep"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="about">
+  <h2 id="about">How the model was built</h2>
+  <p class="note">It was trained on the first 40 % of a 36-minute trip and validated on the next 10 %, before any clogging. On that clean stretch its mean absolute error is 0.76 g/s with an R² of 0.973. The clogging is synthetic because no recording with a real blocked filter was available, and one trip of one car is not enough to claim that the model works on other vehicles.</p>
+  <p class="note" style="margin:0">Data: trip s11 of <a href="https://www.kaggle.com/datasets/cephasax/obdii-ds3">OBDII-DS3</a>, public domain (CC0).</p>
+</section>
+</main>
+<footer>Alan Salazar. Part of <a href="https://github.com/alanslzrr/intelligent-systems-coursework">intelligent-systems-coursework</a>.</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
