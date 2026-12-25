@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live digital twins | Alan Salazar</title>
+<meta name="description" content="Three digital twins that run in the browser: an engine air filter, a turbofan and an elevator.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="https://github.com/alanslzrr/intelligent-systems-coursework">Repository</a><a href="https://alansalazar.dev">alansalazar.dev</a></nav>
+<header>
+  <h1>Digital twins you can operate</h1>
+  <p class="lede">Three models that copy the behaviour of a real or simulated machine to know its state without opening it. Each page evaluates the fitted model in the browser, so every control gives a new answer and not a recorded one.</p>
+</header>
+<main class="cards">
+  <a class="panel card" style="margin:0" href="air-filter/">
+    <div><h2>Air filter health monitor</h2><p>Learns how much air a car engine takes in with a clean filter and measures how clogged it is while driving. Mixture of three Gaussian processes.</p></div>
+    <div class="tile"><dd>2.6 <small>points of mean error in the clogging</small></dd></div>
+  </a>
+  <a class="panel card" style="margin:0" href="turbofan/">
+    <div><h2>Turbofan predictive maintenance</h2><p>Detects the degradation of an aircraft engine from 14 sensors and shows which part explains it. PCA with Hotelling's T² on NASA data.</p></div>
+    <div class="tile"><dd>56 <small>flights of median warning</small></dd></div>
+  </a>
+  <a class="panel card" style="margin:0" href="elevator/">
+    <div><h2>Elevator dynamics discovery</h2><p>Finds the equations of motion of an elevator in the recording of a phone. Sparse identification of nonlinear dynamics.</p></div>
+    <div class="tile"><dd>9 <small>cm of height error in the ascent</small></dd></div>
+  </a>
+</main>
+<footer>Alan Salazar. The code of the models and of these pages is in <a href="https://github.com/alanslzrr/intelligent-systems-coursework">intelligent-systems-coursework</a>.</footer>
+</div>
+</body>
+</html>
