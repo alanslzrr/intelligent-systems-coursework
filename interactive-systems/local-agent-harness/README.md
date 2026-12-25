@@ -29,19 +29,17 @@ The complete traces of both evaluations are in [`results/`](results/).
 ## Method
 
 ```mermaid
-flowchart TD
-    user[Request] --> prompt[Prompt with the tools<br/>and the conversation]
-    prompt --> model[Qwen3.5-2B<br/>llama.cpp]
-    model --> parser{Is it a call?}
-    parser -- no --> answer[Answer]
-    parser -- yes --> check{Valid tool<br/>and arguments?}
-    check -- no --> error[Error for the model] --> prompt
-    check -- yes --> danger{Does it destroy<br/>something?}
-    danger -- yes --> approval{Approved by<br/>the user?}
-    approval -- no --> cancelled[Cancelled] --> prompt
-    approval -- yes --> run[Run the tool]
-    danger -- no --> run
-    run --> prompt
+flowchart LR
+    request[Request] --> model[Prompt and<br/>Qwen3.5-2B]
+    model -->|answer| answer[Answer]
+    model -->|call| check{Valid?}
+    check -->|no: error| model
+    check -->|yes| danger{Destroys<br/>something?}
+    danger -->|no| tool[Run the tool]
+    danger -->|yes| approval{Approved<br/>by the user?}
+    approval -->|yes| tool
+    approval -->|no: cancelled| model
+    tool -->|result| model
 ```
 
 | Part | Decision |
