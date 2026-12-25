@@ -54,7 +54,7 @@ The trip is ordered in time. The first 40 % fits the model, the next 10 % valida
 
 ## Data
 
-[`data/trip_s11.csv`](data/trip_s11.csv) is one trip of 36 minutes from [OBDII-DS3](https://github.com/cephasax/obdii-ds3) (CC0), with a reading every few seconds.
+[`data/trip_s11.csv`](data/trip_s11.csv) is one trip of 36 minutes from [OBDII-DS3](https://www.kaggle.com/datasets/cephasax/obdii-ds3) (CC0), with a reading every few seconds.
 
 The dataset has no trip with a filter known to be dirty. In the second half the reported flow is therefore lowered by a known fraction, with 2 % of sensor noise. That imposed fraction is the reference that measures the error of the index.
 
