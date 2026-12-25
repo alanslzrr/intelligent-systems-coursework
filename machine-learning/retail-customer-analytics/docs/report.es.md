@@ -205,7 +205,7 @@ Las pruebas estadísticas Mann-Whitney confirmaron que todas las diferencias ent
 
 Con el diagnóstico del EDA en mano, procedimos a las transformaciones necesarias:
 
-*Limpieza de outliers*: Adoptamos un criterio conservador. Eliminamos únicamente los 4 registros con valores manifiestamente erróneos (3 edades imposibles + 1 ingreso placeholder). Los valores extremos pero plausibles (clientes de alto ingreso o alto gasto) los mantuvimos, ya que podrían representar segmentos valiosos.
+*Limpieza de outliers*: Adoptamos un criterio conservador. Eliminamos únicamente los 4 registros con valores manifiestamente erróneos (3 edades imposibles + 1 ingreso placeholder). Además, se excluyeron 3 clientes sin compras, para los que no se puede calcular `ratio_compras_online`, por lo que quedan 1,982 registros. Los valores extremos pero plausibles (clientes de alto ingreso o alto gasto) los mantuvimos, ya que podrían representar segmentos valiosos.
 
 *Tratamiento de multicolinealidad*: Identificamos que `total_dependientes` y `tamano_hogar` tenían correlación perfecta (r=1.00). Eliminamos la primera por ser redundante. Para `compras_online` y `compras_totales` (r=0.91), creamos la variable `ratio_compras_online` que captura la preferencia de canal sin redundancia.
 
