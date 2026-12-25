@@ -1,0 +1,11 @@
+numpy==1.26.4
+scipy==1.14.1
+pandas==2.2.3
+matplotlib==3.10.9
+pillow==12.3.0
+scikit-image==0.24.0
+scikit-learn==1.5.2
+torch==2.6.0
+torchvision==0.21.0
+umap-learn==0.5.7
+pytest==9.2.0
