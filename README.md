@@ -1,28 +1,125 @@
 # Intelligent Systems Engineering Coursework
 
-**Seven projects that take a problem to a working and measured solution.**
+**Fifteen projects that take a problem to a working and measured solution.**
 
 This repository comes from the need to show in one place how the subjects of a degree in intelligent systems are applied in practice. Its main value is that each project can be examined from start to finish: the problem, the method, the code and a result that is compared with a reference whenever one exists.
 
-The projects were completed by Alan Salazar between August 2024 and May 2026 in the degree in Intelligent Systems Engineering at Universidad Intercontinental de la Empresa (UIE), A Coruña, Spain. The repository contains seven projects on natural language and speech processing, advanced machine learning, customer analytics, computer graphics, graph algorithms and containerisation. They are written in Python and C++ with PyTorch, scikit-learn, Keras, Hugging Face Transformers, OpenGL, Neo4j and Docker, among other tools. Results come from executed scripts and notebooks and are given with a baseline or an exact solution when one exists. Two of the seven projects were developed by teams.
+The projects were completed by Alan Salazar between August 2024 and December 2026 in the degree in Intelligent Systems Engineering at Universidad Intercontinental de la Empresa (UIE), A Coruña, Spain. They cover digital twins, agents and speech, natural language processing, machine learning, computer vision, quantum computing, computer graphics, graph algorithms and containerisation. They are written in Python, JavaScript and C++ with PyTorch, scikit-learn, Hugging Face Transformers, ONNX, llama.cpp, PennyLane, Neo4j and Docker, among other tools. Results come from executed scripts and notebooks and are given with a baseline or an exact solution when one exists. Two of the projects were developed by teams.
+
+## Live digital twins
+
+Three of the models run in the browser. Each page evaluates the fitted model, so every control gives a new answer and not a recorded one.
+
+| [Turbofan predictive maintenance](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/) | [Air filter health monitor](https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/) | [Elevator dynamics discovery](https://alanslzrr.github.io/intelligent-systems-coursework/elevator/) |
+| :---: | :---: | :---: |
+| [![Live page of the turbofan detector, with the engine coloured by the share of each part in the anomaly](docs/assets/previews/turbofan.png)](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/) | [![Live page of the air filter twin, with the intake duct, the filter and the clogging index](docs/assets/previews/air-filter.png)](https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/) | [![Live page of the elevator, with the discovered equations and the measured and simulated cabs](docs/assets/previews/elevator.png)](https://alanslzrr.github.io/intelligent-systems-coursework/elevator/) |
+| Fly an engine until it fails and see which part explains the warning | Clog the filter and see when the monitor asks for a new one | Change the equations and compare them with the real trip |
 
 ## Overview
 
 | Project | Subject | Technologies | Main result |
 | --- | --- | --- | --- |
+| [Turbofan Predictive Maintenance](digital-twins/turbofan-predictive-maintenance/) | Digital Twins | PyTorch, scikit-learn, ONNX, Node-RED, TimesFM | Detects 20 of 20 unseen engines, a median of 56 flights before the failure, without false alarms |
+| [Air Filter Health Monitor](digital-twins/air-filter-health-monitor/) | Digital Twins | Gaussian processes, scikit-learn, JavaScript | Clogging index with a mean error of 2.6 points; expected flow with R² 0.973 |
+| [Elevator Dynamics Discovery](digital-twins/elevator-dynamics-discovery/) | Digital Twins | PySINDy, SciPy, JavaScript | Equations of five terms that reproduce an ascent of 7.7 m with an error of 9 cm |
+| [Local Agent Harness](interactive-systems/local-agent-harness/) | Interactive Systems | Python standard library, llama.cpp, Qwen3.5, Docker | 42 of 45 requests completed with a model of 2 billion parameters on the CPU |
+| [Voice Cloning Verification](interactive-systems/voice-cloning-verification/) | Interactive Systems | XTTS-v2, ECAPA-TDNN, Whisper | 5 of 5 clones from a quiet recording pass as the real speaker; 0 of 5 from a noisy one |
 | [Natural Language and Speech Processing](natural-language-processing/) | Speech and Language Processing | PyTorch, Transformers, spaCy, FAISS, Ollama, Whisper | LSTM sentiment classifier: validation accuracy 0.735 and macro F1 0.615; majority class: 0.656 and 0.264 |
 | [Advanced Machine Learning](advanced-machine-learning/) | Advanced Machine Learning | PyTorch, ONNX, NumPy, scikit-learn, Keras, Gymnasium | Fashion-MNIST network: test accuracy 0.9255; chance: 0.10 |
 | [Retail Customer Analytics](machine-learning/retail-customer-analytics/) (team of four) | Machine Learning | pandas, scikit-learn, HDBSCAN | Campaign response: test ROC-AUC 0.953 and average precision 0.606; baselines: 0.500 and 0.091 |
+| [Fashion DCGAN](computer-vision/fashion-dcgan/) | Computer Vision | PyTorch, torchvision | FID from 49.4 to 17.2 in 50 epochs, without mode collapse |
+| [Room Scene Clustering](computer-vision/room-scene-clustering/) | Computer Vision | ResNet-50, scikit-learn, UMAP | 62 % of 12,322 photos grouped by room without labels; 24 % from raw pixels |
+| [Quantum Algorithms Lab](quantum-computing/quantum-algorithms-lab/) | Quantum Computing | PennyLane, pyQuil, ML-KEM-768 | Factors of 15 and 21 with a simulated Shor; noise models equal to their theory |
 | [Snake 3D: Vóxel Planetario](computer-graphics/snake-3d/) (team of five) | Computer Graphics | Pygame, PyOpenGL | Playable game on the six faces of a 15 × 15 × 15 voxel cube, with four cameras |
 | [Galicia Route Planner](discrete-mathematics/galicia-route-planner/) | Discrete Mathematics | Neo4j, NetworkX, Streamlit, Pyvis | Web application that recalculates the fastest route when stations have delays |
 | [Train Route Optimizer](data-structures/train-route-optimizer/) | Data Structures | C++11, standard library | All simple routes and the fastest one between any two of 14 stations |
 | [Dockerised Online Store](devops/docker-online-store/) | DevOps | Python standard library, Docker | Container that runs as a non-root user; orders are validated before the stock changes |
 
-**Contents:** [Projects](#projects) · [Repository structure](#repository-structure) · [Getting started](#getting-started) · [Limitations](#limitations) · [Authorship](#authorship) · [Licence](#licence) · [Related projects](#related-projects)
+**Contents:** [Live digital twins](#live-digital-twins) · [Projects](#projects) · [Repository structure](#repository-structure) · [Getting started](#getting-started) · [Limitations](#limitations) · [Authorship](#authorship) · [Licence](#licence) · [Related projects](#related-projects)
 
 ## Projects
 
-### 1. Natural Language and Speech Processing
+### 1. Turbofan Predictive Maintenance
+
+<p align="center">
+  <img src="digital-twins/turbofan-predictive-maintenance/figures/detection-lead.png" width="760" alt="Flights left at the first detection for nine detectors and 20 engines: PCA T² detects all of them with a median of 56">
+</p>
+<p align="center"><em>Flights left before the failure at the first detection of each engine. The line marks the median.</em></p>
+
+- **Problem:** warn that an aircraft engine is degrading, without examples of every way it can fail.
+- **Method:** ten detectors learn only the healthy part of the life of 80 engines simulated by NASA and are compared on 20 engines that none of them has seen, with the same threshold and alarm rule. A second experiment tests whether the frozen representation of TimesFM 2.5 helps to predict the remaining life.
+- **Technologies:** Python, scikit-learn, PyTorch, ONNX Runtime, Node-RED, TimesFM and JavaScript.
+- **Result:** Hotelling's T² over a principal component analysis detects the 20 engines with a median of 56 flights and no false alarms, ahead of three neural networks. TimesFM does not improve a linear regression on the plain readings.
+
+Full description: [digital-twins/turbofan-predictive-maintenance](digital-twins/turbofan-predictive-maintenance/). Live page: [turbofan](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/).
+
+### 2. Air Filter Health Monitor
+
+<p align="center">
+  <img src="digital-twins/air-filter-health-monitor/figures/filter-efficiency.png" width="760" alt="Efficiency of the filter along the trip, which crosses the replacement level of 80 % before the alarm">
+</p>
+<p align="center"><em>Efficiency of the filter during the trip, with the replacement level and the instant of the alarm.</em></p>
+
+- **Problem:** know how dirty the air filter of a car is, although no sensor measures it.
+- **Method:** a mixture of three Gaussian processes, one per driving regime, learns the air flow of the engine with a clean filter from its OBD-II signals. The gap with the measured flow is the clogging index. Clogging is simulated on a real trip, so its true value is known.
+- **Technologies:** Python, scikit-learn, pandas and JavaScript.
+- **Result:** the expected flow has a mean error of 0.76 g/s, against 0.87 for a single process, and the index has a mean error of 2.6 percentage points. The alarm sounds 129 seconds after the real crossing.
+
+Full description: [digital-twins/air-filter-health-monitor](digital-twins/air-filter-health-monitor/). Live page: [air filter](https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/).
+
+### 3. Elevator Dynamics Discovery
+
+<p align="center">
+  <img src="digital-twins/elevator-dynamics-discovery/figures/discovered-dynamics.png" width="760" alt="Height and velocity recorded in two elevator trips and the ones obtained by integrating the discovered equations">
+</p>
+<p align="center"><em>Recorded trips and integration of the discovered equations.</em></p>
+
+- **Problem:** obtain the equations of motion of a machine without access to its motor or its controller.
+- **Method:** SINDy looks for the differential equations with the fewest terms that explain two trips recorded with the barometer and the accelerometer of a phone. Each of the 28 candidates is integrated from its first state and compared with the recording.
+- **Technologies:** Python, PySINDy, SciPy and JavaScript.
+- **Result:** a system of five terms reproduces the ascent with an error of 9 cm in height and 0.03 m/s in velocity, and one of three terms reproduces the descent with 57 cm and 0.11 m/s.
+
+Full description: [digital-twins/elevator-dynamics-discovery](digital-twins/elevator-dynamics-discovery/). Live page: [elevator](https://alanslzrr.github.io/intelligent-systems-coursework/elevator/).
+
+### 4. Local Agent Harness
+
+```mermaid
+flowchart LR
+    request[Request] --> model[Qwen3.5-2B<br/>on the CPU]
+    model --> check{Valid call?}
+    check -->|no| model
+    check -->|yes| approval{Destroys<br/>something?}
+    approval -->|yes| user[Approval of<br/>the user]
+    approval -->|no| tool[Tool]
+    user --> tool
+    tool --> model
+    model --> answer[Answer]
+```
+
+- **Problem:** let a language model act on files without losing control of what it does.
+- **Method:** a loop written from scratch, without an agent framework: prompt in the native format of the model, parser of its calls, validation of the arguments, approval before destroying anything, limits against repetition and a trace of every step.
+- **Technologies:** Python standard library, llama.cpp, Qwen3.5-2B and Docker.
+- **Result:** the agent completes 42 of 45 requests against the real model, checked on the files. Clearer descriptions of the tools and one better error message raised the total from 33, without changing the model.
+
+Full description: [interactive-systems/local-agent-harness](interactive-systems/local-agent-harness/).
+
+### 5. Voice Cloning Verification
+
+| Clips | Mean similarity | Accepted |
+| --- | ---: | ---: |
+| Real speaker | 0.791 | 5 of 5 |
+| Clones from a quiet recording | 0.728 | 5 of 5 |
+| Clones from a street recording | 0.456 | 0 of 5 |
+| 20 other people | 0.141 | 0 of 60 |
+
+- **Problem:** measure whether a voice copied from ten seconds of audio passes a speaker verification system.
+- **Method:** XTTS-v2 clones the voice without training, ECAPA-TDNN compares each clip with the enrolled speaker and Whisper checks that the clone says the phrase. The threshold is measured with 60 clips of other people.
+- **Technologies:** Python, PyTorch, Coqui TTS, SpeechBrain and faster-whisper.
+- **Result:** every clone made from a quiet recording is accepted, although a person who knows the speaker hears the difference. The default threshold of the library would also accept 12 % of other people. No audio is published.
+
+Full description: [interactive-systems/voice-cloning-verification](interactive-systems/voice-cloning-verification/).
+
+### 6. Natural Language and Speech Processing
 
 Sixteen notebooks in eight labs, from string handling to language models and speech translation. The main experiment assigns financial tweets to three classes (Bearish, Bullish and Neutral) with an LSTM classifier written in PyTorch and trained on 9,543 tweets.
 
@@ -44,7 +141,7 @@ Sixteen notebooks in eight labs, from string handling to language models and spe
 
 Full description: [natural-language-processing](natural-language-processing/).
 
-### 2. Advanced Machine Learning
+### 7. Advanced Machine Learning
 
 Eleven practices on supervised classification, metaheuristic optimisation, reinforcement learning and recurrent networks. The metaheuristics are written in Python and NumPy without optimisation libraries. A separate [evaluation script](advanced-machine-learning/evaluation/) repeats five of the optimisation practices with fixed random seeds and compares them with exact or classical solutions.
 
@@ -69,7 +166,7 @@ Eleven practices on supervised classification, metaheuristic optimisation, reinf
 
 Full description: [advanced-machine-learning](advanced-machine-learning/).
 
-### 3. Retail Customer Analytics
+### 8. Retail Customer Analytics
 
 <p align="center">
   <img src="machine-learning/retail-customer-analytics/images/modelos_distribucion_variables_claves_por_cluster.png" width="720" alt="Six box plots comparing the two K-Means clusters: cluster 0 has higher income, spending and number of purchases, while age and recency overlap">
@@ -83,7 +180,49 @@ Full description: [advanced-machine-learning](advanced-machine-learning/).
 
 Full description: [machine-learning/retail-customer-analytics](machine-learning/retail-customer-analytics/). Developed by a team of four students.
 
-### 4. Snake 3D: Vóxel Planetario
+### 9. Fashion DCGAN
+
+<p align="center">
+  <img src="computer-vision/fashion-dcgan/figures/samples.png" width="760" alt="Three grids of generated garments from the same noise at epochs 5, 25 and 50">
+</p>
+<p align="center"><em>Images from the same noise at three moments of the training.</em></p>
+
+- **Problem:** train a generative adversarial network knowing at each epoch whether it is working.
+- **Method:** a DCGAN on the 60,000 images of Fashion-MNIST, with one-sided label smoothing. The Fréchet Inception Distance is measured every five epochs from fixed noise, together with the losses, the accuracy of the discriminator and the gradients.
+- **Technologies:** Python, PyTorch, torchvision and torchmetrics.
+- **Result:** FID falls from 49.4 to 17.2 in 50 epochs, with both networks in balance and without mode collapse.
+
+Full description: [computer-vision/fashion-dcgan](computer-vision/fashion-dcgan/).
+
+### 10. Room Scene Clustering
+
+<p align="center">
+  <img src="computer-vision/room-scene-clustering/figures/projection.png" width="760" alt="Projection of 12,322 photos in two dimensions, coloured by real room and by assigned cluster">
+</p>
+<p align="center"><em>Photos of ten types of room, coloured by the real room and by the room given to each cluster.</em></p>
+
+- **Problem:** group photos of homes by type of room without labelling any of them.
+- **Method:** three descriptions of a photo (pixels, colour and texture, and a pretrained ResNet-50) and three clustering algorithms, in 153 runs. The best run is chosen with the silhouette and only then compared with the real rooms.
+- **Technologies:** Python, PyTorch, scikit-learn, scikit-image and UMAP.
+- **Result:** ResNet-50 with K-means groups 62 % of the photos correctly (NMI 0.555), against 24 % from raw pixels. Living rooms are the failure: they are split between bedrooms and dining rooms.
+
+Full description: [computer-vision/room-scene-clustering](computer-vision/room-scene-clustering/).
+
+### 11. Quantum Algorithms Lab
+
+<p align="center">
+  <img src="quantum-computing/quantum-algorithms-lab/figures/algorithms.png" width="760" alt="Success of Grover by number of iterations, and measured phases of Shor for 15 and 21">
+</p>
+<p align="center"><em>Grover follows its theoretical curve, and the peaks of Shor reveal the period.</em></p>
+
+- **Problem:** check quantum algorithms, noise models and post-quantum cryptography against the formulas that predict them.
+- **Method:** circuits for Deutsch–Jozsa, Grover and Shor, three noise models, teleportation with classical control, and a key exchange with ML-KEM-768 in which an attacker alters each message.
+- **Technologies:** Python, PennyLane, pyQuil, Docker and kyber-py.
+- **Result:** the simulated Shor finds the factors of 15 and 21, Grover matches its theory to six decimals, and the exchange rejects every altered message.
+
+Full description: [quantum-computing/quantum-algorithms-lab](quantum-computing/quantum-algorithms-lab/).
+
+### 12. Snake 3D: Vóxel Planetario
 
 <p align="center">
   <img src="computer-graphics/snake-3d/docs/images/camera-modes.png" width="680" alt="The same game position seen from the diagonal, front, follow and first-person cameras, with a green snake and a red food cube on a translucent voxel cube">
@@ -97,7 +236,7 @@ Full description: [machine-learning/retail-customer-analytics](machine-learning/
 
 Full description: [computer-graphics/snake-3d](computer-graphics/snake-3d/). Developed by a team of five students.
 
-### 5. Galicia Route Planner
+### 13. Galicia Route Planner
 
 <p align="center">
   <img src="discrete-mathematics/galicia-route-planner/docs/images/route-graph.png" width="720" alt="Streamlit application with the station graph: the route from A Coruña to Vigo goes through A Estrada and Forcarei because Padrón has a delay of 20 minutes">
@@ -111,7 +250,7 @@ Full description: [computer-graphics/snake-3d](computer-graphics/snake-3d/). Dev
 
 Full description: [discrete-mathematics/galicia-route-planner](discrete-mathematics/galicia-route-planner/).
 
-### 6. Train Route Optimizer
+### 14. Train Route Optimizer
 
 <p align="center">
   <img src="data-structures/train-route-optimizer/images/RED-Trains.jpg" width="640" alt="Map of a railway network with 14 stations of Galicia, three lines and the travel time in minutes on each connection">
@@ -125,7 +264,7 @@ Full description: [discrete-mathematics/galicia-route-planner](discrete-mathemat
 
 Full description: [data-structures/train-route-optimizer](data-structures/train-route-optimizer/). The Galicia Route Planner uses the same stations with different travel times.
 
-### 7. Dockerised Online Store
+### 15. Dockerised Online Store
 
 ```mermaid
 flowchart LR
@@ -147,14 +286,26 @@ Full description: [devops/docker-online-store](devops/docker-online-store/).
 
 ## Repository structure
 
-Projects are grouped by subject. Each one is independent and has its own README, dependencies and instructions. The history of the original repositories is preserved.
+Projects are grouped by subject. Each one is independent and has its own README, dependencies and instructions. The history of the first seven, which had their own repositories, is preserved.
 
 ```text
 intelligent-systems-coursework/
+├── digital-twins/
+│   ├── turbofan-predictive-maintenance/
+│   ├── air-filter-health-monitor/
+│   └── elevator-dynamics-discovery/
+├── interactive-systems/
+│   ├── local-agent-harness/
+│   └── voice-cloning-verification/
 ├── natural-language-processing/      Eight labs, one folder per lab
 ├── advanced-machine-learning/        One folder per practice, and evaluation/
 ├── machine-learning/
 │   └── retail-customer-analytics/    Notebooks, scripts and report
+├── computer-vision/
+│   ├── fashion-dcgan/
+│   └── room-scene-clustering/
+├── quantum-computing/
+│   └── quantum-algorithms-lab/
 ├── computer-graphics/
 │   └── snake-3d/                     Game and report
 ├── discrete-mathematics/
@@ -163,6 +314,7 @@ intelligent-systems-coursework/
 │   └── train-route-optimizer/        C++ program
 ├── devops/
 │   └── docker-online-store/          Python application and Dockerfile
+├── docs/                             Live pages of the digital twins
 └── LICENSE
 ```
 
@@ -179,15 +331,25 @@ There is no common environment. The dependencies differ and in some cases are in
 
 | Project | Requirements | Command |
 | --- | --- | --- |
+| [Turbofan Predictive Maintenance](digital-twins/turbofan-predictive-maintenance/README.md#getting-started) | Python 3.12 | `python run_benchmark.py` |
+| [Air Filter Health Monitor](digital-twins/air-filter-health-monitor/README.md#getting-started) | Python 3.12 | `python air_filter_twin.py` |
+| [Elevator Dynamics Discovery](digital-twins/elevator-dynamics-discovery/README.md#getting-started) | Python 3.12 | `python elevator_sindy.py` |
+| [Local Agent Harness](interactive-systems/local-agent-harness/README.md#getting-started) | Python 3.12, Docker | `python3 -m harness` |
+| [Voice Cloning Verification](interactive-systems/voice-cloning-verification/README.md#getting-started) | Python 3.12, FFmpeg, own recordings | `python clone.py` |
 | [Natural Language and Speech Processing](natural-language-processing/README.md#getting-started) | Python 3.12; Ollama and FFmpeg for the last two labs | `jupyter notebook` |
 | [Advanced Machine Learning](advanced-machine-learning/README.md#getting-started) | Python 3.12 | `python evaluation/evaluate_optimisers.py` |
 | [Retail Customer Analytics](machine-learning/retail-customer-analytics/README.md#getting-started) | Python 3.12 | `jupyter notebook proyecto_00_eda.ipynb` |
+| [Fashion DCGAN](computer-vision/fashion-dcgan/README.md#getting-started) | Python 3.12, GPU recommended | `python train.py` |
+| [Room Scene Clustering](computer-vision/room-scene-clustering/README.md#getting-started) | Python 3.12, dataset from Kaggle | `python run.py --data room-dataset` |
+| [Quantum Algorithms Lab](quantum-computing/quantum-algorithms-lab/README.md#getting-started) | Python 3.12, Docker for the virtual machine | `python run.py` |
 | [Snake 3D](computer-graphics/snake-3d/README.md#getting-started) | Python 3.12, OpenGL 2.1 compatibility | `python main.py` |
 | [Galicia Route Planner](discrete-mathematics/galicia-route-planner/README.md#getting-started) | Python 3.12, Docker for Neo4j | `streamlit run app.py` |
 | [Train Route Optimizer](data-structures/train-route-optimizer/README.md#getting-started) | C++11 compiler | `./route_optimizer` |
 | [Dockerised Online Store](devops/docker-online-store/README.md#getting-started) | Docker, or Python 3.12 | `docker run --rm docker-online-store` |
 
-The online store has no external dependencies and can be run directly from the root of the repository:
+The live pages need no build and no dependencies. To open them locally, run `python3 -m http.server --directory docs` and visit <http://localhost:8000>.
+
+The online store has no external dependencies either and can be run directly from the root of the repository:
 
 ```bash
 python3 devops/docker-online-store/Tienda_Online/main.py
@@ -196,6 +358,7 @@ python3 devops/docker-online-store/Tienda_Online/main.py
 ## Limitations
 
 - The projects are academic exercises. Several labs use toy corpora or small synthetic data, and their results verify the implementations without estimating general performance.
+- The digital twins learn from one simulated fleet, one car trip and two elevator rides. Another machine needs its own data.
 - The LSTM classifier has a validation split but no separate test split.
 - Some notebooks depend on local model servers, external services or files that are not distributed. The README of each project states which ones.
 - The railway travel times do not represent real timetables, and the store data and several text corpora are fictitious.
@@ -210,7 +373,7 @@ The projects are the work of Alan Salazar (Alan Ariel Salazar in the reports), e
 | [Retail Customer Analytics](machine-learning/retail-customer-analytics/README.md#context-and-authorship) | 4 | Alan Ariel Salazar and three other students |
 | [`hill_climbing.py`](advanced-machine-learning/optimization-rl-sequences/hill_climbing.py), local search practice | 2 | Alan Salazar and Yago Ramos Sánchez |
 
-Exercise statements and some code templates were supplied by the courses. The reinforcement learning practice adapts Unit 2 of the [Hugging Face Deep Reinforcement Learning Course](https://github.com/huggingface/deep-rl-class) and the Keras example [Deep Q-Learning for Atari Breakout](https://keras.io/examples/rl/deep_q_network_breakout/), and the PPO practice uses [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3). Datasets, pre-trained models and other sources are credited in the README of each project.
+In projects 6 to 8 and 12 to 15, exercise statements and some code templates were supplied by the courses. The reinforcement learning practice adapts Unit 2 of the [Hugging Face Deep Reinforcement Learning Course](https://github.com/huggingface/deep-rl-class) and the Keras example [Deep Q-Learning for Atari Breakout](https://keras.io/examples/rl/deep_q_network_breakout/), and the PPO practice uses [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3). Datasets, pre-trained models and other sources are credited in the README of each project.
 
 ## Licence
 
