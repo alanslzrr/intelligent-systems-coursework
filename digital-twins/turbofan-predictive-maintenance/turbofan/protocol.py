@@ -79,17 +79,17 @@ def score_engines(
 def detect(scores: pd.DataFrame, threshold: float, persistence: int = PERSISTENCE) -> pd.DataFrame:
     """First run of `persistence` cycles above the threshold in each engine.
 
-    `lead` counts the cycles left at the start of the run, and `confirmed_lead` those left
-    when the run is complete, which is when an operator would receive the alarm.
+    The alarm sounds when the run is complete: `cycle` is that cycle and `lead` the cycles
+    left from it. `onset` is the cycle in which the run starts.
     """
     rows = []
     for unit, engine in scores.groupby("unit", sort=False):
         run = (engine["smooth"] > threshold).rolling(persistence).sum().to_numpy() == persistence
-        row = {"unit": unit, "cycle": np.nan, "lead": np.nan, "confirmed_lead": np.nan}
+        row = {"unit": unit, "onset": np.nan, "cycle": np.nan, "lead": np.nan}
         if run.any():
             confirmed = int(run.argmax())
-            onset = engine.iloc[confirmed - persistence + 1]
-            row.update(cycle=onset["cycle"], lead=onset["rul"], confirmed_lead=engine["rul"].iloc[confirmed])
+            alarm = engine.iloc[confirmed]
+            row.update(onset=engine["cycle"].iloc[confirmed - persistence + 1], cycle=alarm["cycle"], lead=alarm["rul"])
         rows.append(row)
     return pd.DataFrame(rows).set_index("unit")
 

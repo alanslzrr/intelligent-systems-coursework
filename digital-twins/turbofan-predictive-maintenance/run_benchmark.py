@@ -1,4 +1,4 @@
-"""Compare ten detectors on engines that none of them has seen, and export the best one.
+"""Compare nine detectors on 20 engines and a tenth on FD002, and export the best one.
 
     python run_benchmark.py            # results/, figures/ and the ONNX model of node-red/
     python run_benchmark.py --web DIR  # also exports the detector for the live page
@@ -53,11 +53,11 @@ def ablations() -> pd.DataFrame:
 
 
 def contribution_table(data: Benchmark, pca: PCA, detections: pd.DataFrame) -> pd.Series:
-    """Mean share of each sensor in T² during the ten cycles after the detection."""
+    """Mean share of each sensor in T² during the ten cycles after the first anomalous one."""
     shares = []
     for unit, event in detections.dropna().iterrows():
         engine = data.held_out[data.held_out["unit"] == unit]
-        after = engine[engine["cycle"].between(event["cycle"] + 1, event["cycle"] + 10)]
+        after = engine[engine["cycle"].between(event["onset"] + 1, event["onset"] + 10)]
         if len(after):
             parts = t2_contributions(pca, data.scaled(after)).sum(axis=0)
             shares.append(100 * parts / parts.sum())
@@ -76,7 +76,7 @@ def plot_leads(detections: dict[str, pd.DataFrame], folder: Path) -> None:
     axis.axvline(FALSE_ALARM_RUL, color=RUST, ls="--", lw=1.2)
     axis.text(FALSE_ALARM_RUL - 1, len(names) - 0.45, "False alarm beyond this point", color=INK, ha="right", fontsize=9)
     axis.set(yticks=range(len(names)), yticklabels=names, xlim=(0, None),
-             xlabel="Cycles left before the failure at the first detection. The line marks the median")
+             xlabel="Cycles left before the failure when the alarm sounds. The line marks the median")
     axis.grid(axis="y", visible=False)
     figure.savefig(folder / "detection-lead.png")
     plt.close(figure)
@@ -88,7 +88,7 @@ def plot_engine(scores: pd.DataFrame, threshold: float, detections: pd.DataFrame
     axis.plot(engine["cycle"], engine["raw"], color=GREY, lw=0.9, label="T² of each cycle")
     axis.plot(engine["cycle"], engine["smooth"], color=BLUE, lw=2, label="Average of the last five cycles")
     axis.axhline(threshold, color=RUST, ls="--", lw=1.3, label="Threshold, 99 % of the healthy cycles")
-    axis.axvline(event["cycle"], color=INK, lw=1.3, label=f"Detection, {event['lead']:.0f} cycles before the failure")
+    axis.axvline(event["cycle"], color=INK, lw=1.3, label=f"Alarm, {event['lead']:.0f} cycles before the failure")
     axis.set(xlabel=f"Flight cycle of engine {unit}", ylabel="Hotelling's T²", ylim=(0, None))
     axis.legend(loc="upper left")
     figure.savefig(folder / "engine-replay.png")

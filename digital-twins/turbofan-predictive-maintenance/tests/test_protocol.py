@@ -40,7 +40,7 @@ def test_smoothing_only_looks_back():
 
 def test_detection_needs_consecutive_cycles():
     detection = detect(scores([0, 9, 9, 0, 9, 9, 9, 0]), threshold=5).iloc[0]
-    assert (detection["cycle"], detection["lead"], detection["confirmed_lead"]) == (5, 3, 1)
+    assert (detection["onset"], detection["cycle"], detection["lead"]) == (5, 7, 1)
     assert detect(scores([9, 9, 0, 9, 9]), threshold=5)["lead"].isna().all()
 
 
