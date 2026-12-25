@@ -1,0 +1,7 @@
+# Quantum Virtual Machine used by pyQuil. The image is published for amd64 only.
+services:
+  qvm:
+    image: rigetti/qvm
+    platform: linux/amd64
+    command: -S
+    ports: ["127.0.0.1:5001:5000"]

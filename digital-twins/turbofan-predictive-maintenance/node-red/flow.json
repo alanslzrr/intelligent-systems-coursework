@@ -1,0 +1,127 @@
+[
+  {
+    "id": "twin",
+    "type": "tab",
+    "label": "Turbofan detector",
+    "disabled": false,
+    "info": "Replays one engine of C-MAPSS FD001 through the exported PCA T² detector.",
+    "env": [
+      {
+        "name": "DATA",
+        "value": "data/train_FD001.txt",
+        "type": "str"
+      },
+      {
+        "name": "MODEL",
+        "value": "node-red/pca_t2_fd001.onnx",
+        "type": "str"
+      }
+    ]
+  },
+  {
+    "id": "inject1",
+    "type": "inject",
+    "z": "twin",
+    "name": "engine 13",
+    "props": [
+      {
+        "p": "unit",
+        "v": "13",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "topic": "",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "read"
+      ]
+    ]
+  },
+  {
+    "id": "inject2",
+    "type": "inject",
+    "z": "twin",
+    "name": "engine 1",
+    "props": [
+      {
+        "p": "unit",
+        "v": "1",
+        "vt": "num"
+      }
+    ],
+    "repeat": "",
+    "once": false,
+    "topic": "",
+    "x": 140,
+    "y": 160,
+    "wires": [
+      [
+        "read"
+      ]
+    ]
+  },
+  {
+    "id": "read",
+    "type": "file in",
+    "z": "twin",
+    "name": "read the flights",
+    "filename": "DATA",
+    "filenameType": "env",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "x": 330,
+    "y": 130,
+    "wires": [
+      [
+        "score"
+      ]
+    ]
+  },
+  {
+    "id": "score",
+    "type": "function",
+    "z": "twin",
+    "name": "PCA T² and alarm rule",
+    "func": "// Scores one engine with the exported detector and applies the alarm rule that travels in the model.\nconst unit = Number(msg.unit);\nconst SENSORS = [2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 17, 20, 21];\n\nconst cycles = msg.payload.trim().split(\"\\n\")\n    .map((line) => line.trim().split(/\\s+/).map(Number))\n    .filter((row) => row[0] === unit);\nif (!cycles.length) {\n    node.error(`There is no engine ${unit} in the file`, msg);\n    return null;\n}\n\n// Column 0 is the engine, 1 the cycle, 2 to 4 the flight settings and 5 the first sensor.\nconst readings = cycles.flatMap((row) => SENSORS.map((s) => row[4 + s]));\nlet session = context.get(\"session\");\nif (!session) {\n    session = await ort.InferenceSession.create(env.get(\"MODEL\"));\n    context.set(\"session\", session);\n}\nconst input = new ort.Tensor(\"float64\", readings, [cycles.length, SENSORS.length]);\nconst output = await session.run({ sensors: input });\nconst t2 = Array.from(output.t2.data);\nconst [threshold, smoothing, persistence] = Array.from(output.alarm_rule.data);\n\nlet above = 0;\nlet detected = null;\nconst smooth = t2.map((_, i) => {\n    const recent = t2.slice(Math.max(0, i + 1 - smoothing), i + 1);\n    const value = recent.reduce((a, b) => a + b) / recent.length;\n    above = value > threshold ? above + 1 : 0;\n    if (detected === null && above === persistence) detected = i - persistence + 1;\n    return value;\n});\n\nconst last = cycles.length - 1;\nnode.status(detected === null\n    ? { fill: \"green\", shape: \"dot\", text: `engine ${unit}: no alarm` }\n    : { fill: \"red\", shape: \"dot\", text: `engine ${unit}: alarm at cycle ${cycles[detected][1]}` });\nmsg.payload = {\n    unit,\n    cycles: cycles.length,\n    threshold,\n    last_t2: smooth[last],\n    alarm_cycle: detected === null ? null : cycles[detected][1],\n    cycles_before_failure: detected === null ? null : last - detected,\n};\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "ort",
+        "module": "onnxruntime-node"
+      }
+    ],
+    "x": 550,
+    "y": 130,
+    "wires": [
+      [
+        "show"
+      ]
+    ]
+  },
+  {
+    "id": "show",
+    "type": "debug",
+    "z": "twin",
+    "name": "result",
+    "active": true,
+    "tosidebar": true,
+    "console": true,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 750,
+    "y": 130,
+    "wires": []
+  }
+]

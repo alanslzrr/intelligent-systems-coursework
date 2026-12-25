@@ -1,0 +1,13 @@
+services:
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server-b11913
+    command: ["-hf", "unsloth/Qwen3.5-2B-GGUF:Q4_K_M", "--ctx-size", "8192", "--parallel", "1", "--no-mmproj"]
+    environment:
+      LLAMA_CACHE: /models
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - models:/models
+
+volumes:
+  models:

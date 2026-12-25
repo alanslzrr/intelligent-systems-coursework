@@ -1,0 +1,38 @@
+{
+  "ascent": {
+    "degree": 2,
+    "threshold": 0.03,
+    "terms": 5,
+    "dh_dt": "-0.0123 + 1.0698 v - 0.0777 v^2",
+    "dv_dt": "0.1960 - 0.0512 h",
+    "rmse_h": 0.09129982137697812,
+    "rmse_v": 0.030350384442845692,
+    "nrmse_h": 0.012188556946740368,
+    "nrmse_v": 0.04427326944397681,
+    "points": 12,
+    "stable_candidates": 14,
+    "eligible_candidates": 8,
+    "displacement_m": 7.735166012,
+    "peak_speed_m_s": 0.9110157157,
+    "motion_s": 10.165992122999999,
+    "rmse_h_from_first_sample": 3.587095556577298
+  },
+  "descent": {
+    "degree": 2,
+    "threshold": 0.05,
+    "terms": 3,
+    "dh_dt": "0.9839 v",
+    "dv_dt": "0.3405 v + 0.0772 hv",
+    "rmse_h": 0.5679823005510357,
+    "rmse_v": 0.11033026771679218,
+    "nrmse_h": 0.06815309761248005,
+    "nrmse_v": 0.12989829758785257,
+    "points": 14,
+    "stable_candidates": 13,
+    "eligible_candidates": 7,
+    "displacement_m": -8.769650018,
+    "peak_speed_m_s": 1.017220655,
+    "motion_s": 10.205964538,
+    "rmse_h_from_first_sample": 0.9553172787168719
+  }
+}

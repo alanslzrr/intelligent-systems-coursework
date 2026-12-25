@@ -1,0 +1,10 @@
+choice,value,threshold,engines,detected,median_lead,lead_q1,lead_q3,min_lead,max_lead,false_alarms
+healthy share,50%,6.6641,20,20,60.5,47.25,72.25,30,111,1
+healthy share,60%,7.07312,20,20,56,38,66.5,25,100,0
+healthy share,70%,8.50052,20,20,37.5,25.5,56,16,81,0
+smoothing,3 cycles,7.07312,20,20,57,38.75,66.75,26,100,0
+smoothing,5 cycles,7.07312,20,20,56,38,66.5,25,100,0
+smoothing,7 cycles,7.07312,20,20,55.5,37,64.25,25,100,0
+percentile,p98,6.30214,20,20,58,38.75,67.5,26,109,1
+percentile,p99,7.07312,20,20,56,38,66.5,25,100,0
+percentile,p99.5,7.97807,20,20,46,37,62.75,25,100,0

@@ -1,0 +1,7 @@
+{
+  "phrase_01": "La clonación de voz imita a una persona usando unos segundos de audio, sin entrenar el modelo otra vez.",
+  "phrase_02": "El verificador convierte cada grabación en un vector y compara esos vectores con la similitud del coseno.",
+  "phrase_03": "Un umbral demasiado bajo deja pasar a otra persona y uno demasiado alto rechaza al usuario auténtico.",
+  "phrase_04": "La transcripción automática comprueba si el audio generado pronuncia la frase completa, sin cortes y sin palabras de más.",
+  "phrase_05": "Esta frase de prueba no coincide con ninguna de las tres grabaciones usadas para registrar la voz."
+}
