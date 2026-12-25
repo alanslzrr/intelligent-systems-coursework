@@ -28,7 +28,7 @@ Behaviour of the index while clogging grows from 0 to 25 %:
 | Alarm | 2,070 s, 129 s later |
 | Flow efficiency at the end of the trip | 79.2 % |
 
-Most of the error is delay: the index averages the last five minutes, and compared with the clogging of that same window its error is 1.8 points.
+Almost a third of the error is delay: the index averages the last five minutes, and compared with the clogging of that same window its error is 1.8 points.
 
 ![Flow efficiency of the filter along the trip, the 80 % replacement level and the instant of the alarm](figures/filter-efficiency.png)
 
