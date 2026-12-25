@@ -50,13 +50,13 @@ function draw() {
     ["Status", raised ? "Maintenance" : "Healthy", "", raised],
     ["Score T²", smooth[now - 1].toFixed(1), `threshold ${threshold.toFixed(1)}`],
     ["Real flights left", String(e.life - now)],
-    ["Warning given", raised ? `${e.life - event.onset}` : "–", raised ? "flights before failure" : ""],
+    ["Warning given", raised ? `${e.life - event.confirmed}` : "–", raised ? "flights before failure" : ""],
   ]);
   chart($("score-chart"), {
     title: "Hotelling's T² of the selected engine", x: cycles, xLabel: "Flight", yLabel: "T²",
     yDomain: [0, Math.max(threshold * 1.3, Math.max(...e.t2)) * 1.04], xFormat: (v) => v.toFixed(0),
     refs: [{ y: threshold, label: `Threshold, ${model.percentiles[percentile()]} % of healthy flights` }],
-    events: raised ? [{ x: event.onset, label: `Detected at flight ${event.onset}`, color: "var(--critical)" }] : [],
+    events: raised ? [{ x: event.confirmed, label: `Alarm at flight ${event.confirmed}`, color: "var(--critical)" }] : [],
     series: [
       { name: "Each flight", color: "var(--muted)", width: 1.2, y: until(e.t2) },
       { name: "Moving average", color: "var(--s1)", y: until(smooth) },
@@ -89,7 +89,7 @@ function draw() {
 function drawFleet(threshold) {
   const leads = engines.map((e) => {
     const event = detect(movingAverage(e.t2, width()), threshold, persistence());
-    return { label: `Engine ${e.unit}`, lead: event && e.life - event.onset };
+    return { label: `Engine ${e.unit}`, lead: event && e.life - event.confirmed };
   });
   const found = leads.filter((l) => l.lead !== null).map((l) => l.lead);
   const early = found.filter((l) => l > 100).length;

@@ -20,7 +20,7 @@ const PARTS = {
 };
 const LABELS = {
   "Fan": [105, "Fan"], "Low-pressure compressor": [180, "LPC"], "High-pressure compressor": [279, "HPC"],
-  "Combustor": [378, "Combustor"], "High-pressure turbine": [444, "HPT"], "Low-pressure turbine": [508, "LPT"],
+  "Combustor": [378, "Combustor"], "High-pressure turbine": [444, "HPT"], "Low-pressure turbine": [508, "LPT"], "Core shaft": [590, "Core shaft"],
 };
 
 export class Drawing {
