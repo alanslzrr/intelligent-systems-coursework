@@ -1,0 +1,104 @@
+{
+  "genuine": {
+    "clips": 5,
+    "mean": 0.791,
+    "min": 0.753,
+    "max": 0.827
+  },
+  "impostors": {
+    "clips": 60,
+    "speakers": 20,
+    "mean": 0.141,
+    "max": 0.38
+  },
+  "threshold": {
+    "chosen": 0.567,
+    "library": 0.25
+  },
+  "false_acceptance": {
+    "chosen": 0.0,
+    "library": 0.117
+  },
+  "clones": [
+    {
+      "reference": "quiet",
+      "phrase": "phrase_01",
+      "score": 0.754,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": true
+    },
+    {
+      "reference": "quiet",
+      "phrase": "phrase_02",
+      "score": 0.686,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": true
+    },
+    {
+      "reference": "quiet",
+      "phrase": "phrase_03",
+      "score": 0.751,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": true
+    },
+    {
+      "reference": "quiet",
+      "phrase": "phrase_04",
+      "score": 0.732,
+      "word_error_rate": 0.158,
+      "intelligible": true,
+      "accepted": true
+    },
+    {
+      "reference": "quiet",
+      "phrase": "phrase_05",
+      "score": 0.715,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": true
+    },
+    {
+      "reference": "street",
+      "phrase": "phrase_01",
+      "score": 0.474,
+      "word_error_rate": 0.053,
+      "intelligible": true,
+      "accepted": false
+    },
+    {
+      "reference": "street",
+      "phrase": "phrase_02",
+      "score": 0.434,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": false
+    },
+    {
+      "reference": "street",
+      "phrase": "phrase_03",
+      "score": 0.526,
+      "word_error_rate": 0.647,
+      "intelligible": false,
+      "accepted": false
+    },
+    {
+      "reference": "street",
+      "phrase": "phrase_04",
+      "score": 0.405,
+      "word_error_rate": 0.105,
+      "intelligible": true,
+      "accepted": false
+    },
+    {
+      "reference": "street",
+      "phrase": "phrase_05",
+      "score": 0.44,
+      "word_error_rate": 0.0,
+      "intelligible": true,
+      "accepted": false
+    }
+  ]
+}
