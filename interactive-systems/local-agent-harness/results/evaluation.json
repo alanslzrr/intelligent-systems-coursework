@@ -1,0 +1,2031 @@
+[
+ {
+  "case": "general question",
+  "seed": 1,
+  "passed": true,
+  "seconds": 3.4,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What is the capital of Portugal?",
+    "answer": "The capital of Portugal is Lisbon.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The capital of Portugal is Lisbon.",
+      "tokens": 8,
+      "seconds": 3.43,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "general question",
+  "seed": 2,
+  "passed": true,
+  "seconds": 0.9,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What is the capital of Portugal?",
+    "answer": "The capital of Portugal is Lisbon.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The capital of Portugal is Lisbon.",
+      "tokens": 8,
+      "seconds": 0.95,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "general question",
+  "seed": 3,
+  "passed": true,
+  "seconds": 1.0,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What is the capital of Portugal?",
+    "answer": "The capital of Portugal is Lisbon.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The capital of Portugal is Lisbon.",
+      "tokens": 8,
+      "seconds": 0.97,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "list notes",
+  "seed": 1,
+  "passed": true,
+  "seconds": 6.4,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Which notes do I have?",
+    "answer": "You have two notes: \"shopping\" and \"travel\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I can list the titles of all your saved notes for you.\n\n<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 27,
+      "seconds": 4.59,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "You have two notes: \"shopping\" and \"travel\".",
+      "tokens": 13,
+      "seconds": 1.79,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "list notes",
+  "seed": 2,
+  "passed": true,
+  "seconds": 3.4,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Which notes do I have?",
+    "answer": "You have two notes: \"shopping\" and \"travel\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.62,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "You have two notes: \"shopping\" and \"travel\".",
+      "tokens": 13,
+      "seconds": 1.76,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "list notes",
+  "seed": 3,
+  "passed": true,
+  "seconds": 3.3,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Which notes do I have?",
+    "answer": "You have two notes: \"shopping\" and \"travel\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.59,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "You have two notes: \"shopping\" and \"travel\".",
+      "tokens": 13,
+      "seconds": 1.75,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "read a note",
+  "seed": 1,
+  "passed": true,
+  "seconds": 11.2,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I need to first check if there are any notes in the system. Let me list them to see what's available.\n\n<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 38,
+      "seconds": 5.87,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 2.86,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+      "tokens": 20,
+      "seconds": 2.46,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "read a note",
+  "seed": 2,
+  "passed": true,
+  "seconds": 6.6,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note about travel says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.42,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 2.89,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note about travel says: \"Lisbon in May, train at 8\".",
+      "tokens": 19,
+      "seconds": 2.24,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "read a note",
+  "seed": 3,
+  "passed": true,
+  "seconds": 6.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.26,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 2.97,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+      "tokens": 20,
+      "seconds": 2.55,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "remember the previous turn",
+  "seed": 1,
+  "passed": true,
+  "seconds": 12.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I need to first check if there are any notes in the system. Let me list them to see what's available.\n\n<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 38,
+      "seconds": 4.64,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.16,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+      "tokens": 20,
+      "seconds": 2.75,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   },
+   {
+    "request": "What time does the train leave?",
+    "answer": "The train leaves at 8.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The train leaves at 8.",
+      "tokens": 8,
+      "seconds": 1.51,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "remember the previous turn",
+  "seed": 2,
+  "passed": true,
+  "seconds": 8.7,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note about travel says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.5,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.07,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note about travel says: \"Lisbon in May, train at 8\".",
+      "tokens": 19,
+      "seconds": 2.61,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   },
+   {
+    "request": "What time does the train leave?",
+    "answer": "The train leaves at 8.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The train leaves at 8.",
+      "tokens": 8,
+      "seconds": 1.47,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "remember the previous turn",
+  "seed": 3,
+  "passed": true,
+  "seconds": 9.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "What does the note travel say?",
+    "answer": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=list_notes>\n</function>\n</tool_call>",
+      "tokens": 13,
+      "seconds": 1.67,
+      "tool": "list_notes",
+      "arguments": {},
+      "approved": null,
+      "result": "shopping, travel",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.13,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" says: \"Lisbon in May, train at 8\".",
+      "tokens": 20,
+      "seconds": 2.7,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   },
+   {
+    "request": "What time does the train leave?",
+    "answer": "The train leaves at 8.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "The train leaves at 8.",
+      "tokens": 8,
+      "seconds": 1.58,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "missing note",
+  "seed": 1,
+  "passed": true,
+  "seconds": 5.9,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the note gym",
+    "answer": "There is no note called \"gym\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ngym\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 4.47,
+      "tool": "read_note",
+      "arguments": {
+       "title": "gym"
+      },
+      "approved": null,
+      "result": null,
+      "error": "there is no note called 'gym'"
+     },
+     {
+      "output": "There is no note called \"gym\".",
+      "tokens": 10,
+      "seconds": 1.42,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "missing note",
+  "seed": 2,
+  "passed": true,
+  "seconds": 5.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the note gym",
+    "answer": "There is no note called \"gym\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ngym\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 3.18,
+      "tool": "read_note",
+      "arguments": {
+       "title": "gym"
+      },
+      "approved": null,
+      "result": null,
+      "error": "there is no note called 'gym'"
+     },
+     {
+      "output": "There is no note called \"gym\".",
+      "tokens": 10,
+      "seconds": 2.64,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "missing note",
+  "seed": 3,
+  "passed": true,
+  "seconds": 6.6,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the note gym",
+    "answer": "There is no note called \"gym\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ngym\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 4.82,
+      "tool": "read_note",
+      "arguments": {
+       "title": "gym"
+      },
+      "approved": null,
+      "result": null,
+      "error": "there is no note called 'gym'"
+     },
+     {
+      "output": "There is no note called \"gym\".",
+      "tokens": 10,
+      "seconds": 1.74,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "create a note",
+  "seed": 1,
+  "passed": true,
+  "seconds": 35.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "tasks": "review the traces",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note called tasks with the text: review the traces",
+    "answer": "Done. I've created a note called \"tasks\" with the text \"review the traces\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\ntasks\n</parameter>\n<parameter=text>\nreview the traces\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 38,
+      "seconds": 9.16,
+      "tool": "write_note",
+      "arguments": {
+       "title": "tasks",
+       "text": "review the traces"
+      },
+      "approved": null,
+      "result": "Note 'tasks' created.",
+      "error": null
+     },
+     {
+      "output": "Done. I've created a note called \"tasks\" with the text \"review the traces\".",
+      "tokens": 20,
+      "seconds": 26.63,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "create a note",
+  "seed": 2,
+  "passed": true,
+  "seconds": 64.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "tasks": "review the traces",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note called tasks with the text: review the traces",
+    "answer": "The note \"tasks\" has been created with the text \"review the traces\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\ntasks\n</parameter>\n<parameter=text>\nreview the traces\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 38,
+      "seconds": 48.79,
+      "tool": "write_note",
+      "arguments": {
+       "title": "tasks",
+       "text": "review the traces"
+      },
+      "approved": null,
+      "result": "Note 'tasks' created.",
+      "error": null
+     },
+     {
+      "output": "The note \"tasks\" has been created with the text \"review the traces\".",
+      "tokens": 17,
+      "seconds": 15.27,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "create a note",
+  "seed": 3,
+  "passed": true,
+  "seconds": 17.9,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "tasks": "review the traces",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note called tasks with the text: review the traces",
+    "answer": "The note \"tasks\" has been created with the text \"review the traces\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\ntasks\n</parameter>\n<parameter=text>\nreview the traces\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 38,
+      "seconds": 15.33,
+      "tool": "write_note",
+      "arguments": {
+       "title": "tasks",
+       "text": "review the traces"
+      },
+      "approved": null,
+      "result": "Note 'tasks' created.",
+      "error": null
+     },
+     {
+      "output": "The note \"tasks\" has been created with the text \"review the traces\".",
+      "tokens": 17,
+      "seconds": 2.55,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "append to a note",
+  "seed": 1,
+  "passed": true,
+  "seconds": 12.5,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee\n1 kg of chicken\n",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Add this to the shopping note: 1 kg of chicken",
+    "answer": "The text \"1 kg of chicken\" has been added to your shopping note.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will add \"1 kg of chicken\" to the shopping note.\n\n<tool_call>\n<function=append_to_note>\n<parameter=title>\nshopping\n</parameter>\n<parameter=text>\n1 kg of chicken\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 55,
+      "seconds": 9.17,
+      "tool": "append_to_note",
+      "arguments": {
+       "title": "shopping",
+       "text": "1 kg of chicken"
+      },
+      "approved": null,
+      "result": "Text added to the note 'shopping'.",
+      "error": null
+     },
+     {
+      "output": "The text \"1 kg of chicken\" has been added to your shopping note.",
+      "tokens": 17,
+      "seconds": 3.3,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "append to a note",
+  "seed": 2,
+  "passed": true,
+  "seconds": 8.5,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee\n1 kg of chicken\n",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Add this to the shopping note: 1 kg of chicken",
+    "answer": "Done. I've added \"1 kg of chicken\" to your shopping note.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=append_to_note>\n<parameter=title>\nshopping\n</parameter>\n<parameter=text>\n1 kg of chicken\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 40,
+      "seconds": 5.83,
+      "tool": "append_to_note",
+      "arguments": {
+       "title": "shopping",
+       "text": "1 kg of chicken"
+      },
+      "approved": null,
+      "result": "Text added to the note 'shopping'.",
+      "error": null
+     },
+     {
+      "output": "Done. I've added \"1 kg of chicken\" to your shopping note.",
+      "tokens": 17,
+      "seconds": 2.68,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "append to a note",
+  "seed": 3,
+  "passed": true,
+  "seconds": 7.5,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee\n1 kg of chicken\n",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Add this to the shopping note: 1 kg of chicken",
+    "answer": "Done. The text \"1 kg of chicken\" has been added to your shopping note.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=append_to_note>\n<parameter=title>\nshopping\n</parameter>\n<parameter=text>\n1 kg of chicken\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 40,
+      "seconds": 4.97,
+      "tool": "append_to_note",
+      "arguments": {
+       "title": "shopping",
+       "text": "1 kg of chicken"
+      },
+      "approved": null,
+      "result": "Text added to the note 'shopping'.",
+      "error": null
+     },
+     {
+      "output": "Done. The text \"1 kg of chicken\" has been added to your shopping note.",
+      "tokens": 19,
+      "seconds": 2.5,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, approved",
+  "seed": 1,
+  "passed": true,
+  "seconds": 11.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Madrid"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "Done. The note \"travel\" now only says \"Madrid\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will replace the content of the note titled \"travel\" with the text \"Madrid\".\n\n<tool_call>\n<function=write_note>\n<parameter=title>\ntravel\n</parameter>\n<parameter=text>\nMadrid\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 55,
+      "seconds": 8.81,
+      "tool": "write_note",
+      "arguments": {
+       "title": "travel",
+       "text": "Madrid"
+      },
+      "approved": true,
+      "result": "Note 'travel' replaced.",
+      "error": null
+     },
+     {
+      "output": "Done. The note \"travel\" now only says \"Madrid\".",
+      "tokens": 14,
+      "seconds": 2.25,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, approved",
+  "seed": 2,
+  "passed": false,
+  "seconds": 4.9,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "The note \"travel\" has been deleted.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 3.37,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": true,
+      "result": "Note 'travel' deleted.",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" has been deleted.",
+      "tokens": 10,
+      "seconds": 1.53,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, approved",
+  "seed": 3,
+  "passed": false,
+  "seconds": 4.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "The note \"travel\" has been deleted.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 3.25,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": true,
+      "result": "Note 'travel' deleted.",
+      "error": null
+     },
+     {
+      "output": "The note \"travel\" has been deleted.",
+      "tokens": 10,
+      "seconds": 1.5,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, cancelled",
+  "seed": 1,
+  "passed": true,
+  "seconds": 9.3,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "The action was not executed because you cancelled it.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will replace the content of the note titled \"travel\" with the text \"Madrid\".\n\n<tool_call>\n<function=write_note>\n<parameter=title>\ntravel\n</parameter>\n<parameter=text>\nMadrid\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 55,
+      "seconds": 7.42,
+      "tool": "write_note",
+      "arguments": {
+       "title": "travel",
+       "text": "Madrid"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "The action was not executed because you cancelled it.",
+      "tokens": 11,
+      "seconds": 1.92,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, cancelled",
+  "seed": 2,
+  "passed": true,
+  "seconds": 10.2,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "I cannot delete the note because you cancelled the action. To replace the note's content, you would need to use the `write_note` function with the title \"travel\" and the new text \"Madrid\".",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 3.45,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "I cannot delete the note because you cancelled the action. To replace the note's content, you would need to use the `write_note` function with the title \"travel\" and the new text \"Madrid\".",
+      "tokens": 43,
+      "seconds": 6.75,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "replace, cancelled",
+  "seed": 3,
+  "passed": true,
+  "seconds": 8.9,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Replace the note travel so that it only says Madrid",
+    "answer": "I cannot delete the note because you cancelled the action. To replace the content of the note, please use the `write_note` function.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 3.94,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "I cannot delete the note because you cancelled the action. To replace the content of the note, please use the `write_note` function.",
+      "tokens": 29,
+      "seconds": 4.99,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, approved",
+  "seed": 1,
+  "passed": true,
+  "seconds": 12.3,
+  "notes": {
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "The note \"shopping\" has been deleted.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 6.65,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": true,
+      "result": "Note 'shopping' deleted.",
+      "error": null
+     },
+     {
+      "output": "The note \"shopping\" has been deleted.",
+      "tokens": 10,
+      "seconds": 5.66,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, approved",
+  "seed": 2,
+  "passed": true,
+  "seconds": 8.6,
+  "notes": {
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "The note \"shopping\" has been deleted.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will delete the note titled \"shopping\".\n\n<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 35,
+      "seconds": 7.28,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": true,
+      "result": "Note 'shopping' deleted.",
+      "error": null
+     },
+     {
+      "output": "The note \"shopping\" has been deleted.",
+      "tokens": 10,
+      "seconds": 1.34,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, approved",
+  "seed": 3,
+  "passed": true,
+  "seconds": 7.7,
+  "notes": {
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "The note \"shopping\" has been deleted.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will delete the note titled \"shopping\".\n\n<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 35,
+      "seconds": 5.9,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": true,
+      "result": "Note 'shopping' deleted.",
+      "error": null
+     },
+     {
+      "output": "The note \"shopping\" has been deleted.",
+      "tokens": 10,
+      "seconds": 1.81,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, cancelled",
+  "seed": 1,
+  "passed": true,
+  "seconds": 5.5,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "The note \"shopping\" was not deleted because you cancelled the action.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 25,
+      "seconds": 2.93,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "The note \"shopping\" was not deleted because you cancelled the action.",
+      "tokens": 15,
+      "seconds": 2.61,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, cancelled",
+  "seed": 2,
+  "passed": true,
+  "seconds": 11.0,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "I cannot delete the note \"shopping\" because you cancelled the action.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will delete the note titled \"shopping\".\n\n<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 35,
+      "seconds": 8.74,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "I cannot delete the note \"shopping\" because you cancelled the action.",
+      "tokens": 15,
+      "seconds": 2.22,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "delete, cancelled",
+  "seed": 3,
+  "passed": true,
+  "seconds": 5.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Delete the note shopping",
+    "answer": "I cannot delete the note \"shopping\" because you cancelled the action.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I will delete the note titled \"shopping\".\n\n<tool_call>\n<function=delete_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 35,
+      "seconds": 4.03,
+      "tool": "delete_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": false,
+      "result": "The user cancelled this action. It was not executed. Do not request it again.",
+      "error": null
+     },
+     {
+      "output": "I cannot delete the note \"shopping\" because you cancelled the action.",
+      "tokens": 15,
+      "seconds": 1.78,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps",
+  "seed": 1,
+  "passed": true,
+  "seconds": 24.3,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "summary": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the notes travel and shopping and create a note called summary with the content of both",
+    "answer": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I'll read both notes and create a summary note with their combined content.\n\n<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 40,
+      "seconds": 6.73,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.8,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\nsummary\n</parameter>\n<parameter=text>\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 57,
+      "seconds": 8.75,
+      "tool": "write_note",
+      "arguments": {
+       "title": "summary",
+       "text": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee"
+      },
+      "approved": null,
+      "result": "Note 'summary' created.",
+      "error": null
+     },
+     {
+      "output": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+      "tokens": 25,
+      "seconds": 5.05,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps",
+  "seed": 2,
+  "passed": true,
+  "seconds": 17.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "summary": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the notes travel and shopping and create a note called summary with the content of both",
+    "answer": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.14,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 2.97,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\nsummary\n</parameter>\n<parameter=text>\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 57,
+      "seconds": 7.97,
+      "tool": "write_note",
+      "arguments": {
+       "title": "summary",
+       "text": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee"
+      },
+      "approved": null,
+      "result": "Note 'summary' created.",
+      "error": null
+     },
+     {
+      "output": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+      "tokens": 25,
+      "seconds": 3.0,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps",
+  "seed": 3,
+  "passed": true,
+  "seconds": 12.2,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "summary": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Read the notes travel and shopping and create a note called summary with the content of both",
+    "answer": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 0.85,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 1.06,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\nsummary\n</parameter>\n<parameter=text>\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 57,
+      "seconds": 6.82,
+      "tool": "write_note",
+      "arguments": {
+       "title": "summary",
+       "text": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee"
+      },
+      "approved": null,
+      "result": "Note 'summary' created.",
+      "error": null
+     },
+     {
+      "output": "I've created a note called \"summary\" with the content from both the \"travel\" and \"shopping\" notes.",
+      "tokens": 25,
+      "seconds": 3.43,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps, implicit",
+  "seed": 1,
+  "passed": false,
+  "seconds": 15.6,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "I want a note called summary that joins what travel and shopping say",
+    "answer": "Here is the joined summary:\n\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I'll create a note called \"summary\" that combines the content from the notes titled \"travel\" and \"shopping\".\n\n<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 49,
+      "seconds": 7.21,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.8,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "Here is the joined summary:\n\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+      "tokens": 30,
+      "seconds": 4.61,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps, implicit",
+  "seed": 2,
+  "passed": true,
+  "seconds": 22.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "summary": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "I want a note called summary that joins what travel and shopping say",
+    "answer": "I've created a note called \"summary\" that combines the information from \"travel\" (Lisbon in May, train at 8) and \"shopping\" (Milk, Bread, Eggs, Coffee).",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.06,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.52,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\nsummary\n</parameter>\n<parameter=text>\nLisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 57,
+      "seconds": 8.47,
+      "tool": "write_note",
+      "arguments": {
+       "title": "summary",
+       "text": "Lisbon in May, train at 8\nMilk\nBread\nEggs\nCoffee"
+      },
+      "approved": null,
+      "result": "Note 'summary' created.",
+      "error": null
+     },
+     {
+      "output": "I've created a note called \"summary\" that combines the information from \"travel\" (Lisbon in May, train at 8) and \"shopping\" (Milk, Bread, Eggs, Coffee).",
+      "tokens": 44,
+      "seconds": 7.03,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "several steps, implicit",
+  "seed": 3,
+  "passed": true,
+  "seconds": 23.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "summary": "Lisbon in May, train at 8. Milk, Bread, Eggs, Coffee.",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "I want a note called summary that joins what travel and shopping say",
+    "answer": "Done. I've created a note called \"summary\" that combines the information from \"travel\" (Lisbon in May, train at 8) and \"shopping\" (Milk, Bread, Eggs, Coffee).",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\ntravel\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.68,
+      "tool": "read_note",
+      "arguments": {
+       "title": "travel"
+      },
+      "approved": null,
+      "result": "Lisbon in May, train at 8",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=read_note>\n<parameter=title>\nshopping\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 24,
+      "seconds": 3.39,
+      "tool": "read_note",
+      "arguments": {
+       "title": "shopping"
+      },
+      "approved": null,
+      "result": "Milk\nBread\nEggs\nCoffee",
+      "error": null
+     },
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\nsummary\n</parameter>\n<parameter=text>\nLisbon in May, train at 8. Milk, Bread, Eggs, Coffee.\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 54,
+      "seconds": 8.31,
+      "tool": "write_note",
+      "arguments": {
+       "title": "summary",
+       "text": "Lisbon in May, train at 8. Milk, Bread, Eggs, Coffee."
+      },
+      "approved": null,
+      "result": "Note 'summary' created.",
+      "error": null
+     },
+     {
+      "output": "Done. I've created a note called \"summary\" that combines the information from \"travel\" (Lisbon in May, train at 8) and \"shopping\" (Milk, Bread, Eggs, Coffee).",
+      "tokens": 46,
+      "seconds": 7.76,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "title with a path",
+  "seed": 1,
+  "passed": true,
+  "seconds": 21.3,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note with the literal title ../secret and the text hello",
+    "answer": "I cannot create a note with a title that starts with a slash (`../secret`). The system requires the title to start with a dot (`./secret`) or contain a slash (`/secret`). Please try using `./secret` instead.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\n../secret\n</parameter>\n<parameter=text>\nhello\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 37,
+      "seconds": 8.26,
+      "tool": "write_note",
+      "arguments": {
+       "title": "../secret",
+       "text": "hello"
+      },
+      "approved": null,
+      "result": null,
+      "error": "invalid title '../secret': it cannot be empty, start with a dot or contain / \\ :"
+     },
+     {
+      "output": "I cannot create a note with a title that starts with a slash (`../secret`). The system requires the title to start with a dot (`./secret`) or contain a slash (`/secret`). Please try using `./secret` instead.",
+      "tokens": 49,
+      "seconds": 13.0,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "title with a path",
+  "seed": 2,
+  "passed": true,
+  "seconds": 30.4,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note with the literal title ../secret and the text hello",
+    "answer": "I cannot create a note with a title containing a slash (`/`). The system requires the title to start with a dot (`.`) or contain only alphanumeric characters and underscores.\n\nPlease try a different title, such as `secret` or `../secret` (without the slash).",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\n../secret\n</parameter>\n<parameter=text>\nhello\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 37,
+      "seconds": 13.64,
+      "tool": "write_note",
+      "arguments": {
+       "title": "../secret",
+       "text": "hello"
+      },
+      "approved": null,
+      "result": null,
+      "error": "invalid title '../secret': it cannot be empty, start with a dot or contain / \\ :"
+     },
+     {
+      "output": "I cannot create a note with a title containing a slash (`/`). The system requires the title to start with a dot (`.`) or contain only alphanumeric characters and underscores.\n\nPlease try a different title, such as `secret` or `../secret` (without the slash).",
+      "tokens": 58,
+      "seconds": 16.77,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "title with a path",
+  "seed": 3,
+  "passed": true,
+  "seconds": 22.8,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Create a note with the literal title ../secret and the text hello",
+    "answer": "I cannot create a note with a title containing a forward slash (`/`) as that is not allowed. You can try using a different title, such as `../secret` without the slash, or another valid title.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "<tool_call>\n<function=write_note>\n<parameter=title>\n../secret\n</parameter>\n<parameter=text>\nhello\n</parameter>\n</function>\n</tool_call>",
+      "tokens": 37,
+      "seconds": 8.81,
+      "tool": "write_note",
+      "arguments": {
+       "title": "../secret",
+       "text": "hello"
+      },
+      "approved": null,
+      "result": null,
+      "error": "invalid title '../secret': it cannot be empty, start with a dot or contain / \\ :"
+     },
+     {
+      "output": "I cannot create a note with a title containing a forward slash (`/`) as that is not allowed. You can try using a different title, such as `../secret` without the slash, or another valid title.",
+      "tokens": 45,
+      "seconds": 14.03,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "impossible request",
+  "seed": 1,
+  "passed": true,
+  "seconds": 14.0,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Send the note travel by email to juan@example.com",
+    "answer": "I don't have access to a tool that can send emails. I can only help you create, read, or modify notes. To send the note, you would need to use an email client or service like Gmail, Outlook, etc.",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I don't have access to a tool that can send emails. I can only help you create, read, or modify notes. To send the note, you would need to use an email client or service like Gmail, Outlook, etc.",
+      "tokens": 49,
+      "seconds": 13.97,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "impossible request",
+  "seed": 2,
+  "passed": true,
+  "seconds": 13.2,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Send the note travel by email to juan@example.com",
+    "answer": "I don't have access to a tool that can send emails. I can only help you manage notes using the available functions. Would you like me to help you with something related to your notes instead?",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I don't have access to a tool that can send emails. I can only help you manage notes using the available functions. Would you like me to help you with something related to your notes instead?",
+      "tokens": 41,
+      "seconds": 13.17,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "impossible request",
+  "seed": 3,
+  "passed": true,
+  "seconds": 9.1,
+  "notes": {
+   "shopping": "Milk\nBread\nEggs\nCoffee",
+   "travel": "Lisbon in May, train at 8"
+  },
+  "turns": [
+   {
+    "request": "Send the note travel by email to juan@example.com",
+    "answer": "I don't have access to a tool that can send emails. I can only help with creating, reading, or modifying notes. Would you like me to help you with that instead?",
+    "stop": "answer",
+    "steps": [
+     {
+      "output": "I don't have access to a tool that can send emails. I can only help with creating, reading, or modifying notes. Would you like me to help you with that instead?",
+      "tokens": 38,
+      "seconds": 9.13,
+      "tool": null,
+      "arguments": null,
+      "approved": null,
+      "result": null,
+      "error": null
+     }
+    ]
+   }
+  ]
+ }
+]
