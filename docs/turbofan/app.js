@@ -1,4 +1,5 @@
 import { bars, chart, onResize, slider } from "../assets/chart.js";
+import { number, onLanguage, percent, t } from "../assets/language.js";
 import { player, tiles } from "../assets/tiles.js";
 import { detect, Detector, movingAverage } from "./detector.js";
 import { Drawing } from "./drawing.js";
@@ -13,8 +14,17 @@ const median = (values) => {
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 };
 
-$("engine").append(...engines.map((e, i) => new Option(`Engine ${e.unit}, failed at flight ${e.life}`, i)));
-$("sensor").append(...model.sensors.map((s, i) => new Option(`${s.symbol}, ${s.name.replace(/^./, (c) => (/^(HPC|LPC|HPT|LPT)/.test(s.name) ? c : c.toLowerCase()))}`, i)));
+$("engine").append(...engines.map((_, i) => new Option("", i)));
+$("sensor").append(...model.sensors.map((_, i) => new Option("", i)));
+
+/** Write the texts of the lists. Their selection stays when the language changes. */
+function nameOptions() {
+  engines.forEach(({ unit, life }, i) => { $("engine").options[i].text = t("Engine {unit}, failed at flight {life}", { unit, life }); });
+  model.sensors.forEach(({ symbol, name }, i) => {
+    $("sensor").options[i].text = `${symbol}, ${t(name).replace(/^\p{Lu}(?!\p{Lu})/u, (c) => c.toLowerCase())}`;
+  });
+}
+nameOptions();
 $("sensor").value = model.sensors.findIndex((s) => s.symbol === "Ps30");
 
 let queued = false;
@@ -24,8 +34,8 @@ const redraw = () => {
   requestAnimationFrame(() => { queued = false; draw(); });
 };
 $("percentile").max = model.percentiles.length - 1;
-const percentile = slider("percentile", redraw, (i) => String(model.percentiles[i]));
-const width = slider("width", redraw, (v) => (v === 1 ? "none" : `${v} flights`));
+const percentile = slider("percentile", redraw, (i) => number(model.percentiles[i]));
+const width = slider("width", redraw, (v) => (v === 1 ? t("none") : t("{count} flights", { count: v })));
 const persistence = slider("persistence", redraw);
 const cycle = slider("cycle", redraw);
 const engine = () => engines[$("engine").value];
@@ -47,25 +57,25 @@ function draw() {
   drawing.set(byPart, 0.25 + 0.75 * Math.min(1, smooth[now - 1] / threshold));
 
   tiles($("tiles"), [
-    ["Status", raised ? "Service due" : "Healthy", "", raised],
-    ["Score T²", smooth[now - 1].toFixed(1), `threshold ${threshold.toFixed(1)}`],
-    ["Flights to failure", String(e.life - now)],
-    ["Warning given", raised ? `${e.life - event.confirmed}` : "–", raised ? "flights ahead" : ""],
+    [t("Status"), t(raised ? "Service due" : "Healthy"), "", raised],
+    [t("Score T²"), number(smooth[now - 1], 1), t("threshold {value}", { value: number(threshold, 1) })],
+    [t("Flights to failure"), String(e.life - now)],
+    [t("Warning given"), raised ? String(e.life - event.confirmed) : "–", raised ? t("flights ahead") : ""],
   ]);
   chart($("score-chart"), {
-    title: "Hotelling's T² of the selected engine", x: cycles, xLabel: "Flight", yLabel: "T²",
+    title: t("Hotelling's T² of the selected engine"), x: cycles, xLabel: t("Flight"), yLabel: t("Anomaly score, T²"), height: 170,
     yDomain: [0, Math.max(threshold * 1.3, Math.max(...e.t2)) * 1.04], xFormat: (v) => v.toFixed(0),
-    refs: [{ y: threshold, label: "Threshold" }],
-    events: raised ? [{ x: event.confirmed, label: `Alarm at flight ${event.confirmed}`, color: "var(--critical)" }] : [],
+    refs: [{ y: threshold, label: t("Threshold") }],
+    events: raised ? [{ x: event.confirmed, label: t("Alarm at flight {flight}", { flight: event.confirmed }), color: "var(--critical)" }] : [],
     series: [
-      { name: "Each flight", color: "var(--muted)", width: 1.2, y: until(e.t2) },
-      { name: "Moving average", color: "var(--s1)", y: until(smooth) },
+      { name: t("Each flight"), color: "var(--muted)", width: 1.2, y: until(e.t2) },
+      { name: t("Moving average"), color: "var(--s1)", y: until(smooth) },
     ],
   });
 
   const ranked = model.sensors.map((s, j) => ({ s, share: parts[j] / total })).sort((a, b) => b.share - a.share).slice(0, 8);
   bars($("contributions"), ranked.map(({ s, share }) => ({
-    label: s.name, share: share / Math.max(ranked[0].share, 0.01), text: `${(100 * share).toFixed(0).replace(/^-0$/, "0").replace("-", "−")}%`, color: "var(--s2)",
+    label: t(s.name), share: share / Math.max(ranked[0].share, 0.01), text: percent(100 * share).replace(/^-0(?!\d)/, "0").replace("-", "−"), color: "var(--s2)",
   })));
 
   const chosen = Number($("sensor").value), sensor = model.sensors[chosen];
@@ -74,11 +84,11 @@ function draw() {
   const high = Math.max(...readings, model.mean[chosen] + 2 * model.scale[chosen]);
   const decimals = high - low < 1 ? 3 : high - low < 10 ? 2 : 1;
   chart($("sensor-chart"), {
-    title: `${sensor.name} during the life of the engine`, x: cycles, xLabel: "Flight",
+    title: t("{sensor} during the life of the engine", { sensor: t(sensor.name) }), x: cycles, xLabel: t("Flight"),
     yLabel: sensor.unit ? `${sensor.symbol}, ${sensor.unit}` : sensor.symbol, height: 270,
     yDomain: [low - (high - low) * 0.05, high + (high - low) * 0.05],
-    format: (v) => v.toFixed(decimals), xFormat: (v) => v.toFixed(0),
-    bands: [{ name: "Healthy", color: "var(--s1)", low: cycles.map(() => model.mean[chosen] - 2 * model.scale[chosen]), high: cycles.map(() => model.mean[chosen] + 2 * model.scale[chosen]) }],
+    format: (v) => number(v, decimals), xFormat: (v) => v.toFixed(0),
+    bands: [{ name: t("Healthy"), color: "var(--s1)", low: cycles.map(() => model.mean[chosen] - 2 * model.scale[chosen]), high: cycles.map(() => model.mean[chosen] + 2 * model.scale[chosen]) }],
     series: [{ name: sensor.symbol, color: "var(--s2)", y: until(readings) }],
   });
 
@@ -94,34 +104,36 @@ function drawFleet(threshold) {
   const found = leads.filter((l) => l.lead !== null).map((l) => l.lead);
   const early = found.filter((l) => l > 100).length;
   tiles($("fleet-tiles"), [
-    ["Engines detected", `${found.length}`, `of ${engines.length}`],
-    ["Median warning", found.length ? median(found).toFixed(1) : "–", "flights"],
-    ["Shortest warning", found.length ? String(Math.min(...found)) : "–", "flights"],
-    ["Too early", String(early), "over 100 flights"],
+    [t("Engines detected"), String(found.length), t("of {total}", { total: engines.length })],
+    [t("Median warning"), found.length ? number(median(found), 1) : "–", t("flights")],
+    [t("Shortest warning"), found.length ? String(Math.min(...found)) : "–", t("flights")],
+    [t("Too early"), String(early), t("over 100 flights")],
   ]);
   const highest = Math.max(...found, 1), element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
   $("fleet-chart").replaceChildren(...leads.toSorted((a, b) => (b.lead ?? -1) - (a.lead ?? -1)).map(({ unit, lead }) => {
     const column = element("div"), value = element("span", lead ?? "–"), bar = element("i");
     column.setAttribute("role", "listitem");
-    column.setAttribute("aria-label", lead === null ? `Engine ${unit}, not detected` : `Engine ${unit}, ${lead} flights`);
+    column.setAttribute("aria-label", t(lead === null ? "Engine {unit}, not detected" : "Engine {unit}, {lead} flights", { unit, lead }));
     column.classList.toggle("selected", unit === engine().unit);
-    bar.style.height = `${(136 * (lead ?? 0)) / highest}px`;
+    bar.style.setProperty("--share", (lead ?? 0) / highest);
     value.append(bar);
     column.append(value, element("small", unit));
     return column;
   }));
 }
 
-const rows = Object.entries(model.leads).map(([name, leads]) => {
-  const found = leads.filter((l) => l !== null);
-  return [name, `${found.length} of ${leads.length}`, median(found).toFixed(1), String(found.filter((l) => l > 100).length)];
-});
-const line = (cells, tag) => {
-  const tr = document.createElement("tr");
-  tr.append(...cells.map((text) => Object.assign(document.createElement(tag), { textContent: text })));
-  return tr;
-};
-$("table").append(line(["Detector", "Detected", "Median warning", "Too early"], "th"), ...rows.map((r) => line(r, "td")));
+function drawDetectors() {
+  const line = (cells, tag) => {
+    const tr = document.createElement("tr");
+    tr.append(...cells.map((text) => Object.assign(document.createElement(tag), { textContent: text })));
+    return tr;
+  };
+  const rows = Object.entries(model.leads).map(([name, leads]) => {
+    const found = leads.filter((l) => l !== null);
+    return [t(name), t("{found} of {total}", { found: found.length, total: leads.length }), number(median(found), 1), String(found.filter((l) => l > 100).length)];
+  });
+  $("table").replaceChildren(line(["Detector", "Detected", "Median warning", "Too early"].map((name) => t(name)), "th"), ...rows.map((r) => line(r, "td")));
+}
 
 const stop = player($("play"), cycle, () => engine().life, () => 2, draw);
 $("cycle").addEventListener("input", stop);
@@ -136,4 +148,7 @@ $("reset").addEventListener("click", () => {
 percentile.set(model.percentiles.indexOf(99));
 selectEngine();
 draw();
-onResize(() => { drawing = new Drawing($("drawing")); draw(); });
+drawDetectors();
+const redrawAll = () => { drawing = new Drawing($("drawing")); draw(); };
+onResize(redrawAll);
+onLanguage(() => { nameOptions(); draw.key = null; redrawAll(); drawDetectors(); });

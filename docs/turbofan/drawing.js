@@ -1,4 +1,6 @@
 // Cross-section of a two-shaft turbofan. Each part can be tinted with its share of the anomaly.
+import { percent, t } from "../assets/language.js";
+
 const NS = "http://www.w3.org/2000/svg";
 const make = (name, attributes, parent, text) => {
   const element = document.createElementNS(NS, name);
@@ -27,7 +29,7 @@ export class Drawing {
   constructor(host) {
     // A narrow drawing needs larger text in its own units.
     const wide = host.clientWidth, narrow = wide < 570, size = narrow ? Math.max(15, Math.min(23, 7150 / wide)) : 13, foot = narrow ? 296 + size : 301;
-    const svg = make("svg", { viewBox: narrow ? "44 0 596 326" : "0 0 660 306", role: "img", "aria-label": "Cross-section of a turbofan engine with its parts tinted by their share of the anomaly", style: "display:block;width:100%;height:auto" });
+    const svg = make("svg", { viewBox: narrow ? "44 0 596 326" : "0 0 660 306", role: "img", "aria-label": t("Cross-section of a turbofan engine with its parts tinted by their share of the anomaly"), style: "display:block;width:100%;height:auto" });
     const top = 138;
     const path = (points, side) => `M${points.map(([x, y]) => `${x},${top - side * y}`).join("L")}Z`;
     this.parts = {};
@@ -49,7 +51,7 @@ export class Drawing {
       this.parts[name].title = make("title", {}, group);
       if (LABELS[name]) {
         const [x, label] = LABELS[name];
-        make("text", { x, y: foot, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": size }, svg, narrow ? label.replace("Combustor", "Comb.").replace(" shaft", "") : label);
+        make("text", { x, y: foot, "text-anchor": "middle", fill: "var(--ink-2)", "font-size": size }, svg, t(narrow ? { "Combustor": "Comb.", "Core shaft": "Core" }[label] ?? label : label));
         this.parts[name].value = make("text", { x, y: foot - 1.2 * size, "text-anchor": "middle", fill: "var(--ink)", "font-size": size, "font-weight": 600 }, svg);
       }
     }
@@ -61,8 +63,8 @@ export class Drawing {
     for (const [name, part] of Object.entries(this.parts)) {
       const share = Math.max(0, shares[name] || 0);
       for (const tint of part.tints) tint.setAttribute("fill-opacity", Math.min(1, share * 2.2) * intensity);
-      part.title.textContent = `${name}: ${(100 * share).toFixed(0)}% of the anomaly`;
-      if (part.value) part.value.textContent = `${(100 * share).toFixed(0)}%`;
+      part.title.textContent = t("{part}: {share} of the anomaly", { part: t(name), share: percent(100 * share) });
+      if (part.value) part.value.textContent = percent(100 * share);
     }
   }
 }
