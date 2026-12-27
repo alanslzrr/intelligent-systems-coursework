@@ -1,7 +1,18 @@
 .eq { margin-top: 16px; padding: 10px 14px; background: var(--sunken); border-radius: 8px; min-height: 68px; }
-.trip { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 16px; margin-top: 16px; }
-#shaft svg { display: block; width: 196px; height: 260px; }
-.candidates { display: grid; gap: 4px; }
+/* The plot area of the chart starts at the height of the top of the shafts. */
+.trip { display: grid; grid-template-columns: clamp(196px, 36%, 290px) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.shafts { min-height: 446px; }
+#shaft { height: 422px; margin: 0; }
+#shaft .flat { display: block; width: 196px; height: 422px; margin: 0 auto; }
+#shaft .level { stroke-width: 1.25; }
+#shaft .s1 { stroke: var(--s1); stroke-dasharray: 5 3; }
+#shaft .s2 { stroke: var(--s2); }
+#shaft .gap { stroke: var(--ink); }
+#shaft svg:not(.flat) { overflow: visible; pointer-events: none; }
+#turn { margin: 4px 0 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-2); }
+#height-chart { margin-top: 44px; min-height: 402px; }
+#height-chart text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.candidates { display: grid; gap: 4px; min-height: 64px; }
 .candidates > div { display: grid; grid-template-columns: 62px repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; font-size: 13px; color: var(--ink-2); }
 .candidates label { position: relative; display: grid; place-items: center; height: 30px; border-radius: 6px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
 .candidates label.pass { color: var(--ink); background: color-mix(in oklab, var(--track) 60%, transparent); }
@@ -10,24 +21,34 @@
 .candidates label:has(:checked) { color: var(--page); background: var(--ink); }
 .candidates label:has(:focus-visible) { outline: 2px solid var(--s1); outline-offset: 2px; }
 .hint { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
-@media (pointer: coarse) { .candidates label { height: 40px; } }
+/* Room for what the script writes, before it does. */
+#tiles:empty { min-height: 66px; }
+#choice:empty { min-height: 59px; }
+@media (pointer: coarse) { .candidates { min-height: 84px; } .candidates label { height: 40px; } }
+@media (max-width: 1000px) { #tiles:empty { min-height: 117px; } }
 /* The equations go next to the control that chooses them. */
 @media (max-width: 900px) {
   .eq { order: 3; }
+  #tiles:empty { min-height: 91px; }
   .trip { margin-top: 0; }
 }
 @media (min-width: 561px) and (max-width: 900px) {
   .controls > fieldset:nth-of-type(2) { grid-column: 2; grid-row: 1 / 4; }
 }
+@media (max-width: 645px) { #tiles:empty { min-height: 142px; } }
 @media (max-width: 560px) {
+  #tiles:empty { min-height: 159px; }
   .eq { order: 10; min-height: 0; margin-block: 16px; }
   #tiles .status { white-space: nowrap; font-size: 15px; }
   #tiles .tile:not(:first-child) small { display: block; }
   .view > .trip { display: contents; }
-  #shaft { margin-inline: var(--side); }
-  #shaft svg { width: 160px; height: 212px; margin: 0 auto; }
-  #shaft text { font-size: 16px; }
+  .shafts { margin-inline: var(--side); }
   .timeline { order: 1; }
-  #height-chart { order: 2; margin: 24px var(--side) 0; }
+  #height-chart { order: 2; margin: 24px var(--side) 0; min-height: 264px; }
 }
-@media (forced-colors: active) { .candidates label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+@media (forced-colors: active) {
+  .candidates label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  /* The drawing and its chart keep the colours of the page. */
+  .trip, .shafts { forced-color-adjust: none; background: var(--surface); }
+}
+@media (forced-colors: active) and (max-width: 560px) { #height-chart { background: var(--surface); } }

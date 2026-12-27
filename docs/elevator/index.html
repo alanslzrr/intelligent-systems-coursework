@@ -12,6 +12,7 @@
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="modulepreload" href="../assets/vendor/three.js">
 <script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
     <dl class="tiles lead pinned" id="tiles"></dl>
     <p class="eq" id="equations"></p>
     <div class="trip">
-      <div id="shaft"></div>
+      <div class="shafts"><div id="shaft"></div><p id="turn" hidden>Drag to turn them</p></div>
       <div id="height-chart"></div>
     </div>
     <div class="timeline">
@@ -66,7 +67,7 @@
   <section class="block prose" aria-labelledby="limits">
     <h2 id="limits">Method and limits</h2>
     <p>SINDy starts from a list of possible terms and drops the ones below a threshold. A model passes if its error stays under 10% of the range in height and 15% in velocity. The one with the fewest terms was kept. Errors are root mean squares.</p>
-    <p>Each trip has 12 or 14 points and there is no third trip for testing, so the equations describe two recordings and not the elevator in general.</p>
+    <p>Each trip has 12 or 14 points and there is no third trip for testing, so the equations describe two recordings and not the elevator in general. The shafts are drawn to scale, with a cab of assumed size.</p>
     <p>The motor decides when to start and brake, and height and velocity do not contain that order. Start the ascent from rest to see the model leave too early.</p>
     <details><summary>All candidates</summary><div class="scroll full"><table id="table"></table></div></details>
   </section>

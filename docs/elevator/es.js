@@ -25,14 +25,17 @@ spanish({
   "Change in height each second, from the barometer of the phone.": "Cambio de altura en cada segundo, según el barómetro del móvil.",
   "SINDy starts from a list of possible terms and drops the ones below a threshold. A model passes if its error stays under 10% of the range in height and 15% in velocity. The one with the fewest terms was kept. Errors are root mean squares.":
     "SINDy parte de una lista de términos posibles y descarta los que quedan por debajo de un umbral. Un modelo cumple si su error no llega al 10 % del rango en altura ni al 15 % en velocidad. Se eligió el que tiene menos términos. Los errores son medias cuadráticas.",
-  "Each trip has 12 or 14 points and there is no third trip for testing, so the equations describe two recordings and not the elevator in general.":
-    "Cada viaje tiene 12 o 14 puntos y no hay un tercer viaje para probar, así que las ecuaciones describen dos grabaciones y no el ascensor en general.",
+  "Each trip has 12 or 14 points and there is no third trip for testing, so the equations describe two recordings and not the elevator in general. The shafts are drawn to scale, with a cab of assumed size.":
+    "Cada viaje tiene 12 o 14 puntos y no hay un tercer viaje para probar, así que las ecuaciones describen dos grabaciones y no el ascensor en general. Los huecos están dibujados a escala, con un tamaño de cabina supuesto.",
   "The motor decides when to start and brake, and height and velocity do not contain that order. Start the ascent from rest to see the model leave too early.":
     "El motor decide cuándo arrancar y frenar, y la altura y la velocidad no contienen esa orden. Empieza la subida en reposo para ver que el modelo sale demasiado pronto.",
   "All candidates": "Todas las opciones",
   "Two trips recorded with the barometer of a phone.": "Dos viajes grabados con el barómetro de un móvil.",
 
   // Figures, charts and table
+  "Elevator shafts, to scale, with the measured cab next to the cab simulated with the equations. The arrow keys turn them.":
+    "Huecos de ascensor, a escala, con la cabina medida junto a la simulada con las ecuaciones. Las flechas del teclado los giran.",
+  "Drag to turn them": "Arrastra para girarlos",
   "Elevator shafts with the measured cab next to the cab simulated with the equations": "Huecos de ascensor con la cabina medida junto a la simulada con las ecuaciones",
   "Measured": "Medido",
   "Equations": "Ecuaciones",
