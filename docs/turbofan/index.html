@@ -8,32 +8,37 @@
 <meta property="og:title" content="Turbofan predictive maintenance | Live model">
 <meta property="og:description" content="PCA with Hotelling's T² detects the degradation of simulated NASA turbofan engines before they fail, running in the browser.">
 <meta property="og:image" content="https://alanslzrr.github.io/intelligent-systems-coursework/assets/previews/turbofan.png">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="page.css">
+<script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <a href="../">Live digital twins</a>
-  <nav aria-label="Live models">
-    <a href="../air-filter/">Air filter</a>
-    <a href="./" aria-current="page">Turbofan</a>
-    <a href="../elevator/">Elevator</a>
-    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/turbofan-predictive-maintenance">Source code</a>
+  <nav aria-label="Site">
+    <a href="https://alansalazar.com">Alan Salazar</a>
+    <a href="../">Live digital twins</a>
   </nav>
 </div>
 
 <header class="intro">
-  <h1>Turbofan predictive maintenance</h1>
-  <p>The detector learned what healthy engines look like from 14 sensors. On 20 engines it had not seen, it gives warning a median of 54 flights before the failure.</p>
+  <div>
+    <h1>Turbofan predictive maintenance</h1>
+    <p>The detector learned what healthy engines look like from 14 sensors. On 20 engines it had not seen, it gives warning a median of 54 flights before the failure.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/turbofan-predictive-maintenance">Source code</a>
+  </nav>
 </header>
 
 <main>
 <section class="stage" aria-label="Engine replay">
   <div class="view">
-    <dl class="tiles lead" id="tiles"></dl>
+    <dl class="tiles lead pinned" id="tiles"></dl>
     <div id="drawing"></div>
+    <div id="score-chart"></div>
     <div class="timeline">
       <button class="primary" id="play" type="button">Play</button>
       <label class="control"><span>Flight <span data-value="cycle" aria-hidden="true"></span></span><input type="range" id="cycle" min="1" max="200" value="200"></label>
@@ -45,15 +50,23 @@
     <label class="control"><span>Moving average <span data-value="width" aria-hidden="true"></span></span><input type="range" id="width" min="1" max="15" value="5"></label>
     <label class="control"><span>Flights in a row to alert <span data-value="persistence" aria-hidden="true"></span></span><input type="range" id="persistence" min="1" max="10" value="3"></label>
     <button id="reset" type="button">Reset</button>
-    <p class="key">Orange shows the share of the anomaly in each part, with the sensors grouped by where they measure. LP and HP mean low and high pressure, C is compressor and T is turbine. The threshold is a percentile of the scores of healthy flights.</p>
   </form>
+  <p class="key">Orange shows the share of the anomaly in each part, with the sensors grouped by where they measure. LP and HP mean low and high pressure, C is compressor and T is turbine.</p>
 </section>
 
-<section class="block" aria-labelledby="score">
-  <h2 id="score">Anomaly score</h2>
-  <p class="note">Hotelling's T² measures how far the readings are from healthy ones, along the two directions in which healthy engines vary most.</p>
-  <div id="score-chart"></div>
-</section>
+<div class="cols">
+  <section class="block" aria-labelledby="fleet">
+    <h2 id="fleet">Warning on 20 engines</h2>
+    <p class="note">Flights between the alarm and the failure of each engine, with the settings above. The number under each bar is the engine.</p>
+    <dl class="tiles" id="fleet-tiles"></dl>
+    <div id="fleet-chart" class="columns" role="list"></div>
+  </section>
+  <section class="block" aria-labelledby="methods">
+    <h2 id="methods">Comparison with other detectors</h2>
+    <p class="note">All use the 99th percentile of healthy scores, an average of five flights and three in a row to alert.</p>
+    <div class="scroll full"><table id="table"></table></div>
+  </section>
+</div>
 
 <div class="cols">
   <section class="block" aria-labelledby="why">
@@ -68,26 +81,21 @@
   </section>
 </div>
 
-<section class="block" aria-labelledby="fleet">
-  <h2 id="fleet">Warning on 20 engines</h2>
-  <p class="note">Flights between the alarm and the failure of each engine, with the settings above. The number under each bar is the engine.</p>
-  <dl class="tiles" id="fleet-tiles"></dl>
-  <div id="fleet-chart" class="columns" role="list"></div>
+<section class="block prose" aria-labelledby="limits">
+  <h2 id="limits">Method and limits</h2>
+  <div class="cols">
+    <p>Hotelling's T² measures how far the readings are from healthy ones, along the two directions in which healthy engines vary most. The alarm threshold is a percentile of the scores of healthy flights.</p>
+    <p>PCA with T² was fitted only on healthy flights. Its median warning came earlier than those of the three neural networks tested, and each alarm can be traced to specific sensors. The engines are simulated by NASA, so the results do not describe a real fleet.</p>
+  </div>
 </section>
-
-<div class="cols">
-  <section class="block" aria-labelledby="methods">
-    <h2 id="methods">Comparison with other detectors</h2>
-    <p class="note">All use the 99th percentile of healthy scores, an average of five flights and three in a row to alert.</p>
-    <div class="scroll full"><table id="table"></table></div>
-  </section>
-  <section class="block prose" aria-labelledby="limits">
-    <h2 id="limits">Method and limits</h2>
-    <p>PCA with T² was fitted only on healthy flights. Its median warning came earlier than those of the three neural networks tested, and each alarm can be traced to specific sensors.</p>
-    <p>The engines are simulated by NASA, so the results do not describe a real fleet.</p>
-  </section>
-</div>
 </main>
+<nav class="block" aria-labelledby="others">
+  <h2 id="others">Other live models</h2>
+  <div class="next">
+    <a href="../air-filter/">Air filter health monitor</a>
+    <a href="../elevator/">Elevator dynamics discovery</a>
+  </div>
+</nav>
 <footer>Data: <a href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data">C-MAPSS</a>, engine degradation simulated by NASA (Saxena et al., 2008), subset FD001.</footer>
 </div>
 <script type="module" src="app.js"></script>

@@ -8,42 +8,51 @@
 <meta property="og:title" content="Live digital twins | Alan Salazar">
 <meta property="og:description" content="Three digital twins that run in the browser: a turbofan, an engine air filter and an elevator.">
 <meta property="og:image" content="https://alanslzrr.github.io/intelligent-systems-coursework/assets/previews/turbofan.png">
+<script src="assets/theme.js"></script>
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="page.css">
+<script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <a href="https://alansalazar.com">Alan Salazar</a>
-  <nav aria-label="Project"><a href="https://github.com/alanslzrr/intelligent-systems-coursework">Source code</a></nav>
+  <nav aria-label="Site">
+    <a href="https://alansalazar.com">Alan Salazar</a>
+  </nav>
 </div>
 
 <header class="intro">
-  <h1>Live digital twins</h1>
-  <p>Three models that estimate the condition or the motion of a machine from sensor data. They run in your browser, so every control computes a new result.</p>
+  <div>
+    <h1>Live digital twins</h1>
+    <p>Three models that estimate the condition or the motion of a machine from sensor data. They run in your browser, so every control computes a new result.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/alanslzrr/intelligent-systems-coursework">Source code</a>
+  </nav>
 </header>
 
 <main class="models">
   <a href="turbofan/">
-    <picture><source srcset="assets/previews/turbofan-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/previews/turbofan.png" width="1120" height="700" alt="Cross-section of a turbofan with the parts that explain the anomaly in orange"></picture>
+    <span class="preview"><img class="light" src="assets/previews/turbofan.png" width="1120" height="700" loading="lazy" alt="Cross-section of a turbofan with the parts that explain the anomaly in orange"><img class="dark" src="assets/previews/turbofan-dark.png" width="1120" height="700" loading="lazy" alt="Cross-section of a turbofan with the parts that explain the anomaly in orange"></span>
     <h2>Turbofan predictive maintenance</h2>
     <p>Detects wear in simulated aircraft engines from 14 sensors and shows which part explains it. PCA with Hotelling's T² on NASA data.</p>
     <p class="result"><b>54 flights</b> median warning before the failure</p>
   </a>
   <a href="air-filter/">
-    <picture><source srcset="assets/previews/air-filter-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/previews/air-filter.png" width="1120" height="700" alt="Air intake with a clogged filter, the flow sensor and the throttle"></picture>
+    <span class="preview"><img class="light" src="assets/previews/air-filter.png" width="1120" height="700" loading="lazy" alt="Air intake with a clogged filter, the flow sensor and the throttle"><img class="dark" src="assets/previews/air-filter-dark.png" width="1120" height="700" loading="lazy" alt="Air intake with a clogged filter, the flow sensor and the throttle"></span>
     <h2>Air filter health monitor</h2>
     <p>Estimates how clogged the air filter of a car is while driving. Mixture of three Gaussian processes on a recorded trip with simulated clogging.</p>
     <p class="result"><b>2.6 points</b> mean error of the clogging index</p>
   </a>
   <a href="elevator/">
-    <picture><source srcset="assets/previews/elevator-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/previews/elevator.png" width="1120" height="700" alt="Measured and simulated elevator cabs next to the chart of their height"></picture>
+    <span class="preview"><img class="light" src="assets/previews/elevator.png" width="1120" height="700" loading="lazy" alt="Measured and simulated elevator cabs next to the chart of their height"><img class="dark" src="assets/previews/elevator-dark.png" width="1120" height="700" loading="lazy" alt="Measured and simulated elevator cabs next to the chart of their height"></span>
     <h2>Elevator dynamics discovery</h2>
     <p>Finds the equations of motion of an elevator from a phone recording. Sparse identification of nonlinear dynamics.</p>
     <p class="result"><b>9 cm</b> height error over an ascent of 7.7 m</p>
   </a>
 </main>
+<footer>Data: engines simulated by NASA, a public recording of a car trip and two elevator trips recorded with a phone.</footer>
 </div>
 </body>
 </html>

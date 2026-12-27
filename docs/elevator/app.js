@@ -1,4 +1,5 @@
 import { chart, onResize, slider } from "../assets/chart.js";
+import { current, number, onLanguage, percent, t, translate } from "../assets/language.js";
 import { player, segmented, tiles } from "../assets/tiles.js";
 import { integrate } from "./ode.js";
 
@@ -27,6 +28,7 @@ const shaft = (() => {
     add(cab, "rect", { x: x + 45, y: 5, width: 2, height: CAB - 5, fill: "var(--surface)" });
     return { cab, cable };
   });
+  translate($("shaft"));
   return (heights, low, high) => heights.forEach((h, i) => {
     const floor = BOTTOM - ((h - low) / (high - low)) * (BOTTOM - TOP);
     const at = Math.max(TOP, Math.min(BOTTOM - CAB, floor - CAB));
@@ -39,8 +41,8 @@ const update = () => { rebuild(); draw(); };
 const chosen = segmented("trip", [["ascent", "Ascent, 7.7 m"], ["descent", "Descent, 8.8 m"]], () => { stop(); showKept(); update(); });
 const from = segmented("from", [["moving", "Motion"], ["recording", "Rest"]], () => { stop(); update(); });
 let position = 0;
-const push = slider("push", update, (v) => `${v > 0 ? "+" : ""}${v}%`);
-const time = slider("time", () => draw(), (i) => `${(i * EVERY).toFixed(2)} s`);
+const push = slider("push", update, (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${percent(Math.abs(v))}`);
+const time = slider("time", () => draw(), (i) => `${number(i * EVERY, 2)} s`);
 let state;
 
 function rebuild() {
@@ -59,7 +61,12 @@ function rebuild() {
   $("time").max = steps - 1;
   time.set(steps - 1);
 
-  const pretty = (text) => text.replaceAll("^2", "²").replaceAll("^3", "³").replaceAll("-", "−");
+  drawEquations();
+}
+
+function drawEquations() {
+  const { model } = state;
+  const pretty = (text) => text.replaceAll("^2", "²").replaceAll("^3", "³").replaceAll("-", "−").replaceAll(".", current() === "es" ? "," : ".");
   $("equations").replaceChildren(`dh/dt = ${pretty(model.dh_dt)}`, document.createElement("br"), `dv/dt = ${pretty(model.dv_dt)}`);
   drawCandidates();
 }
@@ -68,41 +75,41 @@ function draw() {
   const { trip, model, start, end, path, steps, measured, rmse, accepted } = state;
   const now = time(), x = Array.from({ length: steps }, (_, i) => i * EVERY);
   tiles($("tiles"), [
-    ["Height error", rmse[0] === null ? "Diverges" : rmse[0].toFixed(2), rmse[0] === null ? "" : "m"],
-    ["Velocity error", rmse[1] === null ? "Diverges" : rmse[1].toFixed(3), rmse[1] === null ? "" : "m/s"],
-    ["Error limits", accepted ? "Passed" : "Not passed", "", !accepted],
-    ["Terms", String(model.terms), position === trip.selected ? "kept" : ""],
+    [t("Height error"), rmse[0] === null ? t("Diverges") : number(rmse[0], 2), rmse[0] === null ? "" : "m"],
+    [t("Velocity error"), rmse[1] === null ? t("Diverges") : number(rmse[1], 3), rmse[1] === null ? "" : "m/s"],
+    [t("Error limits"), t(accepted ? "Passed" : "Not passed"), "", !accepted],
+    [t("Terms"), String(model.terms), position === trip.selected ? t("selected option") : ""],
   ]);
   const at = now * EVERY, before = Math.min(measured.length - 1, Math.floor(at)), after = Math.min(measured.length - 1, before + 1);
   const height = measured[before][0] + (measured[after][0] - measured[before][0]) * (at - before);
   const low = Math.min(...trip.h) - 0.5, high = low + (Math.max(...trip.h) - low) * 1.27;
   shaft([height, path[Math.min(now, path.length - 1)][0]], low, high);
-  [["height-chart", "Height, m", 0, 2], ["velocity-chart", "Velocity, m/s", 1, 3]].forEach(([id, label, k, digits]) => {
+  [["height-chart", t("Height, m"), 0, 2], ["velocity-chart", t("Velocity, m/s"), 1, 3]].forEach(([id, label, k, digits]) => {
     const values = measured.map((m) => m[k]), span = Math.max(...values) - Math.min(...values);
     chart($(id), {
-      title: `${label}: measured and integrated`, x, xLabel: "Second of the trip", yLabel: label,
-      yDomain: k ? [Math.min(...values) - span * 0.35, Math.max(...values) + span * 0.35] : [low, high], format: (v) => v.toFixed(digits), xFormat: (v) => v.toFixed(2), legend: k === 1,
+      title: t("{quantity}: measured and integrated", { quantity: label }), x, xLabel: t("Second of the trip"), yLabel: label,
+      yDomain: k ? [Math.min(...values) - span * 0.35, Math.max(...values) + span * 0.35] : [low, high], format: (v) => number(v, digits), xFormat: (v) => number(v, 2), legend: k === 1,
       series: [
-        { name: "Measured", color: "var(--s1)", dots: true, y: x.map((s, i) => (i <= now && Number.isInteger(s) ? values[s] : null)) },
-        { name: "Equations", color: "var(--s2)", y: x.map((_, i) => (i <= now && path[i] ? path[i][k] : null)) },
+        { name: t("Measured"), color: "var(--s1)", dots: true, y: x.map((s, i) => (i <= now && Number.isInteger(s) ? values[s] : null)) },
+        { name: t("Equations"), color: "var(--s2)", y: x.map((_, i) => (i <= now && path[i] ? path[i][k] : null)) },
       ],
     });
   });
 }
 
 function drawCandidates() {
-  const { trip } = state, { candidates, selected } = trip, current = candidates[position];
-  const result = (c, i) => (i === selected ? "kept" : c.eligible ? "passes" : "does not pass");
-  $("choice").textContent = `Degree ${current.degree}, threshold ${current.threshold}. Shaded options pass the limits when the trip starts in motion, with no speed change.`;
-  if (drawCandidates.trip !== trip) {
-    drawCandidates.trip = trip;
+  const { trip } = state, { candidates, selected } = trip, shown = candidates[position];
+  const result = (c, i) => t(i === selected ? "kept" : c.eligible ? "passes" : "does not pass");
+  $("choice").textContent = t("Degree {degree}, threshold {threshold}. Shaded options pass the limits when the trip starts in motion, with no speed change.", { degree: shown.degree, threshold: number(shown.threshold) });
+  if (drawCandidates.trip !== trip || drawCandidates.language !== current()) {
+    Object.assign(drawCandidates, { trip, language: current() });
     $("candidates").replaceChildren(...[2, 3].map((degree) => {
       const row = document.createElement("div");
-      row.append(`Degree ${degree}`, ...candidates.flatMap((c, i) => {
+      row.append(t("Degree {degree}", { degree }), ...candidates.flatMap((c, i) => {
         if (c.degree !== degree) return [];
         const label = document.createElement("label"), input = document.createElement("input");
         Object.assign(input, { type: "radio", name: "candidate", value: i });
-        input.setAttribute("aria-label", `Degree ${degree}, threshold ${c.threshold}: ${c.terms} ${c.terms === 1 ? "term" : "terms"}, ${result(c, i)}`);
+        input.setAttribute("aria-label", t(c.terms === 1 ? "Degree {degree}, threshold {threshold}: 1 term, {result}" : "Degree {degree}, threshold {threshold}: {terms} terms, {result}", { degree, threshold: number(c.threshold), terms: c.terms, result: result(c, i) }));
         input.addEventListener("change", () => { stop(); position = i; update(); });
         label.classList.toggle("pass", c.eligible);
         label.append(input, String(c.terms));
@@ -119,11 +126,11 @@ function drawCandidates() {
     return tr;
   };
   $("table").replaceChildren(
-    line(["Degree, threshold", "Terms", "Height", "Velocity", "Result"], "th"),
+    line(["Degree, threshold", "Terms", "Height", "Velocity", "Result"].map((name) => t(name)), "th"),
     ...trip.candidates.map((c, i) => {
       const row = line([
-        `${c.degree}, ${c.threshold}`, String(c.terms),
-        ...(c.nrmse ? c.nrmse.map((v) => `${(100 * v).toFixed(1)}%`) : ["diverges", "diverges"]),
+        `${c.degree}${current() === "es" ? ";" : ","} ${number(c.threshold)}`, String(c.terms),
+        ...(c.nrmse ? c.nrmse.map((v) => percent(100 * v, 1)) : [t("diverges"), t("diverges")]),
         result(c, i).replace(/^./, (letter) => letter.toUpperCase()),
       ], "td");
       if (i === position) { row.style.fontWeight = 600; row.setAttribute("aria-current", "true"); }
@@ -144,3 +151,4 @@ chosen.set("ascent");
 showKept();
 update();
 onResize(draw);
+onLanguage(() => { drawEquations(); draw(); });

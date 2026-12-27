@@ -1,4 +1,5 @@
 import { bars, chart, onResize, slider } from "../assets/chart.js";
+import { number, onLanguage, percent, t, translate } from "../assets/language.js";
 import { player, tiles } from "../assets/tiles.js";
 import { Intake } from "./intake.js";
 import { AirFlowTwin, clogging, gaussianNoise } from "./twin.js";
@@ -17,7 +18,7 @@ const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStar
 
 // Trip replay
 const intake = new Intake($("intake"));
-const percent = (v) => `${v}%`;
+const whole = (v) => percent(v);
 $("time").max = count - 1;
 $("time").value = count - 1;
 let queued = false;
@@ -26,11 +27,11 @@ const replay = () => {
   queued = true;
   requestAnimationFrame(() => { queued = false; drawReplay(); });
 };
-const final = slider("final", replay, percent);
+const final = slider("final", replay, whole);
 const start = slider("start", replay, (v) => `${clock(v)} min`);
-const sensorNoise = slider("noise", replay, percent);
+const sensorNoise = slider("noise", replay, (v) => percent(v, v % 1 ? 1 : 0));
 const windowS = slider("window", replay, (v) => `${clock(v)} min`);
-const level = slider("level", replay, percent);
+const level = slider("level", replay, whole);
 const time = slider("time", replay, (i) => `${clock(trip.t[i])} min`);
 
 function drawReplay() {
@@ -43,33 +44,33 @@ function drawReplay() {
 
   intake.set({ measured: measured[now], expected: expected[now], clogging: imposed[now], throttle: Math.min(1, trip.map[now] / 100) });
   tiles($("tiles"), [
-    ["Clogging index", index[now] === null ? "–" : `${(100 * index[now]).toFixed(1).replace("-", "−")}%`],
-    ["Filter", raised ? "Replace" : "In service", "", raised],
-    ["Measured now", measured[now].toFixed(1), "g/s"],
-    ["Expected now", expected[now].toFixed(1), "g/s"],
+    [t("Clogging index"), index[now] === null ? "–" : percent(100 * index[now], 1).replace("-", "−")],
+    [t("Filter"), t(raised ? "Replace" : "In service"), "", raised],
+    [t("Measured now"), number(measured[now], 1), "g/s"],
+    [t("Expected now"), number(expected[now], 1), "g/s"],
   ]);
-  const shade = [{ from: 0, to: (model.trainEnd * end) / 60, label: "Training" }];
-  const events = [{ x: start() / 60, label: "Clogging starts", color: "var(--ink-2)" }];
+  const shade = [{ from: 0, to: (model.trainEnd * end) / 60, label: t("Training") }];
+  const events = [{ x: start() / 60, label: t("Clogging starts"), color: "var(--ink-2)", row: 2 }];
   chart($("flow-chart"), {
-    title: "Measured and expected air flow during the trip", x: minutes, xLabel: "Minute", yLabel: "Air flow, g/s",
-    yDomain: [0, 60], shade, events,
+    title: t("Measured and expected air flow during the trip"), x: minutes, xLabel: t("Minute"), yLabel: t("Air flow, g/s"),
+    yDomain: [0, 60], shade, events, xFormat: (v) => clock(60 * v),
     bands: [{ color: "var(--s1)", low: until(predictions.map((p) => Math.max(0, p.mean - 2 * p.sigma))), high: until(predictions.map((p) => p.mean + 2 * p.sigma)) }],
     series: [
-      { name: "Expected", color: "var(--s1)", width: 1.5, y: until(expected) },
-      { name: "Measured", color: "var(--s2)", width: 1.5, y: until(measured) },
+      { name: t("Expected"), color: "var(--s1)", width: 1.5, y: until(expected) },
+      { name: t("Measured"), color: "var(--s2)", width: 1.5, y: until(measured) },
     ],
   });
   if (raised) {
-    const warning = { x: alarm / 60, label: `Alarm at ${clock(alarm)}`, color: "var(--critical)" };
-    Object.assign(alarm < start() ? warning : events[0], { row: 1, side: "left" });
+    const warning = { x: alarm / 60, label: t("Alarm at {time}", { time: clock(alarm) }), color: "var(--critical)" };
+    (alarm < start() ? warning : events[0]).side = "left";
     events.push(warning);
   }
   chart($("index-chart"), {
-    title: "Clogging index estimated by the model", x: minutes, xLabel: "Minute", yLabel: "Clogging, %",
-    yDomain: [-10, 60], shade, events, refs: [{ y: level(), label: "Alarm level" }],
+    title: t("Clogging index estimated by the model"), x: minutes, xLabel: t("Minute"), yLabel: t("Clogging index, %"), height: 210,
+    yDomain: [-10, 60], shade, events, xFormat: (v) => clock(60 * v), refs: [{ y: level(), label: t("Alarm level") }],
     series: [
-      { name: "Estimated", color: "var(--s1)", y: until(index.map((v) => (v === null ? null : 100 * v))) },
-      { name: "Simulated", color: "var(--s2)", y: until(imposed.map((v) => 100 * v)) },
+      { name: t("Estimated"), color: "var(--s1)", y: until(index.map((v) => (v === null ? null : 100 * v))) },
+      { name: t("Simulated"), color: "var(--s2)", y: until(imposed.map((v) => 100 * v)) },
     ],
   });
 }
@@ -89,7 +90,7 @@ const inputs = {};
 for (const name of names) {
   $(name).min = Math.floor(Math.min(...trip[name]));
   $(name).max = Math.ceil(Math.max(...trip[name]));
-  inputs[name] = slider(name, () => { $("preset").value = ""; drawPoint(); }, (v) => `${v}${units[name] === "%" ? "" : " "}${units[name]}`);
+  inputs[name] = slider(name, () => { $("preset").value = ""; drawPoint(); }, (v) => (units[name] === "%" ? percent(v) : `${v} ${units[name]}`));
 }
 // One typical sample of the trip per regime: the one its expert dominates with a median flow.
 const presets = model.experts.map((expert, k) => {
@@ -97,6 +98,7 @@ const presets = model.experts.map((expert, k) => {
   return { name: expert.name, ...point(own[Math.floor(own.length / 2)][0]) };
 });
 $("preset").append(new Option("Custom", ""), ...presets.map((p, k) => new Option(p.name, k)));
+translate($("preset"));
 const choose = (k) => { for (const name of names) inputs[name].set(presets[k][name]); drawPoint(); };
 $("preset").addEventListener("change", (event) => event.target.value !== "" && choose(event.target.value));
 
@@ -104,26 +106,28 @@ function drawPoint() {
   const at = Object.fromEntries(names.map((name) => [name, inputs[name]()]));
   const p = twin.predict(at);
   tiles($("point"), [
-    ["Expected flow", p.mean.toFixed(2), "g/s"],
-    ["Uncertainty", `±${(2 * p.sigma).toFixed(2)}`, "g/s, 2σ"],
-    ["With a 20% clogged filter", (0.8 * p.mean).toFixed(2), "g/s"],
+    [t("Expected flow"), number(p.mean, 2), "g/s"],
+    [t("Uncertainty"), `±${number(2 * p.sigma, 2)}`, "g/s, 2σ"],
+    [t("With a 20% clogged filter"), number(0.8 * p.mean, 2), "g/s"],
   ]);
   const highest = Math.max(...p.means, 1);
-  bars($("weights"), model.experts.map((e, k) => ({ label: e.name, share: p.weights[k], text: `${(100 * p.weights[k]).toFixed(0)}%` })));
-  bars($("outputs"), model.experts.map((e, k) => ({ label: e.name, share: p.means[k] / highest, text: p.means[k].toFixed(1) })));
+  bars($("weights"), model.experts.map((e, k) => ({ label: t(e.name), share: p.weights[k], text: percent(100 * p.weights[k]) })));
+  bars($("outputs"), model.experts.map((e, k) => ({ label: t(e.name), share: p.means[k] / highest, text: number(p.means[k], 1) })));
   const low = Number($("map").min), high = Number($("map").max);
   const x = Array.from({ length: 80 }, (_, i) => low + ((high - low) * i) / 79);
   const sweep = x.map((map) => twin.predict({ ...at, map }));
   chart($("sweep"), {
-    title: "Expected flow when only the manifold pressure changes", x, xLabel: "Manifold pressure, kPa", yLabel: "Expected flow, g/s",
+    title: t("Expected flow when only the manifold pressure changes"), x, xLabel: t("Manifold pressure, kPa"), yLabel: t("Expected flow, g/s"),
     height: 230, xFormat: (v) => v.toFixed(0),
     bands: [{ color: "var(--s1)", low: sweep.map((s) => s.mean - 2 * s.sigma), high: sweep.map((s) => s.mean + 2 * s.sigma) }],
-    series: [{ name: "Expected flow", color: "var(--s1)", y: sweep.map((s) => s.mean) }],
-    events: [{ x: at.map, label: "Selected point" }],
+    series: [{ name: t("Expected flow"), color: "var(--s1)", y: sweep.map((s) => s.mean) }],
+    events: [{ x: at.map, label: t("Selected point") }],
   });
 }
 
 $("preset").value = "1";
 choose(1);
 drawReplay();
-onResize(() => { drawReplay(); drawPoint(); });
+const redrawAll = () => { drawReplay(); drawPoint(); };
+onResize(redrawAll);
+onLanguage(redrawAll);

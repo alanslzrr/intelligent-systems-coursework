@@ -1,0 +1,82 @@
+import "../assets/settings.js";
+import { spanish } from "../assets/language.js";
+
+spanish({
+  // Page
+  "Air filter health monitor | Live model": "Estado del filtro de aire | Modelo en vivo",
+  "Live digital twins": "Gemelos digitales en vivo",
+  "Other live models": "Otros modelos en vivo",
+  "Turbofan predictive maintenance": "Mantenimiento predictivo de un turbofán",
+  "Air filter health monitor": "Estado del filtro de aire",
+  "Elevator dynamics discovery": "Dinámica de un ascensor",
+  "A clogged filter reduces air flow, but so does driving slowly. The model predicts the flow of a clean filter at each moment, and the difference that remains measures the clogging.":
+    "Un filtro obstruido reduce el caudal de aire, pero conducir despacio también. El modelo predice el caudal de un filtro limpio en cada momento, y la diferencia que queda mide la obstrucción.",
+  "Trip replay": "Reproducción del viaje",
+  "Diagram of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine":
+    "Esquema de la admisión de aire: el aire cruza el filtro, el sensor de caudal y la mariposa antes de llegar al motor",
+  "Trip time": "Tiempo",
+  "Final clogging": "Obstrucción final",
+  "Clogging starts at": "La obstrucción empieza en",
+  "Sensor noise": "Ruido del sensor",
+  "Averaging window": "Ventana de promedio",
+  "Alarm level": "Nivel de alarma",
+  "The index is the share of the expected air that is missing in the window. The alarm needs one minute above the level. The trip was recorded in a real car, and the clogging and the sensor noise are simulated on top of it.":
+    "El índice es la proporción del aire esperado que falta en la ventana. La alarma necesita un minuto por encima del nivel. El viaje se grabó en un coche real, y la obstrucción y el ruido del sensor se simulan sobre él.",
+  "Measured and expected flow": "Caudal medido y esperado",
+  "The expected flow is the prediction for a clean filter. The band covers two standard deviations.":
+    "El caudal esperado es la predicción para un filtro limpio. La banda cubre dos desviaciones estándar.",
+  "Query the model": "Consulta el modelo",
+  "Three Gaussian processes cover different driving regimes, weighted by vehicle speed and engine load. The uncertainty grows far from the conditions of the trip.":
+    "Tres procesos gaussianos cubren regímenes de conducción distintos, ponderados por la velocidad del vehículo y la carga del motor. La incertidumbre crece lejos de las condiciones del viaje.",
+  "Weight of each process": "Peso de cada proceso",
+  "Flow each one predicts, g/s": "Caudal que predice cada uno, g/s",
+  "Expected flow by manifold pressure": "Caudal esperado según la presión del colector",
+  "Driving regime": "Régimen de conducción",
+  "Engine speed": "Régimen del motor",
+  "Engine load": "Carga del motor",
+  "Manifold pressure": "Presión del colector",
+  "Intake air temperature": "Temperatura de admisión",
+  "Vehicle speed": "Velocidad del vehículo",
+  "The model was trained on the first 40% of a 36-minute trip and validated on the next 10%, before any clogging. There, its mean absolute error is 0.76 g/s with an R² of 0.973.":
+    "El modelo se entrenó con el primer 40 % de un viaje de 36 minutos y se validó con el 10 % siguiente, antes de cualquier obstrucción. Ahí, su error absoluto medio es de 0,76 g/s, con un R² de 0,973.",
+  "No recording with a real blocked filter was available, so the clogging is synthetic. One trip of one car does not show that the model works on other vehicles.":
+    "No había ninguna grabación con un filtro obstruido de verdad, así que la obstrucción es sintética. Un viaje de un coche no demuestra que el modelo funcione en otros vehículos.",
+  "Data: trip s11 of": "Datos: viaje s11 de",
+  ", public domain (CC0).": ", dominio público (CC0).",
+
+  // Figures, charts and diagram
+  "Clogging index": "Índice de obstrucción",
+  "Filter": "Filtro",
+  "Replace": "Cambiar",
+  "In service": "En uso",
+  "Measured now": "Medido ahora",
+  "Expected now": "Esperado ahora",
+  "Training": "Entrenamiento",
+  "Clogging starts": "Inicio obstrucción",
+  "Alarm at {time}": "Alarma {time}",
+  "Measured and expected air flow during the trip": "Caudal de aire medido y esperado durante el viaje",
+  "Clogging index estimated by the model": "Índice de obstrucción estimado por el modelo",
+  "Minute": "Minuto",
+  "Air flow, g/s": "Caudal de aire, g/s",
+  "Clogging index, %": "Índice de obstrucción, %",
+  "Expected": "Esperado",
+  "Measured": "Medido",
+  "Estimated": "Estimado",
+  "Simulated": "Simulado",
+  "Custom": "A medida",
+  "Urban": "Urbano",
+  "Road": "Carretera",
+  "High load": "Carga alta",
+  "Expected flow": "Caudal esperado",
+  "Uncertainty": "Incertidumbre",
+  "With a 20% clogged filter": "Con un 20 % de obstrucción",
+  "Expected flow when only the manifold pressure changes": "Caudal esperado cuando solo cambia la presión del colector",
+  "Manifold pressure, kPa": "Presión del colector, kPa",
+  "Expected flow, g/s": "Caudal esperado, g/s",
+  "Selected point": "Punto elegido",
+  "Flow sensor": "Sensor de caudal",
+  "Sensor": "Sensor",
+  "Engine": "Motor",
+  "Throttle": "Mariposa",
+  "To the engine": "Al motor",
+});

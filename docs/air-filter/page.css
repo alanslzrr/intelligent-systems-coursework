@@ -1,6 +1,10 @@
-#reset { width: 100%; }
-#intake { margin-top: 24px; }
-.key { font-size: 13px; color: var(--ink-2); margin: 24px 0 0; text-wrap: pretty; }
-.experts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin: 24px 0 32px; }
-.prose .cols { margin-top: 0; gap: 12px 48px; }
-@media (max-width: 640px) { .experts { grid-template-columns: minmax(0, 1fr); } }
+#intake { margin-top: 16px; }
+#index-chart { margin-top: 8px; }
+.experts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-block: 24px 32px; }
+.prose .cols { margin-top: 0; row-gap: 12px; }
+.prose .cols p { margin: 0; }
+@media (max-width: 900px) {
+  #intake { width: calc(100% - 2 * var(--side)); margin-top: 0; }
+  #index-chart { order: 1; margin-top: 24px; }
+}
+@media (max-width: 640px) { .experts { grid-template-columns: minmax(0, 1fr); margin-block: 8px 24px; } }
