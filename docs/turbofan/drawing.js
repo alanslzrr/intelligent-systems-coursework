@@ -11,7 +11,7 @@ const make = (name, attributes, parent, text) => {
 };
 
 // Outlines above the axis (y = 0 is the axis, positive is outwards). The lower half is mirrored.
-const PARTS = {
+export const PARTS = {
   "Fan": [[92, 12], [92, 104], [118, 104], [118, 22]],
   "Low-pressure compressor": [[150, 22], [150, 54], [216, 48], [216, 26]],
   "High-pressure compressor": [[228, 26], [228, 48], [330, 38], [330, 28]],
@@ -20,7 +20,20 @@ const PARTS = {
   "Low-pressure turbine": [[468, 22], [468, 47], [540, 62], [540, 22]],
   "Core shaft": [[216, 8], [216, 14], [456, 14], [456, 8]],
 };
-const LABELS = {
+// Outlines without a colour of their own, as chains of cubic curves from the front to the back.
+export const BODY = {
+  nacelle: {
+    outer: [[56, 113], [56, 122], [90, 130], [190, 130], [280, 130], [350, 121], [420, 104]],
+    inner: [[56, 113], [56, 106], [66, 105], [84, 106], [130, 109], [300, 110], [420, 104]],
+  },
+  cowl: {
+    outer: [[136, 58], [190, 70], [400, 82], [520, 74], [556, 71], [588, 56], [612, 40]],
+    inner: [[136, 58], [190, 65], [400, 78], [520, 70], [552, 67], [584, 53], [612, 40]],
+  },
+  spinner: [[50, 0], [52, 10], [68, 21], [92, 22]],
+  cone: [[546, 20], [574, 20], [600, 10], [632, 0]],
+};
+export const LABELS = {
   "Fan": [105, "Fan"], "Low-pressure compressor": [180, "LPC"], "High-pressure compressor": [279, "HPC"],
   "Combustor": [378, "Combustor"], "High-pressure turbine": [444, "HPT"], "Low-pressure turbine": [508, "LPT"], "Core shaft": [590, "Core shaft"],
 };
@@ -29,17 +42,19 @@ export class Drawing {
   constructor(host) {
     // A narrow drawing needs larger text in its own units.
     const wide = host.clientWidth, narrow = wide < 570, size = narrow ? Math.max(15, Math.min(23, 7150 / wide)) : 13, foot = narrow ? 296 + size : 301;
-    const svg = make("svg", { viewBox: narrow ? "44 0 596 326" : "0 0 660 306", role: "img", "aria-label": t("Cross-section of a turbofan engine with its parts tinted by their share of the anomaly"), style: "display:block;width:100%;height:auto" });
+    const svg = make("svg", { viewBox: narrow ? "44 0 596 326" : "0 0 660 306", role: "img", "aria-label": t("Cross-section of a turbofan engine with its parts tinted by their share of the anomaly"), style: "display:block;width:100%;height:100%" });
     const top = 138;
-    const path = (points, side) => `M${points.map(([x, y]) => `${x},${top - side * y}`).join("L")}Z`;
+    const curve = ([first, ...rest]) => `${first}C${rest.join(" ")}`, at = (points, side) => points.map(([x, y]) => [x, top - side * y]);
+    const path = (points, side) => `M${at(points, side).join("L")}Z`;
     this.parts = {};
     for (const side of [1, -1]) {
-      // Nacelle and core cowl.
-      make("path", { d: `M56,${top - side * 118}C90,${top - side * 130} 300,${top - side * 128} 420,${top - side * 104}C300,${top - side * 108} 130,${top - side * 112} 74,${top - side * 108}Z`, fill: "var(--grid)", stroke: "var(--muted)" }, svg);
-      make("path", { d: `M136,${top - side * 60}C230,${top - side * 72} 420,${top - side * 74} 610,${top - side * 34}`, fill: "none", stroke: "var(--muted)", "stroke-width": 1.5 }, svg);
+      for (const { outer, inner } of [BODY.nacelle, BODY.cowl]) {
+        make("path", { d: `M${curve(at(outer, side))}L${curve(at(inner, side).reverse())}Z`, fill: "var(--grid)", stroke: "var(--muted)" }, svg);
+      }
     }
-    make("path", { d: `M50,${top}Q66,${top - 20} 92,${top - 22}L92,${top + 22}Q66,${top + 20} 50,${top}Z`, fill: "var(--grid)", stroke: "var(--muted)" }, svg);
-    make("path", { d: `M552,${top - 20}L632,${top}L552,${top + 20}Z`, fill: "var(--grid)", stroke: "var(--muted)" }, svg);
+    for (const points of [BODY.spinner, BODY.cone.toReversed()]) {
+      make("path", { d: `M${curve(at(points, 1))}L${curve(at(points, -1).reverse())}Z`, fill: "var(--grid)", stroke: "var(--muted)" }, svg);
+    }
     make("line", { x1: 92, x2: 552, y1: top, y2: top, stroke: "var(--ink-2)", "stroke-width": 5 }, svg);
     for (const [name, points] of Object.entries(PARTS)) {
       const group = make("g", {}, svg);

@@ -1,12 +1,13 @@
-// Animated diagram of the intake: particles cross the filter, the flow sensor and the throttle.
+// Flat drawing of the intake, for browsers without WebGL: particles cross the filter, the flow sensor and the throttle.
 import { onLanguage, t } from "../assets/language.js";
 import { mulberry } from "./twin.js";
 
 export class Intake {
-  constructor(canvas) {
-    this.canvas = canvas;
-    this.context = canvas.getContext("2d");
-    this.height = canvas.height;
+  constructor(host) {
+    this.host = host;
+    this.canvas = document.createElement("canvas");
+    this.context = this.canvas.getContext("2d");
+    host.replaceChildren(this.canvas);
     const random = mulberry(7);
     this.particles = Array.from({ length: 190 }, () => ({ at: random(), lane: random() * 2 - 1, pace: 0.7 + random() * 0.6 }));
     this.dust = Array.from({ length: 260 }, () => [random(), random(), random()]);
@@ -15,7 +16,7 @@ export class Intake {
     this.resize();
     addEventListener("resize", () => { this.resize(); this.draw(0); });
     this.visible = true;
-    new IntersectionObserver(([entry]) => { this.visible = entry.isIntersecting; }).observe(canvas);
+    new IntersectionObserver(([entry]) => { this.visible = entry.isIntersecting; }).observe(host);
     let last = performance.now();
     const loop = (now) => {
       if (this.visible) this.draw(Math.min(0.05, (now - last) / 1000));
@@ -29,7 +30,8 @@ export class Intake {
 
   resize() {
     const ratio = devicePixelRatio || 1;
-    this.width = this.canvas.clientWidth;
+    this.width = this.host.clientWidth;
+    this.height = this.host.clientHeight;
     this.canvas.width = this.width * ratio;
     this.canvas.height = this.height * ratio;
     this.canvas.style.height = `${this.height}px`;

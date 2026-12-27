@@ -15,6 +15,7 @@ spanish({
   "Flight": "Vuelo",
   "Orange shows the share of the anomaly in each part, with the sensors grouped by where they measure. LP and HP mean low and high pressure, C is compressor and T is turbine.":
     "El naranja muestra la proporción de la anomalía en cada parte, con los sensores agrupados según dónde miden. LP y HP son baja y alta presión, C es compresor y T es turbina.",
+  "Drag the engine to turn it.": "Arrastra el motor para girarlo.",
   "Engine": "Motor",
   "Alarm threshold, percentile": "Umbral de alarma, percentil",
   "Moving average": "Media móvil",
@@ -75,6 +76,8 @@ spanish({
 
   // Parts and sensors of the engine
   "Cross-section of a turbofan engine with its parts tinted by their share of the anomaly": "Sección de un turbofán con sus partes coloreadas según su proporción de la anomalía",
+  "Cutaway of a turbofan engine with its parts tinted by their share of the anomaly. The arrow keys turn it.":
+    "Corte de un turbofán con sus partes coloreadas según su proporción de la anomalía. Las flechas del teclado lo giran.",
   "{part}: {share} of the anomaly": "{part}: {share} de la anomalía",
   "Fan": "Fan",
   "Low-pressure compressor": "Compresor de baja presión",

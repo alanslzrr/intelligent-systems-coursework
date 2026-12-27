@@ -14,14 +14,17 @@ spanish({
   "Trip replay": "Reproducción del viaje",
   "Diagram of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine":
     "Esquema de la admisión de aire: el aire cruza el filtro, el sensor de caudal y la mariposa antes de llegar al motor",
+  "Cutaway of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine. The arrow keys turn it.":
+    "Corte de la admisión de aire: el aire cruza el filtro, el sensor de caudal y la mariposa antes de llegar al motor. Las flechas del teclado la giran.",
   "Trip time": "Tiempo",
   "Final clogging": "Obstrucción final",
   "Clogging starts at": "La obstrucción empieza en",
   "Sensor noise": "Ruido del sensor",
   "Averaging window": "Ventana de promedio",
   "Alarm level": "Nivel de alarma",
-  "The index is the share of the expected air that is missing in the window. The alarm needs one minute above the level. The trip was recorded in a real car, and the clogging and the sensor noise are simulated on top of it.":
-    "El índice es la proporción del aire esperado que falta en la ventana. La alarma necesita un minuto por encima del nivel. El viaje se grabó en un coche real, y la obstrucción y el ruido del sensor se simulan sobre él.",
+  "The index is the share of the expected air that is missing in the window. The alarm needs one minute above the level. The trip was recorded in a real car, and the clogging and the sensor noise are simulated on top of it. In the drawing, the air is blue and the dust in the filter is orange.":
+    "El índice es la proporción del aire esperado que falta en la ventana. La alarma necesita un minuto por encima del nivel. El viaje se grabó en un coche real, y la obstrucción y el ruido del sensor se simulan sobre él. En el dibujo, el aire es azul y el polvo del filtro, naranja.",
+  "Drag it to turn it.": "Arrástralo para girarlo.",
   "Measured and expected flow": "Caudal medido y esperado",
   "The expected flow is the prediction for a clean filter. The band covers two standard deviations.":
     "El caudal esperado es la predicción para un filtro limpio. La banda cubre dos desviaciones estándar.",
@@ -78,5 +81,6 @@ spanish({
   "Sensor": "Sensor",
   "Engine": "Motor",
   "Throttle": "Mariposa",
+  "{value} clogged": "{value} obstruido",
   "To the engine": "Al motor",
 });

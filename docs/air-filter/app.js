@@ -1,7 +1,6 @@
 import { bars, chart, onResize, slider } from "../assets/chart.js";
 import { number, onLanguage, percent, t, translate } from "../assets/language.js";
 import { player, tiles } from "../assets/tiles.js";
-import { Intake } from "./intake.js";
 import { AirFlowTwin, clogging, gaussianNoise } from "./twin.js";
 
 const model = await (await fetch("model.json")).json();
@@ -17,11 +16,10 @@ const $ = (id) => document.getElementById(id);
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
 // Trip replay
-const intake = new Intake($("intake"));
 const whole = (v) => percent(v);
 $("time").max = count - 1;
 $("time").value = count - 1;
-let queued = false;
+let queued = false, intake, air;
 const replay = () => {
   if (queued) return;
   queued = true;
@@ -42,7 +40,8 @@ function drawReplay() {
   const until = (values) => values.map((v, i) => (i <= now ? v : null));
   const raised = alarm !== null && trip.t[now] >= alarm;
 
-  intake.set({ measured: measured[now], expected: expected[now], clogging: imposed[now], throttle: Math.min(1, trip.map[now] / 100) });
+  air = { measured: measured[now], expected: expected[now], clogging: imposed[now], throttle: Math.min(1, trip.map[now] / 100) };
+  intake?.set(air);
   tiles($("tiles"), [
     [t("Clogging index"), index[now] === null ? "–" : percent(100 * index[now], 1).replace("-", "−")],
     [t("Filter"), t(raised ? "Replace" : "In service"), "", raised],
@@ -128,6 +127,10 @@ function drawPoint() {
 $("preset").value = "1";
 choose(1);
 drawReplay();
+// The drawing in three dimensions loads after the first figures. Without WebGL there is a flat one.
+import("./intake3d.js").then(({ Intake3D }) => new Intake3D($("intake")))
+  .catch(async () => { $("turn").hidden = true; return new (await import("./intake.js")).Intake($("intake")); })
+  .then((drawing) => { intake = drawing; intake.set(air); });
 const redrawAll = () => { drawReplay(); drawPoint(); };
 onResize(redrawAll);
 onLanguage(redrawAll);

@@ -6,7 +6,7 @@ spanish({
   "Live digital twins": "Gemelos digitales en vivo",
   "Three models that estimate the condition or the motion of a machine from sensor data. They run in your browser, so every control computes a new result.":
     "Tres modelos que estiman el estado o el movimiento de una máquina a partir de datos de sensores. Se ejecutan en tu navegador, así que cada control calcula un resultado nuevo.",
-  "Cross-section of a turbofan with the parts that explain the anomaly in orange": "Sección de un turbofán con las partes que explican la anomalía en naranja",
+  "Cutaway of a turbofan with the parts that explain the anomaly in orange": "Sección de un turbofán con las partes que explican la anomalía en naranja",
   "Turbofan predictive maintenance": "Mantenimiento predictivo de un turbofán",
   "Detects wear in simulated aircraft engines from 14 sensors and shows which part explains it. PCA with Hotelling's T² on NASA data.":
     "A partir de 14 sensores, detecta el desgaste de motores de avión simulados y muestra qué parte lo explica. PCA con T² de Hotelling sobre datos de la NASA.",

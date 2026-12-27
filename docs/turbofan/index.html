@@ -12,6 +12,7 @@
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="page.css">
+<link rel="modulepreload" href="../assets/vendor/three.js">
 <script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
@@ -51,7 +52,7 @@
     <label class="control"><span>Flights in a row to alert <span data-value="persistence" aria-hidden="true"></span></span><input type="range" id="persistence" min="1" max="10" value="3"></label>
     <button id="reset" type="button">Reset</button>
   </form>
-  <p class="key">Orange shows the share of the anomaly in each part, with the sensors grouped by where they measure. LP and HP mean low and high pressure, C is compressor and T is turbine.</p>
+  <p class="key">Orange shows the share of the anomaly in each part, with the sensors grouped by where they measure. LP and HP mean low and high pressure, C is compressor and T is turbine. <span id="turn" hidden>Drag the engine to turn it.</span></p>
 </section>
 
 <div class="cols">
