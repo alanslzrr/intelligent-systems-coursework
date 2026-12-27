@@ -8,11 +8,11 @@ The projects were completed by Alan Salazar between August 2024 and December 202
 
 ## Live digital twins
 
-Three of the models run in the browser. Each page evaluates the fitted model, so every control gives a new answer and not a recorded one.
+Three of the models run in the browser. Each page evaluates the fitted model, so every control gives a new answer and not a recorded one. The machines are drawn with [three.js](https://threejs.org) and can be turned.
 
 | [Turbofan predictive maintenance](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/) | [Air filter health monitor](https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/) | [Elevator dynamics discovery](https://alanslzrr.github.io/intelligent-systems-coursework/elevator/) |
 | :---: | :---: | :---: |
-| [![Cross-section of the turbofan from its live page, with each part coloured by its share of the anomaly](docs/assets/previews/turbofan.png)](https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/) | [![Air intake from the live page of the air filter twin, with the clogged filter, the flow sensor and the throttle](docs/assets/previews/air-filter.png)](https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/) | [![Measured and simulated elevator cabs from the live page, next to the chart of their height](docs/assets/previews/elevator.png)](https://alanslzrr.github.io/intelligent-systems-coursework/elevator/) |
+| <a href="https://alanslzrr.github.io/intelligent-systems-coursework/turbofan/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/previews/turbofan-dark.gif"><img src="docs/assets/previews/turbofan-light.gif" alt="Cutaway of the turbofan from its live page. Each part turns orange with its share of the anomaly as the engine wears out."></picture></a> | <a href="https://alanslzrr.github.io/intelligent-systems-coursework/air-filter/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/previews/air-filter-dark.gif"><img src="docs/assets/previews/air-filter-light.gif" alt="Cutaway of the air intake from the live page. Dust fills the filter and less air reaches the engine."></picture></a> | <a href="https://alanslzrr.github.io/intelligent-systems-coursework/elevator/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/previews/elevator-dark.gif"><img src="docs/assets/previews/elevator-light.gif" alt="Measured and simulated elevator cabs from the live page, going up next to the chart of their height."></picture></a> |
 | Fly an engine until it fails and see which part explains the warning | Clog the filter and see when the monitor asks for a new one | Change the equations and compare them with the real trip |
 
 ## Overview
