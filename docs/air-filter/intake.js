@@ -22,6 +22,7 @@ export class Intake {
       requestAnimationFrame(loop);
     };
     if (!this.still) requestAnimationFrame(loop);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.draw(0));
   }
 
   resize() {
@@ -56,7 +57,7 @@ export class Intake {
     for (let i = 0; i <= 100; i++) c.lineTo((i / 100) * w, middle - this.half(i / 100));
     for (let i = 100; i >= 0; i--) c.lineTo((i / 100) * w, middle + this.half(i / 100));
     c.closePath();
-    c.fillStyle = colour("--page");
+    c.fillStyle = colour("--sunken");
     c.fill();
 
     const speed = 0.05 + 0.012 * state.measured;

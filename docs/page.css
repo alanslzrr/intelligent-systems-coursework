@@ -1,0 +1,10 @@
+.models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+.models a { display: grid; grid-template-rows: auto auto 1fr auto; text-decoration: none; }
+.models img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s; }
+.models a:hover img { border-color: var(--muted); }
+.models h2 { margin: 16px 0 4px; font-size: 18px; }
+.models a:hover h2 { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.models p { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+.models .result { margin-top: 12px; }
+.models b { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-right: 4px; }
+@media (max-width: 900px) { .models { grid-template-columns: minmax(0, 1fr); max-width: 640px; } }

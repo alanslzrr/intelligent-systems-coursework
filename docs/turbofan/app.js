@@ -7,7 +7,7 @@ const model = await (await fetch("model.json")).json();
 const detector = new Detector(model);
 const engines = model.engines.map((engine) => ({ ...engine, ...detector.score(engine) }));
 const $ = (id) => document.getElementById(id);
-const drawing = new Drawing($("drawing"));
+let drawing = new Drawing($("drawing"));
 const median = (values) => {
   const v = values.toSorted((a, b) => a - b), m = v.length >> 1;
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
@@ -24,7 +24,7 @@ const redraw = () => {
   requestAnimationFrame(() => { queued = false; draw(); });
 };
 $("percentile").max = model.percentiles.length - 1;
-const percentile = slider("percentile", redraw, (i) => `${model.percentiles[i]} %`);
+const percentile = slider("percentile", redraw, (i) => String(model.percentiles[i]));
 const width = slider("width", redraw, (v) => (v === 1 ? "none" : `${v} flights`));
 const persistence = slider("persistence", redraw);
 const cycle = slider("cycle", redraw);
@@ -47,15 +47,15 @@ function draw() {
   drawing.set(byPart, 0.25 + 0.75 * Math.min(1, smooth[now - 1] / threshold));
 
   tiles($("tiles"), [
-    ["Status", raised ? "Maintenance" : "Healthy", "", raised],
+    ["Status", raised ? "Service due" : "Healthy", "", raised],
     ["Score T²", smooth[now - 1].toFixed(1), `threshold ${threshold.toFixed(1)}`],
-    ["Real flights left", String(e.life - now)],
-    ["Warning given", raised ? `${e.life - event.confirmed}` : "–", raised ? "flights before failure" : ""],
+    ["Flights to failure", String(e.life - now)],
+    ["Warning given", raised ? `${e.life - event.confirmed}` : "–", raised ? "flights ahead" : ""],
   ]);
   chart($("score-chart"), {
     title: "Hotelling's T² of the selected engine", x: cycles, xLabel: "Flight", yLabel: "T²",
     yDomain: [0, Math.max(threshold * 1.3, Math.max(...e.t2)) * 1.04], xFormat: (v) => v.toFixed(0),
-    refs: [{ y: threshold, label: `Threshold, ${model.percentiles[percentile()]} % of healthy flights` }],
+    refs: [{ y: threshold, label: "Threshold" }],
     events: raised ? [{ x: event.confirmed, label: `Alarm at flight ${event.confirmed}`, color: "var(--critical)" }] : [],
     series: [
       { name: "Each flight", color: "var(--muted)", width: 1.2, y: until(e.t2) },
@@ -65,7 +65,7 @@ function draw() {
 
   const ranked = model.sensors.map((s, j) => ({ s, share: parts[j] / total })).sort((a, b) => b.share - a.share).slice(0, 8);
   bars($("contributions"), ranked.map(({ s, share }) => ({
-    label: s.symbol, share: share / Math.max(ranked[0].share, 0.01), text: `${(100 * share).toFixed(0)} %`, color: "var(--s2)",
+    label: s.name, share: share / Math.max(ranked[0].share, 0.01), text: `${(100 * share).toFixed(0).replace(/^-0$/, "0").replace("-", "−")}%`, color: "var(--s2)",
   })));
 
   const chosen = Number($("sensor").value), sensor = model.sensors[chosen];
@@ -75,21 +75,21 @@ function draw() {
   const decimals = high - low < 1 ? 3 : high - low < 10 ? 2 : 1;
   chart($("sensor-chart"), {
     title: `${sensor.name} during the life of the engine`, x: cycles, xLabel: "Flight",
-    yLabel: sensor.unit ? `${sensor.symbol}, ${sensor.unit}` : sensor.symbol, height: 230,
+    yLabel: sensor.unit ? `${sensor.symbol}, ${sensor.unit}` : sensor.symbol, height: 270,
     yDomain: [low - (high - low) * 0.05, high + (high - low) * 0.05],
     format: (v) => v.toFixed(decimals), xFormat: (v) => v.toFixed(0),
-    bands: [{ name: "Healthy, ±2σ", color: "var(--s1)", low: cycles.map(() => model.mean[chosen] - 2 * model.scale[chosen]), high: cycles.map(() => model.mean[chosen] + 2 * model.scale[chosen]) }],
+    bands: [{ name: "Healthy", color: "var(--s1)", low: cycles.map(() => model.mean[chosen] - 2 * model.scale[chosen]), high: cycles.map(() => model.mean[chosen] + 2 * model.scale[chosen]) }],
     series: [{ name: sensor.symbol, color: "var(--s2)", y: until(readings) }],
   });
 
-  const key = [percentile(), width(), persistence()].join();
+  const key = [percentile(), width(), persistence(), $("engine").value].join();
   if (key !== draw.key) { draw.key = key; drawFleet(threshold); }
 }
 
 function drawFleet(threshold) {
   const leads = engines.map((e) => {
     const event = detect(movingAverage(e.t2, width()), threshold, persistence());
-    return { label: `Engine ${e.unit}`, lead: event && e.life - event.confirmed };
+    return { unit: e.unit, lead: event && e.life - event.confirmed };
   });
   const found = leads.filter((l) => l.lead !== null).map((l) => l.lead);
   const early = found.filter((l) => l > 100).length;
@@ -97,13 +97,19 @@ function drawFleet(threshold) {
     ["Engines detected", `${found.length}`, `of ${engines.length}`],
     ["Median warning", found.length ? median(found).toFixed(1) : "–", "flights"],
     ["Shortest warning", found.length ? String(Math.min(...found)) : "–", "flights"],
-    ["Too early, over 100 flights", String(early)],
+    ["Too early", String(early), "over 100 flights"],
   ]);
-  const highest = Math.max(...found, 1);
-  const host = $("fleet-chart");
-  bars(host, leads.toSorted((a, b) => (b.lead ?? -1) - (a.lead ?? -1)).map((l) => ({
-    label: l.label, share: (l.lead ?? 0) / highest, text: l.lead === null ? "none" : String(l.lead),
-  })));
+  const highest = Math.max(...found, 1), element = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
+  $("fleet-chart").replaceChildren(...leads.toSorted((a, b) => (b.lead ?? -1) - (a.lead ?? -1)).map(({ unit, lead }) => {
+    const column = element("div"), value = element("span", lead ?? "–"), bar = element("i");
+    column.setAttribute("role", "listitem");
+    column.setAttribute("aria-label", lead === null ? `Engine ${unit}, not detected` : `Engine ${unit}, ${lead} flights`);
+    column.classList.toggle("selected", unit === engine().unit);
+    bar.style.height = `${(136 * (lead ?? 0)) / highest}px`;
+    value.append(bar);
+    column.append(value, element("small", unit));
+    return column;
+  }));
 }
 
 const rows = Object.entries(model.leads).map(([name, leads]) => {
@@ -115,7 +121,7 @@ const line = (cells, tag) => {
   tr.append(...cells.map((text) => Object.assign(document.createElement(tag), { textContent: text })));
   return tr;
 };
-$("table").append(line(["Detector", "Engines detected", "Median warning, flights", "Too early"], "th"), ...rows.map((r) => line(r, "td")));
+$("table").append(line(["Detector", "Detected", "Median warning", "Too early"], "th"), ...rows.map((r) => line(r, "td")));
 
 const stop = player($("play"), cycle, () => engine().life, () => 2, draw);
 $("cycle").addEventListener("input", stop);
@@ -130,4 +136,4 @@ $("reset").addEventListener("click", () => {
 percentile.set(model.percentiles.indexOf(99));
 selectEngine();
 draw();
-onResize(draw);
+onResize(() => { drawing = new Drawing($("drawing")); draw(); });
