@@ -8,31 +8,35 @@
 <meta property="og:title" content="Elevator dynamics discovery | Live model">
 <meta property="og:description" content="Equations of motion of an elevator, found with SINDy in phone recordings and integrated in the browser.">
 <meta property="og:image" content="https://alanslzrr.github.io/intelligent-systems-coursework/assets/previews/elevator.png">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="page.css">
+<script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <a href="../">Live digital twins</a>
-  <nav aria-label="Live models">
-    <a href="../air-filter/">Air filter</a>
-    <a href="../turbofan/">Turbofan</a>
-    <a href="./" aria-current="page">Elevator</a>
-    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/elevator-dynamics-discovery">Source code</a>
+  <nav aria-label="Site">
+    <a href="https://alansalazar.com">Alan Salazar</a>
+    <a href="../">Live digital twins</a>
   </nav>
 </div>
 
 <header class="intro">
-  <h1>Elevator dynamics discovery</h1>
-  <p>SINDy, sparse identification of nonlinear dynamics, finds the equations of motion of an elevator from a phone recording. This page solves them and compares the result with the real trip.</p>
+  <div>
+    <h1>Elevator dynamics discovery</h1>
+    <p>SINDy, sparse identification of nonlinear dynamics, finds the equations of motion of an elevator from a phone recording. This page solves them and compares the result with the real trip.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/elevator-dynamics-discovery">Source code</a>
+  </nav>
 </header>
 
 <main>
 <section class="stage" aria-label="Trip replay">
   <div class="view">
-    <dl class="tiles lead" id="tiles"></dl>
+    <dl class="tiles lead pinned" id="tiles"></dl>
     <p class="eq" id="equations"></p>
     <div class="trip">
       <div id="shaft"></div>
@@ -68,6 +72,13 @@
   </section>
 </div>
 </main>
+<nav class="block" aria-labelledby="others">
+  <h2 id="others">Other live models</h2>
+  <div class="next">
+    <a href="../turbofan/">Turbofan predictive maintenance</a>
+    <a href="../air-filter/">Air filter health monitor</a>
+  </div>
+</nav>
 <footer>Two trips recorded with the barometer of a phone.</footer>
 </div>
 <script type="module" src="app.js"></script>
