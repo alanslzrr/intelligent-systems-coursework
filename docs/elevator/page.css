@@ -1,0 +1,16 @@
+#reset { width: 100%; }
+.eq { margin-top: 16px; padding: 10px 14px; background: var(--sunken); border-radius: 8px; min-height: 68px; }
+.trip { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+#shaft svg { display: block; width: 196px; height: 260px; }
+.candidates { display: grid; gap: 4px; }
+.candidates > div { display: grid; grid-template-columns: 62px repeat(7, minmax(0, 1fr)); gap: 3px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.candidates label { position: relative; display: grid; place-items: center; height: 30px; border-radius: 6px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; }
+.candidates label.pass { color: var(--ink); background: color-mix(in oklab, var(--track) 60%, transparent); }
+.candidates label:hover { color: var(--ink); }
+.candidates input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.candidates label:has(:checked) { color: var(--page); background: var(--ink); }
+.candidates label:has(:focus-visible) { outline: 2px solid var(--s1); outline-offset: 2px; }
+.hint { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
+@media (pointer: coarse) { .candidates label { height: 40px; } }
+@media (max-width: 560px) { .trip { grid-template-columns: minmax(0, 1fr); } #shaft svg { margin: 0 auto; } }
+@media (forced-colors: active) { .candidates label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
