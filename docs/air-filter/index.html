@@ -8,32 +8,37 @@
 <meta property="og:title" content="Air filter health monitor | Live model">
 <meta property="og:description" content="A mixture of Gaussian processes that learns the clean air flow of an engine and detects a clogged air filter, running in the browser.">
 <meta property="og:image" content="https://alanslzrr.github.io/intelligent-systems-coursework/assets/previews/air-filter.png">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../assets/icon.svg">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="page.css">
+<script type="module" src="es.js" blocking="render"></script>
 </head>
 <body>
 <div class="wrap">
 <div class="top">
-  <a href="../">Live digital twins</a>
-  <nav aria-label="Live models">
-    <a href="./" aria-current="page">Air filter</a>
-    <a href="../turbofan/">Turbofan</a>
-    <a href="../elevator/">Elevator</a>
-    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/air-filter-health-monitor">Source code</a>
+  <nav aria-label="Site">
+    <a href="https://alansalazar.com">Alan Salazar</a>
+    <a href="../">Live digital twins</a>
   </nav>
 </div>
 
 <header class="intro">
-  <h1>Air filter health monitor</h1>
-  <p>A clogged filter reduces air flow, but so does driving slowly. The model predicts the flow of a clean filter at each moment, and the difference that remains measures the clogging.</p>
+  <div>
+    <h1>Air filter health monitor</h1>
+    <p>A clogged filter reduces air flow, but so does driving slowly. The model predicts the flow of a clean filter at each moment, and the difference that remains measures the clogging.</p>
+  </div>
+  <nav class="links" aria-label="Project">
+    <a href="https://github.com/alanslzrr/intelligent-systems-coursework/tree/main/digital-twins/air-filter-health-monitor">Source code</a>
+  </nav>
 </header>
 
 <main>
 <section class="stage" aria-label="Trip replay">
   <div class="view">
-    <dl class="tiles lead" id="tiles"></dl>
-    <canvas id="intake" height="250" role="img" aria-label="Diagram of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine"></canvas>
+    <dl class="tiles lead pinned" id="tiles"></dl>
+    <canvas id="intake" height="190" role="img" aria-label="Diagram of the air intake: air crosses the filter, the flow sensor and the throttle before it reaches the engine"></canvas>
+    <div id="index-chart"></div>
     <div class="timeline">
       <button class="primary" id="play" type="button">Play</button>
       <label class="control"><span>Trip time <span data-value="time" aria-hidden="true"></span></span><input type="range" id="time" min="0" max="535" value="535"></label>
@@ -46,15 +51,8 @@
     <label class="control"><span>Averaging window <span data-value="window" aria-hidden="true"></span></span><input type="range" id="window" min="60" max="600" step="20" value="300"></label>
     <label class="control"><span>Alarm level <span data-value="level" aria-hidden="true"></span></span><input type="range" id="level" min="5" max="40" value="20"></label>
     <button id="reset" type="button">Reset</button>
-    <p class="key">The trip was recorded in a real car. The clogging and the sensor noise are simulated on top of it.</p>
   </form>
-</section>
-
-<div class="cols">
-<section class="block" aria-labelledby="index">
-  <h2 id="index">Clogging index</h2>
-  <p class="note">Share of the expected air that is missing in the window. The alarm needs one minute above the level.</p>
-  <div id="index-chart"></div>
+  <p class="key">The index is the share of the expected air that is missing in the window. The alarm needs one minute above the level. The trip was recorded in a real car, and the clogging and the sensor noise are simulated on top of it.</p>
 </section>
 
 <section class="block" aria-labelledby="flow">
@@ -62,14 +60,13 @@
   <p class="note">The expected flow is the prediction for a clean filter. The band covers two standard deviations.</p>
   <div id="flow-chart"></div>
 </section>
-</div>
 
 <section class="block" aria-labelledby="explorer">
   <h2 id="explorer">Query the model</h2>
   <p class="note">Three Gaussian processes cover different driving regimes, weighted by vehicle speed and engine load. The uncertainty grows far from the conditions of the trip.</p>
   <div class="stage">
     <div class="view">
-      <dl class="tiles lead" id="point"></dl>
+      <dl class="tiles lead pinned" id="point"></dl>
       <div class="experts">
         <div><h3>Weight of each process</h3><div id="weights"></div></div>
         <div><h3>Flow each one predicts, g/s</h3><div id="outputs"></div></div>
@@ -96,6 +93,13 @@
   </div>
 </section>
 </main>
+<nav class="block" aria-labelledby="others">
+  <h2 id="others">Other live models</h2>
+  <div class="next">
+    <a href="../turbofan/">Turbofan predictive maintenance</a>
+    <a href="../elevator/">Elevator dynamics discovery</a>
+  </div>
+</nav>
 <footer>Data: trip s11 of <a href="https://www.kaggle.com/datasets/cephasax/obdii-ds3">OBDII-DS3</a>, public domain (CC0).</footer>
 </div>
 <script type="module" src="app.js"></script>

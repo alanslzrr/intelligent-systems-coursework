@@ -1,4 +1,5 @@
 // Animated diagram of the intake: particles cross the filter, the flow sensor and the throttle.
+import { onLanguage, t } from "../assets/language.js";
 import { mulberry } from "./twin.js";
 
 export class Intake {
@@ -22,7 +23,8 @@ export class Intake {
       requestAnimationFrame(loop);
     };
     if (!this.still) requestAnimationFrame(loop);
-    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.draw(0));
+    addEventListener("theme", () => this.draw(0));
+    onLanguage(() => this.draw(0));
   }
 
   resize() {
@@ -118,7 +120,7 @@ export class Intake {
     c.font = "12.5px system-ui, sans-serif";
     c.textAlign = "center";
     const small = w < 520;
-    [[0.275, "Filter"], [0.58, small ? "Sensor" : "Flow sensor"], [0.74, "Throttle"], [0.92, small ? "Engine" : "To the engine"]]
-      .forEach(([x, label]) => c.fillText(label, x * w, h - 12));
+    (small ? [[0.275, "Filter"], [0.55, "Sensor"], [0.74, "Throttle"], [0.93, "Engine"]] : [[0.275, "Filter"], [0.58, "Flow sensor"], [0.74, "Throttle"], [0.92, "To the engine"]])
+      .forEach(([x, label]) => c.fillText(t(label), x * w, h - 12));
   }
 }
