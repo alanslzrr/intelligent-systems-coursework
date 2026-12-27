@@ -8,7 +8,6 @@ const model = await (await fetch("model.json")).json();
 const detector = new Detector(model);
 const engines = model.engines.map((engine) => ({ ...engine, ...detector.score(engine) }));
 const $ = (id) => document.getElementById(id);
-let drawing = new Drawing($("drawing"));
 const median = (values) => {
   const v = values.toSorted((a, b) => a - b), m = v.length >> 1;
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
@@ -41,6 +40,9 @@ const cycle = slider("cycle", redraw);
 const engine = () => engines[$("engine").value];
 const selectEngine = () => { $("cycle").min = 1; $("cycle").max = engine().life; cycle.set(engine().life); };
 
+// The engine in three dimensions loads after the first figures. Without WebGL there is a flat drawing.
+let drawing, anomaly;
+
 function draw() {
   const e = engine(), now = cycle(), threshold = model.thresholds[percentile()];
   const smooth = movingAverage(e.t2, width());
@@ -54,7 +56,8 @@ function draw() {
   const total = parts.reduce((a, b) => a + b, 0);
   const byPart = {};
   model.sensors.forEach((s, j) => { byPart[s.part] = (byPart[s.part] || 0) + parts[j] / total; });
-  drawing.set(byPart, 0.25 + 0.75 * Math.min(1, smooth[now - 1] / threshold));
+  anomaly = [byPart, 0.25 + 0.75 * Math.min(1, smooth[now - 1] / threshold)];
+  drawing?.set(...anomaly);
 
   tiles($("tiles"), [
     [t("Status"), t(raised ? "Service due" : "Healthy"), "", raised],
@@ -77,6 +80,7 @@ function draw() {
   bars($("contributions"), ranked.map(({ s, share }) => ({
     label: t(s.name), share: share / Math.max(ranked[0].share, 0.01), text: percent(100 * share).replace(/^-0(?!\d)/, "0").replace("-", "−"), color: "var(--s2)",
   })));
+  ranked.forEach(({ s }, i) => { $("contributions").children[i].dataset.part = s.part; });
 
   const chosen = Number($("sensor").value), sensor = model.sensors[chosen];
   const readings = cycles.map((_, i) => e.values[i * model.sensors.length + chosen]);
@@ -149,6 +153,15 @@ percentile.set(model.percentiles.indexOf(99));
 selectEngine();
 draw();
 drawDetectors();
-const redrawAll = () => { drawing = new Drawing($("drawing")); draw(); };
+const redrawAll = () => { if (drawing instanceof Drawing) drawing = new Drawing($("drawing")); draw(); };
 onResize(redrawAll);
 onLanguage(() => { nameOptions(); draw.key = null; redrawAll(); drawDetectors(); });
+import("./engine3d.js").then(({ Engine3D }) => {
+  drawing = new Engine3D($("drawing"));
+  $("turn").hidden = false;
+  const turn = () => drawing.spin($("play").hasAttribute("data-playing"));
+  new MutationObserver(turn).observe($("play"), { attributeFilter: ["data-playing"] });
+  turn();
+  $("contributions").addEventListener("pointerover", (event) => drawing.mark(event.target.closest("[data-part]")?.dataset.part));
+  $("contributions").addEventListener("pointerleave", () => drawing.mark());
+}).catch(() => { drawing = new Drawing($("drawing")); }).then(() => drawing.set(...anomaly));
